@@ -1,0 +1,28 @@
+{
+  "total_images": 1200,
+  "train_count": 840,
+  "val_count": 180,
+  "test_count": 180,
+  "image_size": [
+    128,
+    128
+  ],
+  "classes": [
+    "properly_displayed",
+    "inside_out",
+    "back_side",
+    "poorly_positioned"
+  ],
+  "class_counts": {
+    "inside_out": 300,
+    "poorly_positioned": 300,
+    "properly_displayed": 300,
+    "back_side": 300
+  },
+  "paths": {
+    "manifest": "C:\\Users\\hkhal\\OneDrive\\Desktop\\Aiolearn\\class\\Competitions\\iWISE\\TAG-11\\data\\cleaned\\dataset_manifest.csv",
+    "train_csv": "C:\\Users\\hkhal\\OneDrive\\Desktop\\Aiolearn\\class\\Competitions\\iWISE\\TAG-11\\data\\cleaned\\train.csv",
+    "val_csv": "C:\\Users\\hkhal\\OneDrive\\Desktop\\Aiolearn\\class\\Competitions\\iWISE\\TAG-11\\data\\cleaned\\val.csv",
+    "test_csv": "C:\\Users\\hkhal\\OneDrive\\Desktop\\Aiolearn\\class\\Competitions\\iWISE\\TAG-11\\data\\cleaned\\test.csv"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "test_accuracy": 0.7,
+  "precision_macro": 0.7018,
+  "recall_macro": 0.7,
+  "f1_macro": 0.6735,
+  "precision_weighted": 0.7018,
+  "recall_weighted": 0.7,
+  "f1_weighted": 0.6735,
+  "per_class": {
+    "properly_displayed": {
+      "precision": 0.7567567567567568,
+      "recall": 0.6222222222222222,
+      "f1-score": 0.6829268292682927,
+      "support": 45.0
+    },
+    "inside_out": {
+      "precision": 0.6515151515151515,
+      "recall": 0.9555555555555556,
+      "f1-score": 0.7747747747747747,
+      "support": 45.0
+    },
+    "back_side": {
+      "precision": 0.6666666666666666,
+      "recall": 0.3111111111111111,
+      "f1-score": 0.42424242424242425,
+      "support": 45.0
+    },
+    "poorly_positioned": {
+      "precision": 0.7321428571428571,
+      "recall": 0.9111111111111111,
+      "f1-score": 0.8118811881188119,
+      "support": 45.0
+    },
+    "accuracy": 0.7,
+    "macro avg": {
+      "precision": 0.701770358020358,
+      "recall": 0.7000000000000001,
+      "f1-score": 0.6734563041010759,
+      "support": 180.0
+    },
+    "weighted avg": {
+      "precision": 0.701770358020358,
+      "recall": 0.7,
+      "f1-score": 0.6734563041010759,
+      "support": 180.0
+    }
+  },
+  "total_test_samples": 180
+}

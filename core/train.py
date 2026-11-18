@@ -1,0 +1,226 @@
+import os
+import json
+import time
+from pathlib import Path
+import torch
+import torch.nn as nn
+from torch.utils.data import DataLoader
+
+from core.config import (
+    MODEL_DIR,
+    NUM_CLASSES,
+    BATCH_SIZE,
+    NUM_EPOCHS,
+    LEARNING_RATE,
+    WEIGHT_DECAY,
+    EARLY_STOPPING_PATIENCE,
+    BEST_MODEL_PATH,
+    LATEST_MODEL_PATH,
+    TRAINING_HISTORY_PATH,
+    TRAINING_CURVES_PATH,
+    CLASS_NAMES
+)
+from core.model import GarmentConditionCNN
+from core.dataset import get_data_loaders
+from core.utils import setup_logger, set_seed, get_device, plot_training_curves
+
+logger = setup_logger("Level3-Train")
+
+def train_one_epoch(
+    model: nn.Module,
+    loader: DataLoader,
+    criterion: nn.Module,
+    optimizer: torch.optim.Optimizer,
+    device: torch.device
+) -> tuple[float, float]:
+    """Runs a single training epoch."""
+    model.train()
+    running_loss = 0.0
+    correct = 0
+    total = 0
+
+    for images, targets in loader:
+        images = images.to(device)
+        targets = targets.to(device)
+
+        optimizer.zero_grad()
+        outputs = model(images)
+        loss = criterion(outputs, targets)
+        loss.backward()
+
+        # Gradient clipping for stability
+        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=2.0)
+        optimizer.step()
+
+        running_loss += loss.item() * images.size(0)
+        _, preds = outputs.max(1)
+        correct += preds.eq(targets).sum().item()
+        total += targets.size(0)
+
+    epoch_loss = running_loss / max(total, 1)
+    epoch_acc = correct / max(total, 1)
+    return epoch_loss, epoch_acc
+
+def validate_one_epoch(
+    model: nn.Module,
+    loader: DataLoader,
+    criterion: nn.Module,
+    device: torch.device
+) -> tuple[float, float]:
+    """Runs a single validation epoch."""
+    model.eval()
+    running_loss = 0.0
+    correct = 0
+    total = 0
+
+    with torch.no_grad():
+        for images, targets in loader:
+            images = images.to(device)
+            targets = targets.to(device)
+
+            outputs = model(images)
+            loss = criterion(outputs, targets)
+
+            running_loss += loss.item() * images.size(0)
+            _, preds = outputs.max(1)
+            correct += preds.eq(targets).sum().item()
+            total += targets.size(0)
+
+    epoch_loss = running_loss / max(total, 1)
+    epoch_acc = correct / max(total, 1)
+    return epoch_loss, epoch_acc
+
+def run_training(
+    train_loader: DataLoader,
+    val_loader: DataLoader,
+    num_epochs: int = NUM_EPOCHS,
+    learning_rate: float = LEARNING_RATE,
+    weight_decay: float = WEIGHT_DECAY,
+    patience: int = EARLY_STOPPING_PATIENCE
+) -> dict:
+    """
+    Level 3 entry point:
+    Trains the GarmentConditionCNN, optimizes weights, tracks metrics,
+    and checkpoints the best model into `model/`.
+    """
+    logger.info("==================================================")
+    logger.info("STAGE 3: Model Training (GarmentConditionCNN)")
+    logger.info("==================================================")
+
+    set_seed()
+    device = get_device()
+    logger.info(f"Training Device: {device}")
+    logger.info(f"Target Epochs: {num_epochs} | Batch Size: {BATCH_SIZE} | Learning Rate: {learning_rate}")
+
+    model = GarmentConditionCNN(num_classes=NUM_CLASSES).to(device)
+    criterion = nn.CrossEntropyLoss()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=weight_decay)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=num_epochs, eta_min=1e-5)
+
+    history = {
+        "train_loss": [],
+        "train_acc": [],
+        "val_loss": [],
+        "val_acc": [],
+        "learning_rates": []
+    }
+
+    best_val_acc = -1.0
+    best_epoch = 0
+    epochs_no_improve = 0
+
+    start_time = time.time()
+
+    for epoch in range(1, num_epochs + 1):
+        t0 = time.time()
+        current_lr = optimizer.param_groups[0]["lr"]
+
+        train_loss, train_acc = train_one_epoch(model, train_loader, criterion, optimizer, device)
+        val_loss, val_acc = validate_one_epoch(model, val_loader, criterion, device)
+        scheduler.step()
+
+        elapsed = time.time() - t0
+
+        history["train_loss"].append(round(train_loss, 4))
+        history["train_acc"].append(round(train_acc, 4))
+        history["val_loss"].append(round(val_loss, 4))
+        history["val_acc"].append(round(val_acc, 4))
+        history["learning_rates"].append(round(current_lr, 6))
+
+        logger.info(
+            f"Epoch [{epoch:02d}/{num_epochs:02d}] "
+            f"Train Loss: {train_loss:.4f} | Train Acc: {train_acc*100:5.2f}% | "
+            f"Val Loss: {val_loss:.4f} | Val Acc: {val_acc*100:5.2f}% | "
+            f"Time: {elapsed:.1f}s"
+        )
+
+        # Save Latest Checkpoint
+        torch.save({
+            "epoch": epoch,
+            "model_state_dict": model.state_dict(),
+            "optimizer_state_dict": optimizer.state_dict(),
+            "val_acc": val_acc,
+            "val_loss": val_loss,
+            "classes": CLASS_NAMES
+        }, LATEST_MODEL_PATH)
+
+        # Check for Best Checkpoint
+        if val_acc > best_val_acc:
+            best_val_acc = val_acc
+            best_epoch = epoch
+            epochs_no_improve = 0
+
+            torch.save({
+                "epoch": epoch,
+                "model_state_dict": model.state_dict(),
+                "val_acc": val_acc,
+                "val_loss": val_loss,
+                "classes": CLASS_NAMES,
+                "history": history
+            }, BEST_MODEL_PATH)
+            logger.info(f"  -> Best model saved! (Val Acc: {val_acc*100:.2f}%) -> {BEST_MODEL_PATH.name}")
+        else:
+            epochs_no_improve += 1
+            if epochs_no_improve >= patience:
+                logger.info(f"Early stopping triggered after {epoch} epochs (No improvement for {patience} epochs).")
+                break
+
+    total_time = time.time() - start_time
+    logger.info(f"Training completed in {total_time/60:.2f} minutes.")
+    logger.info(f"Best Validation Accuracy: {best_val_acc*100:.2f}% at epoch {best_epoch}")
+
+    # Save training history JSON
+    with open(TRAINING_HISTORY_PATH, "w", encoding="utf-8") as f:
+        json.dump(history, f, indent=2)
+
+    # Plot training curves
+    try:
+        plot_training_curves(history, TRAINING_CURVES_PATH)
+        logger.info(f"Training curves plot saved to: {TRAINING_CURVES_PATH}")
+    except Exception as e:
+        logger.warning(f"Could not generate training plot: {e}")
+
+    logger.info(f"Best model saved in: {BEST_MODEL_PATH}")
+
+    return {
+        "best_epoch": best_epoch,
+        "best_val_acc": best_val_acc,
+        "history": history,
+        "model_path": str(BEST_MODEL_PATH)
+    }
+
+if __name__ == "__main__":
+    import pandas as pd
+    from core.config import CLEANED_DIR
+    train_csv = CLEANED_DIR / "train.csv"
+    val_csv = CLEANED_DIR / "val.csv"
+    test_csv = CLEANED_DIR / "test.csv"
+
+    if train_csv.exists() and val_csv.exists():
+        train_df = pd.read_csv(train_csv)
+        val_df = pd.read_csv(val_csv)
+        test_df = pd.read_csv(test_csv) if test_csv.exists() else val_df
+        t_loader, v_loader, _ = get_data_loaders(train_df, val_df, test_df)
+        run_training(t_loader, v_loader, num_epochs=3)
+    else:
+        logger.error("Cleaned data not found. Please run core.preprocess first.")
