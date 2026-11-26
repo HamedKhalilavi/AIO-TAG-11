@@ -9,10 +9,11 @@ __pycache__/
 !/model/garment_classifier_best.pth
 
 # Datasets and Archives
-/data/raw/*
-!/data/raw/fashion_dataset.csv
+/data/raw/
 /raw/
 /data/cleaned/images/
+/experiments/keras/images/
+.ipynb_checkpoints/
 *.zip
 *.tar.gz
 *.part

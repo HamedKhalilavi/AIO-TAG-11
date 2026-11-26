@@ -1,6 +1,6 @@
 # Fashion Vision AI — Intelligent Garment Condition Inspector
 
-![Fashion Vision AI Dashboard](Fashion%20Vision%20AI%20Dashboard.png)
+![Fashion Vision AI Dashboard](docs/images/dashboard.png)
 
 **Category:** Deep Learning | Computer Vision | Image Classification
 
@@ -65,7 +65,7 @@ TAG-11/
 │   └── utils.py                  # ابزارهای کمکی، ثبت لاگ، مصورسازی و تنظیم Seed
 │
 ├── data/
-│   ├── raw/                      # CSV نوت‌بوک و محل داده‌های دانلودشده
+│   ├── raw/                      # محل داده‌های دانلودشده
 │   └── cleaned/                  # داده‌های پیش‌پردازش‌شده، تصاویر استاندارد و CSVهای تفکیک‌شده
 │       ├── images/               # تصاویر تفکیک‌شده به ۴ کلاس هدف
 │       ├── dataset_manifest.csv
@@ -82,6 +82,8 @@ TAG-11/
 │   ├── classification_report.txt        # گزارش جامع و تفکیکی عملکرد به ازای هر کلاس
 │   └── predictions_summary.csv          # پیش‌بینی‌ها، ضریب اطمینان و احتمال هر کلاس
 │
+├── docs/images/                  # تصویر داشبورد برای README
+├── experiments/keras/            # نوت‌بوک آزمایشی و CSV همان آزمایش
 ├── logs/                         # لاگ‌های اجرای پایپ‌لاین
 ├── main.py                       # اسکریپت هماهنگ‌کننده اجرای کل مراحل (End-to-End Runner)
 ├── chat.py                       # اجرای دستیار در ترمینال
@@ -140,8 +142,6 @@ python -m pip install -r requirements.txt
 
 برای آماده‌سازی یک کلون تازه، فایل `img_iuv.zip` را در `data/raw/In-shop Clothes Retrieval Benchmark/Anno/densepose/` قرار دهید و مرحلهٔ پیش‌پردازش را پیش از آموزش یا ارزیابی اجرا کنید. مسیر عکس‌ها در CSVهای تقسیم داده و گزارش پیش‌بینی نسبت به `data/cleaned/` است.
 
-نوت‌بوک آزمایشی `j1 .ipynb` فایل `data/raw/fashion_dataset.csv` را از ریشهٔ پروژه می‌خواند.
-
 ### اجرای تمام مراحل پروژه به صورت یکپارچه (End-to-End)
 تنها با اجرای دستور زیر در ترمینال، تمامی مراحل ۱ تا ۴ به صورت خودکار اجرا می‌شوند:
 ```powershell
@@ -169,6 +169,10 @@ python main.py --stage train --epochs 10 --batch-size 32
 # فقط ارزیابی مدل آموزش‌دیده
 python main.py --stage evaluate
 ```
+
+## آزمایش اولیهٔ Keras
+
+نوت‌بوک برای مرور تحلیل اولیهٔ داده‌ها و نمونهٔ مدل Keras در پوشهٔ `experiments/keras/` نگهداری می‌شود. تحلیل CSV از ریشهٔ مخزن یا از پوشهٔ نوت‌بوک قابل اجراست. بخش Keras به TensorFlow و تصاویر اصلی با مسیرهای درج‌شده در CSV زیر `experiments/keras/images/` نیاز دارد. آموزش و ارزیابی فعلی از `main.py` اجرا می‌شوند. [نوت‌بوک آزمایشی](experiments/keras/garment-classification.ipynb)
 
 ---
 
