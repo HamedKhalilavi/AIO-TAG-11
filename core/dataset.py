@@ -1,6 +1,7 @@
 import torch
 from torch.utils.data import Dataset, DataLoader
 from PIL import Image, ImageEnhance, ImageOps
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from typing import Tuple, Optional
@@ -9,6 +10,7 @@ from core.config import (
     NORM_MEAN,
     NORM_STD,
     BATCH_SIZE,
+    CLEANED_DIR,
     CLASS_TO_IDX
 )
 
@@ -71,12 +73,22 @@ class GarmentDataset(Dataset):
 
     def __getitem__(self, idx: int) -> Tuple[torch.Tensor, int]:
         row = self.df.iloc[idx]
-        image_path = row["filepath"]
+        relative_path = row.get("relative_path")
+        if pd.notna(relative_path) and relative_path:
+            image_path = CLEANED_DIR / relative_path
+        else:
+            image_path = Path(row["filepath"])
+            if not image_path.is_absolute() and image_path.parts[:1] == ("images",):
+                image_path = CLEANED_DIR / image_path
 
         try:
             with Image.open(image_path) as im:
                 tensor = self.transform(im)
-        except Exception as e:
+        except FileNotFoundError as exc:
+            raise FileNotFoundError(
+                f"Image not found: {image_path}. Run python main.py --stage preprocess to prepare the images."
+            ) from exc
+        except Exception:
             # Fallback for damaged image
             tensor = torch.zeros((3, IMAGE_SIZE[0], IMAGE_SIZE[1]), dtype=torch.float32)
 

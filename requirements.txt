@@ -1,0 +1,9 @@
+beautifulsoup4
+gdown
+matplotlib
+numpy
+pandas
+Pillow
+requests
+scikit-learn
+torch

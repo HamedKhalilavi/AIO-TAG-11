@@ -20,9 +20,9 @@
     "back_side": 300
   },
   "paths": {
-    "manifest": "C:\\Users\\hkhal\\OneDrive\\Desktop\\Aiolearn\\class\\Competitions\\iWISE\\TAG-11\\data\\cleaned\\dataset_manifest.csv",
-    "train_csv": "C:\\Users\\hkhal\\OneDrive\\Desktop\\Aiolearn\\class\\Competitions\\iWISE\\TAG-11\\data\\cleaned\\train.csv",
-    "val_csv": "C:\\Users\\hkhal\\OneDrive\\Desktop\\Aiolearn\\class\\Competitions\\iWISE\\TAG-11\\data\\cleaned\\val.csv",
-    "test_csv": "C:\\Users\\hkhal\\OneDrive\\Desktop\\Aiolearn\\class\\Competitions\\iWISE\\TAG-11\\data\\cleaned\\test.csv"
+    "manifest": "dataset_manifest.csv",
+    "train_csv": "train.csv",
+    "val_csv": "val.csv",
+    "test_csv": "test.csv"
   }
 }

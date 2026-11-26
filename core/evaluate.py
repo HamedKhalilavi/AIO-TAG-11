@@ -91,10 +91,11 @@ def evaluate_model(
         pred_name = IDX_TO_CLASS[all_preds[i]]
         conf = float(all_probs[i][all_preds[i]])
         orig_row = test_df.iloc[i] if i < len(test_df) else {}
+        relative_path = orig_row.get("relative_path")
 
         record = {
             "image_id": orig_row.get("image_id", f"img_{i}"),
-            "filepath": orig_row.get("filepath", ""),
+            "filepath": relative_path if pd.notna(relative_path) and relative_path else orig_row.get("filepath", ""),
             "true_condition": true_name,
             "predicted_condition": pred_name,
             "confidence": round(conf, 4),

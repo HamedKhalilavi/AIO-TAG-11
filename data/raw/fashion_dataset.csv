@@ -1,0 +1,801 @@
+image_id,filepath,label,garment_type,background,lighting,camera_angle,source_type,annotation_note,split
+IMG_00001,properly_displayed/IMG_00001.jpg,properly_displayed,shirt,white,warm,front_45deg,real_photo,"front view, flat, fully in frame, no heavy wrinkles",test
+IMG_00002,properly_displayed/IMG_00002.jpg,properly_displayed,shorts,white,mixed,low_angle,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00003,properly_displayed/IMG_00003.jpg,properly_displayed,pants,wood_floor,mixed,top_down,ai_generated,"front view on hanger, centered",train
+IMG_00004,properly_displayed/IMG_00004.jpg,properly_displayed,pants,carpet,mixed,straight_on,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00005,properly_displayed/IMG_00005.jpg,properly_displayed,hoodie,gray_wall,cool,straight_on,real_photo,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00006,properly_displayed/IMG_00006.jpg,properly_displayed,dress,white,bright,low_angle,real_photo,"front view on hanger, centered",test
+IMG_00007,properly_displayed/IMG_00007.jpg,properly_displayed,skirt,bed,bright,low_angle,ai_generated,"front view on hanger, centered",val
+IMG_00008,properly_displayed/IMG_00008.jpg,properly_displayed,shirt,table,warm,straight_on,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00009,properly_displayed/IMG_00009.jpg,properly_displayed,tshirt,gray_wall,dim,straight_on,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00010,properly_displayed/IMG_00010.jpg,properly_displayed,shirt,carpet,warm,low_angle,ai_generated,"front view on hanger, centered",val
+IMG_00011,properly_displayed/IMG_00011.jpg,properly_displayed,hoodie,bed,warm,front_45deg,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",test
+IMG_00012,properly_displayed/IMG_00012.jpg,properly_displayed,skirt,gray_wall,dim,front_45deg,real_photo,"front view on hanger, centered",train
+IMG_00013,properly_displayed/IMG_00013.jpg,properly_displayed,jeans,gray_wall,mixed,front_45deg,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00014,properly_displayed/IMG_00014.jpg,properly_displayed,pants,outdoor_grass,bright,straight_on,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00015,properly_displayed/IMG_00015.jpg,properly_displayed,pants,table,warm,front_45deg,ai_generated,"front view on hanger, centered",train
+IMG_00016,properly_displayed/IMG_00016.jpg,properly_displayed,sweater,wood_floor,warm,front_45deg,real_photo,"front view on hanger, centered",test
+IMG_00017,properly_displayed/IMG_00017.jpg,properly_displayed,skirt,carpet,mixed,low_angle,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00018,properly_displayed/IMG_00018.jpg,properly_displayed,shorts,carpet,bright,top_down,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00019,properly_displayed/IMG_00019.jpg,properly_displayed,hoodie,outdoor_grass,cool,top_down,real_photo,"front view on hanger, centered",train
+IMG_00020,properly_displayed/IMG_00020.jpg,properly_displayed,shorts,bed,mixed,top_down,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00021,properly_displayed/IMG_00021.jpg,properly_displayed,shorts,outdoor_grass,warm,straight_on,real_photo,"front view on hanger, centered",train
+IMG_00022,properly_displayed/IMG_00022.jpg,properly_displayed,hoodie,carpet,bright,straight_on,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00023,properly_displayed/IMG_00023.jpg,properly_displayed,shorts,white,warm,front_45deg,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00024,properly_displayed/IMG_00024.jpg,properly_displayed,shorts,outdoor_grass,mixed,top_down,ai_generated,"front view on hanger, centered",train
+IMG_00025,properly_displayed/IMG_00025.jpg,properly_displayed,tshirt,white,warm,straight_on,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00026,properly_displayed/IMG_00026.jpg,properly_displayed,skirt,white,bright,low_angle,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00027,properly_displayed/IMG_00027.jpg,properly_displayed,hoodie,gray_wall,cool,front_45deg,real_photo,"front view on hanger, centered",train
+IMG_00028,properly_displayed/IMG_00028.jpg,properly_displayed,pants,table,dim,straight_on,real_photo,"front view on hanger, centered",train
+IMG_00029,properly_displayed/IMG_00029.jpg,properly_displayed,sweater,table,cool,top_down,real_photo,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00030,properly_displayed/IMG_00030.jpg,properly_displayed,dress,white,mixed,front_45deg,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00031,properly_displayed/IMG_00031.jpg,properly_displayed,shirt,gray_wall,bright,front_45deg,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00032,properly_displayed/IMG_00032.jpg,properly_displayed,dress,white,mixed,front_45deg,real_photo,"front view on hanger, centered",train
+IMG_00033,properly_displayed/IMG_00033.jpg,properly_displayed,pants,table,dim,low_angle,real_photo,"front view on hanger, centered",train
+IMG_00034,properly_displayed/IMG_00034.jpg,properly_displayed,jacket,wood_floor,bright,top_down,ai_generated,"front view on hanger, centered",val
+IMG_00035,properly_displayed/IMG_00035.jpg,properly_displayed,jacket,carpet,cool,top_down,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",test
+IMG_00036,properly_displayed/IMG_00036.jpg,properly_displayed,tshirt,carpet,warm,top_down,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00037,properly_displayed/IMG_00037.jpg,properly_displayed,shorts,carpet,dim,low_angle,real_photo,"front view on hanger, centered",test
+IMG_00038,properly_displayed/IMG_00038.jpg,properly_displayed,pants,outdoor_grass,bright,low_angle,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00039,properly_displayed/IMG_00039.jpg,properly_displayed,tshirt,gray_wall,mixed,top_down,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",test
+IMG_00040,properly_displayed/IMG_00040.jpg,properly_displayed,hoodie,carpet,cool,low_angle,real_photo,"front view on hanger, centered",train
+IMG_00041,properly_displayed/IMG_00041.jpg,properly_displayed,tshirt,wood_floor,cool,top_down,public_dataset,"front view on hanger, centered",train
+IMG_00042,properly_displayed/IMG_00042.jpg,properly_displayed,sweater,bed,cool,low_angle,real_photo,"front view on hanger, centered",train
+IMG_00043,properly_displayed/IMG_00043.jpg,properly_displayed,pants,white,mixed,top_down,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00044,properly_displayed/IMG_00044.jpg,properly_displayed,tshirt,table,cool,front_45deg,real_photo,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00045,properly_displayed/IMG_00045.jpg,properly_displayed,hoodie,white,mixed,top_down,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00046,properly_displayed/IMG_00046.jpg,properly_displayed,jacket,white,mixed,front_45deg,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00047,properly_displayed/IMG_00047.jpg,properly_displayed,skirt,white,cool,straight_on,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00048,properly_displayed/IMG_00048.jpg,properly_displayed,dress,wood_floor,warm,low_angle,real_photo,"front view on hanger, centered",train
+IMG_00049,properly_displayed/IMG_00049.jpg,properly_displayed,sweater,bed,bright,top_down,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00050,properly_displayed/IMG_00050.jpg,properly_displayed,shirt,table,dim,straight_on,real_photo,"front view on hanger, centered",train
+IMG_00051,properly_displayed/IMG_00051.jpg,properly_displayed,shirt,wood_floor,warm,straight_on,real_photo,"front view on hanger, centered",train
+IMG_00052,properly_displayed/IMG_00052.jpg,properly_displayed,skirt,outdoor_grass,mixed,top_down,ai_generated,"front view on hanger, centered",train
+IMG_00053,properly_displayed/IMG_00053.jpg,properly_displayed,shirt,wood_floor,warm,top_down,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00054,properly_displayed/IMG_00054.jpg,properly_displayed,jeans,bed,mixed,front_45deg,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",test
+IMG_00055,properly_displayed/IMG_00055.jpg,properly_displayed,jeans,table,cool,straight_on,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00056,properly_displayed/IMG_00056.jpg,properly_displayed,shirt,gray_wall,cool,straight_on,real_photo,"front view on hanger, centered",val
+IMG_00057,properly_displayed/IMG_00057.jpg,properly_displayed,hoodie,gray_wall,warm,front_45deg,public_dataset,"front view on hanger, centered",train
+IMG_00058,properly_displayed/IMG_00058.jpg,properly_displayed,shorts,white,bright,top_down,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00059,properly_displayed/IMG_00059.jpg,properly_displayed,shorts,white,warm,front_45deg,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",test
+IMG_00060,properly_displayed/IMG_00060.jpg,properly_displayed,jeans,bed,bright,straight_on,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00061,properly_displayed/IMG_00061.jpg,properly_displayed,shirt,bed,mixed,low_angle,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00062,properly_displayed/IMG_00062.jpg,properly_displayed,pants,outdoor_grass,dim,front_45deg,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00063,properly_displayed/IMG_00063.jpg,properly_displayed,hoodie,gray_wall,warm,low_angle,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00064,properly_displayed/IMG_00064.jpg,properly_displayed,jeans,wood_floor,bright,low_angle,public_dataset,"front view on hanger, centered",train
+IMG_00065,properly_displayed/IMG_00065.jpg,properly_displayed,pants,wood_floor,cool,straight_on,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00066,properly_displayed/IMG_00066.jpg,properly_displayed,pants,white,dim,low_angle,real_photo,"front view, flat, fully in frame, no heavy wrinkles",test
+IMG_00067,properly_displayed/IMG_00067.jpg,properly_displayed,jeans,bed,mixed,low_angle,ai_generated,"front view on hanger, centered",train
+IMG_00068,properly_displayed/IMG_00068.jpg,properly_displayed,tshirt,white,warm,front_45deg,ai_generated,"front view on hanger, centered",train
+IMG_00069,properly_displayed/IMG_00069.jpg,properly_displayed,tshirt,white,mixed,low_angle,real_photo,"front view on hanger, centered",train
+IMG_00070,properly_displayed/IMG_00070.jpg,properly_displayed,jacket,table,mixed,top_down,real_photo,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00071,properly_displayed/IMG_00071.jpg,properly_displayed,jeans,white,cool,top_down,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",test
+IMG_00072,properly_displayed/IMG_00072.jpg,properly_displayed,dress,carpet,bright,straight_on,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00073,properly_displayed/IMG_00073.jpg,properly_displayed,jeans,table,warm,low_angle,real_photo,"front view on hanger, centered",train
+IMG_00074,properly_displayed/IMG_00074.jpg,properly_displayed,shorts,wood_floor,dim,low_angle,ai_generated,"front view on hanger, centered",train
+IMG_00075,properly_displayed/IMG_00075.jpg,properly_displayed,hoodie,table,mixed,straight_on,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00076,properly_displayed/IMG_00076.jpg,properly_displayed,jeans,bed,dim,low_angle,public_dataset,"front view on hanger, centered",train
+IMG_00077,properly_displayed/IMG_00077.jpg,properly_displayed,sweater,carpet,cool,front_45deg,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00078,properly_displayed/IMG_00078.jpg,properly_displayed,shirt,bed,mixed,straight_on,real_photo,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00079,properly_displayed/IMG_00079.jpg,properly_displayed,jeans,wood_floor,dim,front_45deg,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00080,properly_displayed/IMG_00080.jpg,properly_displayed,sweater,table,bright,low_angle,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00081,properly_displayed/IMG_00081.jpg,properly_displayed,jacket,carpet,cool,front_45deg,real_photo,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00082,properly_displayed/IMG_00082.jpg,properly_displayed,shirt,outdoor_grass,cool,front_45deg,real_photo,"front view on hanger, centered",test
+IMG_00083,properly_displayed/IMG_00083.jpg,properly_displayed,tshirt,table,dim,top_down,ai_generated,"front view on hanger, centered",train
+IMG_00084,properly_displayed/IMG_00084.jpg,properly_displayed,shorts,table,mixed,straight_on,public_dataset,"front view on hanger, centered",train
+IMG_00085,properly_displayed/IMG_00085.jpg,properly_displayed,skirt,outdoor_grass,mixed,low_angle,public_dataset,"front view on hanger, centered",train
+IMG_00086,properly_displayed/IMG_00086.jpg,properly_displayed,hoodie,gray_wall,cool,low_angle,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00087,properly_displayed/IMG_00087.jpg,properly_displayed,jeans,outdoor_grass,mixed,low_angle,ai_generated,"front view on hanger, centered",train
+IMG_00088,properly_displayed/IMG_00088.jpg,properly_displayed,sweater,white,warm,front_45deg,real_photo,"front view on hanger, centered",train
+IMG_00089,properly_displayed/IMG_00089.jpg,properly_displayed,shorts,white,dim,front_45deg,real_photo,"front view, flat, fully in frame, no heavy wrinkles",test
+IMG_00090,properly_displayed/IMG_00090.jpg,properly_displayed,pants,white,cool,low_angle,real_photo,"front view on hanger, centered",train
+IMG_00091,properly_displayed/IMG_00091.jpg,properly_displayed,jacket,white,dim,low_angle,real_photo,"front view, flat, fully in frame, no heavy wrinkles",test
+IMG_00092,properly_displayed/IMG_00092.jpg,properly_displayed,skirt,carpet,cool,top_down,public_dataset,"front view on hanger, centered",train
+IMG_00093,properly_displayed/IMG_00093.jpg,properly_displayed,jacket,outdoor_grass,cool,front_45deg,ai_generated,"front view on hanger, centered",test
+IMG_00094,properly_displayed/IMG_00094.jpg,properly_displayed,jacket,carpet,bright,low_angle,real_photo,"front view on hanger, centered",test
+IMG_00095,properly_displayed/IMG_00095.jpg,properly_displayed,hoodie,outdoor_grass,cool,front_45deg,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00096,properly_displayed/IMG_00096.jpg,properly_displayed,jacket,table,mixed,top_down,real_photo,"front view on hanger, centered",val
+IMG_00097,properly_displayed/IMG_00097.jpg,properly_displayed,hoodie,outdoor_grass,cool,front_45deg,real_photo,"front view on hanger, centered",train
+IMG_00098,properly_displayed/IMG_00098.jpg,properly_displayed,dress,wood_floor,cool,straight_on,real_photo,"front view on hanger, centered",train
+IMG_00099,properly_displayed/IMG_00099.jpg,properly_displayed,jeans,outdoor_grass,cool,straight_on,public_dataset,"front view on hanger, centered",train
+IMG_00100,properly_displayed/IMG_00100.jpg,properly_displayed,tshirt,gray_wall,mixed,top_down,public_dataset,"front view on hanger, centered",train
+IMG_00101,properly_displayed/IMG_00101.jpg,properly_displayed,pants,gray_wall,bright,top_down,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00102,properly_displayed/IMG_00102.jpg,properly_displayed,pants,outdoor_grass,bright,front_45deg,real_photo,"front view on hanger, centered",train
+IMG_00103,properly_displayed/IMG_00103.jpg,properly_displayed,shirt,table,dim,low_angle,ai_generated,"front view on hanger, centered",test
+IMG_00104,properly_displayed/IMG_00104.jpg,properly_displayed,hoodie,table,mixed,top_down,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00105,properly_displayed/IMG_00105.jpg,properly_displayed,jeans,white,mixed,top_down,public_dataset,"front view on hanger, centered",train
+IMG_00106,properly_displayed/IMG_00106.jpg,properly_displayed,jacket,gray_wall,dim,top_down,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00107,properly_displayed/IMG_00107.jpg,properly_displayed,shirt,gray_wall,warm,top_down,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00108,properly_displayed/IMG_00108.jpg,properly_displayed,dress,table,cool,straight_on,real_photo,"front view on hanger, centered",train
+IMG_00109,properly_displayed/IMG_00109.jpg,properly_displayed,tshirt,outdoor_grass,cool,low_angle,real_photo,"front view on hanger, centered",train
+IMG_00110,properly_displayed/IMG_00110.jpg,properly_displayed,sweater,gray_wall,dim,low_angle,real_photo,"front view on hanger, centered",test
+IMG_00111,properly_displayed/IMG_00111.jpg,properly_displayed,skirt,outdoor_grass,mixed,low_angle,ai_generated,"front view on hanger, centered",train
+IMG_00112,properly_displayed/IMG_00112.jpg,properly_displayed,dress,outdoor_grass,dim,top_down,real_photo,"front view on hanger, centered",train
+IMG_00113,properly_displayed/IMG_00113.jpg,properly_displayed,pants,outdoor_grass,cool,low_angle,real_photo,"front view on hanger, centered",train
+IMG_00114,properly_displayed/IMG_00114.jpg,properly_displayed,dress,wood_floor,cool,front_45deg,real_photo,"front view on hanger, centered",train
+IMG_00115,properly_displayed/IMG_00115.jpg,properly_displayed,dress,bed,mixed,straight_on,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00116,properly_displayed/IMG_00116.jpg,properly_displayed,shirt,wood_floor,cool,low_angle,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00117,properly_displayed/IMG_00117.jpg,properly_displayed,sweater,gray_wall,cool,low_angle,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00118,properly_displayed/IMG_00118.jpg,properly_displayed,jeans,wood_floor,cool,front_45deg,real_photo,"front view on hanger, centered",train
+IMG_00119,properly_displayed/IMG_00119.jpg,properly_displayed,sweater,table,mixed,straight_on,ai_generated,"front view on hanger, centered",train
+IMG_00120,properly_displayed/IMG_00120.jpg,properly_displayed,dress,gray_wall,cool,straight_on,real_photo,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00121,properly_displayed/IMG_00121.jpg,properly_displayed,shirt,gray_wall,dim,straight_on,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00122,properly_displayed/IMG_00122.jpg,properly_displayed,pants,wood_floor,cool,straight_on,public_dataset,"front view on hanger, centered",test
+IMG_00123,properly_displayed/IMG_00123.jpg,properly_displayed,shirt,outdoor_grass,dim,straight_on,real_photo,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00124,properly_displayed/IMG_00124.jpg,properly_displayed,jeans,white,mixed,front_45deg,real_photo,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00125,properly_displayed/IMG_00125.jpg,properly_displayed,shorts,bed,dim,low_angle,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00126,properly_displayed/IMG_00126.jpg,properly_displayed,skirt,bed,cool,low_angle,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00127,properly_displayed/IMG_00127.jpg,properly_displayed,tshirt,bed,cool,top_down,public_dataset,"front view on hanger, centered",train
+IMG_00128,properly_displayed/IMG_00128.jpg,properly_displayed,sweater,white,mixed,top_down,real_photo,"front view on hanger, centered",train
+IMG_00129,properly_displayed/IMG_00129.jpg,properly_displayed,shirt,wood_floor,bright,low_angle,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00130,properly_displayed/IMG_00130.jpg,properly_displayed,shorts,carpet,cool,low_angle,real_photo,"front view on hanger, centered",train
+IMG_00131,properly_displayed/IMG_00131.jpg,properly_displayed,jeans,table,mixed,top_down,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00132,properly_displayed/IMG_00132.jpg,properly_displayed,pants,gray_wall,dim,straight_on,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00133,properly_displayed/IMG_00133.jpg,properly_displayed,pants,wood_floor,mixed,top_down,real_photo,"front view on hanger, centered",train
+IMG_00134,properly_displayed/IMG_00134.jpg,properly_displayed,sweater,gray_wall,mixed,low_angle,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00135,properly_displayed/IMG_00135.jpg,properly_displayed,jeans,gray_wall,warm,low_angle,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00136,properly_displayed/IMG_00136.jpg,properly_displayed,jeans,outdoor_grass,mixed,front_45deg,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00137,properly_displayed/IMG_00137.jpg,properly_displayed,hoodie,bed,dim,top_down,real_photo,"front view on hanger, centered",train
+IMG_00138,properly_displayed/IMG_00138.jpg,properly_displayed,skirt,gray_wall,mixed,straight_on,ai_generated,"front view on hanger, centered",train
+IMG_00139,properly_displayed/IMG_00139.jpg,properly_displayed,jeans,gray_wall,cool,straight_on,ai_generated,"front view on hanger, centered",train
+IMG_00140,properly_displayed/IMG_00140.jpg,properly_displayed,sweater,white,mixed,top_down,public_dataset,"front view on hanger, centered",train
+IMG_00141,properly_displayed/IMG_00141.jpg,properly_displayed,skirt,bed,bright,top_down,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00142,properly_displayed/IMG_00142.jpg,properly_displayed,jeans,table,bright,front_45deg,ai_generated,"front view on hanger, centered",test
+IMG_00143,properly_displayed/IMG_00143.jpg,properly_displayed,jeans,wood_floor,mixed,low_angle,ai_generated,"front view on hanger, centered",train
+IMG_00144,properly_displayed/IMG_00144.jpg,properly_displayed,shirt,carpet,warm,low_angle,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00145,properly_displayed/IMG_00145.jpg,properly_displayed,hoodie,bed,cool,low_angle,real_photo,"front view on hanger, centered",train
+IMG_00146,properly_displayed/IMG_00146.jpg,properly_displayed,shorts,white,cool,top_down,real_photo,"front view on hanger, centered",train
+IMG_00147,properly_displayed/IMG_00147.jpg,properly_displayed,shirt,outdoor_grass,cool,top_down,ai_generated,"front view on hanger, centered",train
+IMG_00148,properly_displayed/IMG_00148.jpg,properly_displayed,jacket,white,dim,straight_on,ai_generated,"front view on hanger, centered",train
+IMG_00149,properly_displayed/IMG_00149.jpg,properly_displayed,sweater,outdoor_grass,bright,front_45deg,real_photo,"front view, flat, fully in frame, no heavy wrinkles",test
+IMG_00150,properly_displayed/IMG_00150.jpg,properly_displayed,jeans,carpet,cool,top_down,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00151,properly_displayed/IMG_00151.jpg,properly_displayed,hoodie,bed,mixed,top_down,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00152,properly_displayed/IMG_00152.jpg,properly_displayed,pants,outdoor_grass,bright,low_angle,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00153,properly_displayed/IMG_00153.jpg,properly_displayed,sweater,gray_wall,warm,straight_on,ai_generated,"front view on hanger, centered",train
+IMG_00154,properly_displayed/IMG_00154.jpg,properly_displayed,sweater,wood_floor,cool,front_45deg,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00155,properly_displayed/IMG_00155.jpg,properly_displayed,shirt,bed,cool,straight_on,public_dataset,"front view on hanger, centered",train
+IMG_00156,properly_displayed/IMG_00156.jpg,properly_displayed,tshirt,bed,warm,low_angle,public_dataset,"front view on hanger, centered",train
+IMG_00157,properly_displayed/IMG_00157.jpg,properly_displayed,shorts,carpet,warm,straight_on,ai_generated,"front view on hanger, centered",train
+IMG_00158,properly_displayed/IMG_00158.jpg,properly_displayed,sweater,bed,dim,front_45deg,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00159,properly_displayed/IMG_00159.jpg,properly_displayed,jacket,white,warm,low_angle,public_dataset,"front view on hanger, centered",test
+IMG_00160,properly_displayed/IMG_00160.jpg,properly_displayed,jacket,gray_wall,dim,low_angle,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00161,properly_displayed/IMG_00161.jpg,properly_displayed,shorts,table,warm,top_down,public_dataset,"front view on hanger, centered",train
+IMG_00162,properly_displayed/IMG_00162.jpg,properly_displayed,shirt,table,cool,top_down,public_dataset,"front view on hanger, centered",test
+IMG_00163,properly_displayed/IMG_00163.jpg,properly_displayed,hoodie,white,cool,straight_on,real_photo,"front view on hanger, centered",train
+IMG_00164,properly_displayed/IMG_00164.jpg,properly_displayed,shirt,outdoor_grass,warm,low_angle,public_dataset,"front view on hanger, centered",train
+IMG_00165,properly_displayed/IMG_00165.jpg,properly_displayed,shorts,white,mixed,top_down,real_photo,"front view on hanger, centered",test
+IMG_00166,properly_displayed/IMG_00166.jpg,properly_displayed,pants,gray_wall,bright,low_angle,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",test
+IMG_00167,properly_displayed/IMG_00167.jpg,properly_displayed,sweater,wood_floor,warm,top_down,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00168,properly_displayed/IMG_00168.jpg,properly_displayed,jeans,bed,warm,low_angle,real_photo,"front view on hanger, centered",train
+IMG_00169,properly_displayed/IMG_00169.jpg,properly_displayed,skirt,gray_wall,dim,front_45deg,real_photo,"front view on hanger, centered",train
+IMG_00170,properly_displayed/IMG_00170.jpg,properly_displayed,skirt,gray_wall,dim,low_angle,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00171,properly_displayed/IMG_00171.jpg,properly_displayed,pants,carpet,warm,low_angle,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00172,properly_displayed/IMG_00172.jpg,properly_displayed,sweater,bed,mixed,front_45deg,real_photo,"front view on hanger, centered",train
+IMG_00173,properly_displayed/IMG_00173.jpg,properly_displayed,skirt,bed,cool,straight_on,ai_generated,"front view on hanger, centered",train
+IMG_00174,properly_displayed/IMG_00174.jpg,properly_displayed,pants,carpet,cool,top_down,real_photo,"front view on hanger, centered",test
+IMG_00175,properly_displayed/IMG_00175.jpg,properly_displayed,skirt,bed,warm,top_down,public_dataset,"front view on hanger, centered",train
+IMG_00176,properly_displayed/IMG_00176.jpg,properly_displayed,jeans,white,mixed,top_down,public_dataset,"front view on hanger, centered",train
+IMG_00177,properly_displayed/IMG_00177.jpg,properly_displayed,jeans,outdoor_grass,dim,straight_on,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00178,properly_displayed/IMG_00178.jpg,properly_displayed,skirt,bed,dim,top_down,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00179,properly_displayed/IMG_00179.jpg,properly_displayed,jeans,outdoor_grass,cool,top_down,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00180,properly_displayed/IMG_00180.jpg,properly_displayed,shirt,bed,warm,low_angle,real_photo,"front view, flat, fully in frame, no heavy wrinkles",test
+IMG_00181,properly_displayed/IMG_00181.jpg,properly_displayed,shorts,bed,mixed,straight_on,public_dataset,"front view on hanger, centered",train
+IMG_00182,properly_displayed/IMG_00182.jpg,properly_displayed,sweater,outdoor_grass,warm,straight_on,public_dataset,"front view on hanger, centered",train
+IMG_00183,properly_displayed/IMG_00183.jpg,properly_displayed,shirt,wood_floor,dim,low_angle,public_dataset,"front view on hanger, centered",val
+IMG_00184,properly_displayed/IMG_00184.jpg,properly_displayed,shirt,outdoor_grass,cool,top_down,real_photo,"front view, flat, fully in frame, no heavy wrinkles",test
+IMG_00185,properly_displayed/IMG_00185.jpg,properly_displayed,sweater,bed,warm,low_angle,public_dataset,"front view on hanger, centered",train
+IMG_00186,properly_displayed/IMG_00186.jpg,properly_displayed,shirt,gray_wall,dim,low_angle,real_photo,"front view on hanger, centered",train
+IMG_00187,properly_displayed/IMG_00187.jpg,properly_displayed,skirt,wood_floor,bright,low_angle,public_dataset,"front view on hanger, centered",train
+IMG_00188,properly_displayed/IMG_00188.jpg,properly_displayed,jacket,white,dim,top_down,public_dataset,"front view on hanger, centered",val
+IMG_00189,properly_displayed/IMG_00189.jpg,properly_displayed,sweater,white,bright,front_45deg,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00190,properly_displayed/IMG_00190.jpg,properly_displayed,jacket,carpet,warm,low_angle,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00191,properly_displayed/IMG_00191.jpg,properly_displayed,jacket,gray_wall,bright,low_angle,ai_generated,"front view on hanger, centered",train
+IMG_00192,properly_displayed/IMG_00192.jpg,properly_displayed,tshirt,gray_wall,warm,front_45deg,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00193,properly_displayed/IMG_00193.jpg,properly_displayed,dress,white,warm,straight_on,real_photo,"front view on hanger, centered",train
+IMG_00194,properly_displayed/IMG_00194.jpg,properly_displayed,pants,white,cool,top_down,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00195,properly_displayed/IMG_00195.jpg,properly_displayed,tshirt,outdoor_grass,warm,front_45deg,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",val
+IMG_00196,properly_displayed/IMG_00196.jpg,properly_displayed,shirt,outdoor_grass,mixed,front_45deg,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00197,properly_displayed/IMG_00197.jpg,properly_displayed,dress,outdoor_grass,dim,top_down,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00198,properly_displayed/IMG_00198.jpg,properly_displayed,hoodie,table,warm,front_45deg,real_photo,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00199,properly_displayed/IMG_00199.jpg,properly_displayed,hoodie,white,warm,front_45deg,ai_generated,"front view, flat, fully in frame, no heavy wrinkles",train
+IMG_00200,properly_displayed/IMG_00200.jpg,properly_displayed,hoodie,bed,bright,front_45deg,public_dataset,"front view, flat, fully in frame, no heavy wrinkles",test
+IMG_00201,inside_out/IMG_00201.jpg,inside_out,shirt,carpet,cool,straight_on,ai_generated,seams and inner lining visible,train
+IMG_00202,inside_out/IMG_00202.jpg,inside_out,sweater,table,dim,top_down,public_dataset,sleeves turned inside out,train
+IMG_00203,inside_out/IMG_00203.jpg,inside_out,shorts,bed,cool,top_down,real_photo,inner care label visible,train
+IMG_00204,inside_out/IMG_00204.jpg,inside_out,jacket,carpet,bright,low_angle,public_dataset,inner care label visible,train
+IMG_00205,inside_out/IMG_00205.jpg,inside_out,shirt,white,warm,front_45deg,real_photo,inner care label visible,val
+IMG_00206,inside_out/IMG_00206.jpg,inside_out,skirt,gray_wall,mixed,straight_on,real_photo,sleeves turned inside out,test
+IMG_00207,inside_out/IMG_00207.jpg,inside_out,shorts,bed,cool,low_angle,real_photo,sleeves turned inside out,test
+IMG_00208,inside_out/IMG_00208.jpg,inside_out,shirt,outdoor_grass,mixed,front_45deg,ai_generated,seams and inner lining visible,val
+IMG_00209,inside_out/IMG_00209.jpg,inside_out,jacket,bed,cool,low_angle,ai_generated,seams and inner lining visible,test
+IMG_00210,inside_out/IMG_00210.jpg,inside_out,dress,carpet,warm,straight_on,real_photo,seams and inner lining visible,train
+IMG_00211,inside_out/IMG_00211.jpg,inside_out,sweater,white,bright,top_down,real_photo,seams and inner lining visible,train
+IMG_00212,inside_out/IMG_00212.jpg,inside_out,dress,outdoor_grass,dim,top_down,ai_generated,sleeves turned inside out,val
+IMG_00213,inside_out/IMG_00213.jpg,inside_out,shorts,bed,bright,low_angle,real_photo,sleeves turned inside out,train
+IMG_00214,inside_out/IMG_00214.jpg,inside_out,jacket,outdoor_grass,bright,straight_on,ai_generated,inner care label visible,train
+IMG_00215,inside_out/IMG_00215.jpg,inside_out,shirt,table,mixed,front_45deg,real_photo,inner care label visible,train
+IMG_00216,inside_out/IMG_00216.jpg,inside_out,pants,outdoor_grass,bright,straight_on,public_dataset,inner care label visible,val
+IMG_00217,inside_out/IMG_00217.jpg,inside_out,shirt,outdoor_grass,warm,front_45deg,public_dataset,sleeves turned inside out,train
+IMG_00218,inside_out/IMG_00218.jpg,inside_out,skirt,table,mixed,top_down,ai_generated,sleeves turned inside out,train
+IMG_00219,inside_out/IMG_00219.jpg,inside_out,jeans,white,dim,straight_on,public_dataset,inner care label visible,train
+IMG_00220,inside_out/IMG_00220.jpg,inside_out,dress,bed,bright,front_45deg,public_dataset,sleeves turned inside out,test
+IMG_00221,inside_out/IMG_00221.jpg,inside_out,jacket,white,dim,top_down,real_photo,sleeves turned inside out,train
+IMG_00222,inside_out/IMG_00222.jpg,inside_out,pants,carpet,cool,low_angle,real_photo,inner care label visible,train
+IMG_00223,inside_out/IMG_00223.jpg,inside_out,jeans,gray_wall,warm,top_down,public_dataset,seams and inner lining visible,train
+IMG_00224,inside_out/IMG_00224.jpg,inside_out,hoodie,outdoor_grass,mixed,top_down,ai_generated,inner care label visible,val
+IMG_00225,inside_out/IMG_00225.jpg,inside_out,sweater,gray_wall,cool,low_angle,ai_generated,inner care label visible,train
+IMG_00226,inside_out/IMG_00226.jpg,inside_out,jeans,wood_floor,mixed,top_down,real_photo,seams and inner lining visible,val
+IMG_00227,inside_out/IMG_00227.jpg,inside_out,jeans,gray_wall,mixed,low_angle,ai_generated,inner care label visible,train
+IMG_00228,inside_out/IMG_00228.jpg,inside_out,tshirt,wood_floor,cool,top_down,real_photo,inner care label visible,test
+IMG_00229,inside_out/IMG_00229.jpg,inside_out,pants,outdoor_grass,dim,straight_on,real_photo,seams and inner lining visible,train
+IMG_00230,inside_out/IMG_00230.jpg,inside_out,tshirt,carpet,cool,front_45deg,real_photo,sleeves turned inside out,train
+IMG_00231,inside_out/IMG_00231.jpg,inside_out,pants,table,mixed,straight_on,real_photo,sleeves turned inside out,train
+IMG_00232,inside_out/IMG_00232.jpg,inside_out,tshirt,carpet,bright,low_angle,public_dataset,inner care label visible,val
+IMG_00233,inside_out/IMG_00233.jpg,inside_out,skirt,carpet,mixed,low_angle,public_dataset,inner care label visible,train
+IMG_00234,inside_out/IMG_00234.jpg,inside_out,jeans,white,cool,top_down,public_dataset,seams and inner lining visible,train
+IMG_00235,inside_out/IMG_00235.jpg,inside_out,skirt,carpet,warm,top_down,ai_generated,seams and inner lining visible,val
+IMG_00236,inside_out/IMG_00236.jpg,inside_out,pants,carpet,mixed,low_angle,ai_generated,inner care label visible,test
+IMG_00237,inside_out/IMG_00237.jpg,inside_out,jeans,gray_wall,warm,front_45deg,real_photo,seams and inner lining visible,train
+IMG_00238,inside_out/IMG_00238.jpg,inside_out,shirt,table,bright,front_45deg,public_dataset,inner care label visible,test
+IMG_00239,inside_out/IMG_00239.jpg,inside_out,dress,gray_wall,dim,front_45deg,real_photo,inner care label visible,train
+IMG_00240,inside_out/IMG_00240.jpg,inside_out,pants,wood_floor,mixed,front_45deg,public_dataset,sleeves turned inside out,train
+IMG_00241,inside_out/IMG_00241.jpg,inside_out,shirt,wood_floor,cool,low_angle,public_dataset,sleeves turned inside out,val
+IMG_00242,inside_out/IMG_00242.jpg,inside_out,sweater,gray_wall,mixed,straight_on,public_dataset,sleeves turned inside out,train
+IMG_00243,inside_out/IMG_00243.jpg,inside_out,dress,wood_floor,cool,top_down,ai_generated,sleeves turned inside out,train
+IMG_00244,inside_out/IMG_00244.jpg,inside_out,jeans,outdoor_grass,warm,top_down,real_photo,seams and inner lining visible,train
+IMG_00245,inside_out/IMG_00245.jpg,inside_out,jeans,carpet,cool,top_down,real_photo,inner care label visible,test
+IMG_00246,inside_out/IMG_00246.jpg,inside_out,shirt,gray_wall,bright,low_angle,ai_generated,sleeves turned inside out,train
+IMG_00247,inside_out/IMG_00247.jpg,inside_out,tshirt,carpet,mixed,front_45deg,real_photo,inner care label visible,train
+IMG_00248,inside_out/IMG_00248.jpg,inside_out,shorts,wood_floor,bright,low_angle,real_photo,inner care label visible,val
+IMG_00249,inside_out/IMG_00249.jpg,inside_out,shirt,table,dim,top_down,real_photo,inner care label visible,train
+IMG_00250,inside_out/IMG_00250.jpg,inside_out,sweater,table,mixed,front_45deg,real_photo,inner care label visible,val
+IMG_00251,inside_out/IMG_00251.jpg,inside_out,jacket,carpet,warm,top_down,public_dataset,sleeves turned inside out,train
+IMG_00252,inside_out/IMG_00252.jpg,inside_out,dress,white,warm,top_down,ai_generated,inner care label visible,train
+IMG_00253,inside_out/IMG_00253.jpg,inside_out,jeans,bed,mixed,front_45deg,real_photo,sleeves turned inside out,train
+IMG_00254,inside_out/IMG_00254.jpg,inside_out,hoodie,bed,warm,low_angle,real_photo,sleeves turned inside out,train
+IMG_00255,inside_out/IMG_00255.jpg,inside_out,shirt,bed,mixed,low_angle,ai_generated,inner care label visible,val
+IMG_00256,inside_out/IMG_00256.jpg,inside_out,hoodie,gray_wall,mixed,top_down,ai_generated,inner care label visible,val
+IMG_00257,inside_out/IMG_00257.jpg,inside_out,shorts,bed,bright,straight_on,real_photo,seams and inner lining visible,val
+IMG_00258,inside_out/IMG_00258.jpg,inside_out,dress,outdoor_grass,cool,front_45deg,real_photo,seams and inner lining visible,train
+IMG_00259,inside_out/IMG_00259.jpg,inside_out,hoodie,white,warm,top_down,ai_generated,sleeves turned inside out,train
+IMG_00260,inside_out/IMG_00260.jpg,inside_out,shorts,white,warm,front_45deg,ai_generated,seams and inner lining visible,test
+IMG_00261,inside_out/IMG_00261.jpg,inside_out,hoodie,wood_floor,mixed,front_45deg,public_dataset,seams and inner lining visible,train
+IMG_00262,inside_out/IMG_00262.jpg,inside_out,jacket,bed,dim,low_angle,ai_generated,sleeves turned inside out,train
+IMG_00263,inside_out/IMG_00263.jpg,inside_out,sweater,wood_floor,mixed,front_45deg,real_photo,inner care label visible,train
+IMG_00264,inside_out/IMG_00264.jpg,inside_out,pants,bed,mixed,low_angle,ai_generated,inner care label visible,val
+IMG_00265,inside_out/IMG_00265.jpg,inside_out,jacket,table,mixed,low_angle,public_dataset,seams and inner lining visible,val
+IMG_00266,inside_out/IMG_00266.jpg,inside_out,skirt,wood_floor,warm,top_down,ai_generated,inner care label visible,train
+IMG_00267,inside_out/IMG_00267.jpg,inside_out,shorts,white,mixed,top_down,real_photo,seams and inner lining visible,train
+IMG_00268,inside_out/IMG_00268.jpg,inside_out,jeans,carpet,mixed,front_45deg,public_dataset,seams and inner lining visible,test
+IMG_00269,inside_out/IMG_00269.jpg,inside_out,pants,outdoor_grass,cool,straight_on,public_dataset,inner care label visible,train
+IMG_00270,inside_out/IMG_00270.jpg,inside_out,tshirt,carpet,mixed,straight_on,real_photo,seams and inner lining visible,test
+IMG_00271,inside_out/IMG_00271.jpg,inside_out,dress,wood_floor,bright,straight_on,public_dataset,sleeves turned inside out,train
+IMG_00272,inside_out/IMG_00272.jpg,inside_out,dress,outdoor_grass,dim,front_45deg,real_photo,inner care label visible,val
+IMG_00273,inside_out/IMG_00273.jpg,inside_out,hoodie,outdoor_grass,cool,low_angle,ai_generated,seams and inner lining visible,train
+IMG_00274,inside_out/IMG_00274.jpg,inside_out,tshirt,bed,dim,front_45deg,ai_generated,sleeves turned inside out,train
+IMG_00275,inside_out/IMG_00275.jpg,inside_out,skirt,table,cool,top_down,public_dataset,seams and inner lining visible,train
+IMG_00276,inside_out/IMG_00276.jpg,inside_out,jeans,white,bright,front_45deg,ai_generated,sleeves turned inside out,val
+IMG_00277,inside_out/IMG_00277.jpg,inside_out,sweater,white,bright,low_angle,ai_generated,seams and inner lining visible,train
+IMG_00278,inside_out/IMG_00278.jpg,inside_out,shorts,table,dim,front_45deg,real_photo,seams and inner lining visible,train
+IMG_00279,inside_out/IMG_00279.jpg,inside_out,skirt,bed,dim,low_angle,real_photo,sleeves turned inside out,train
+IMG_00280,inside_out/IMG_00280.jpg,inside_out,shirt,table,warm,top_down,public_dataset,sleeves turned inside out,train
+IMG_00281,inside_out/IMG_00281.jpg,inside_out,shorts,outdoor_grass,mixed,top_down,real_photo,inner care label visible,train
+IMG_00282,inside_out/IMG_00282.jpg,inside_out,tshirt,gray_wall,cool,straight_on,real_photo,seams and inner lining visible,val
+IMG_00283,inside_out/IMG_00283.jpg,inside_out,dress,outdoor_grass,bright,straight_on,real_photo,sleeves turned inside out,test
+IMG_00284,inside_out/IMG_00284.jpg,inside_out,shirt,outdoor_grass,mixed,straight_on,real_photo,inner care label visible,val
+IMG_00285,inside_out/IMG_00285.jpg,inside_out,shorts,bed,dim,low_angle,public_dataset,inner care label visible,train
+IMG_00286,inside_out/IMG_00286.jpg,inside_out,hoodie,outdoor_grass,dim,top_down,public_dataset,inner care label visible,train
+IMG_00287,inside_out/IMG_00287.jpg,inside_out,tshirt,bed,dim,top_down,public_dataset,seams and inner lining visible,val
+IMG_00288,inside_out/IMG_00288.jpg,inside_out,dress,bed,mixed,low_angle,public_dataset,sleeves turned inside out,train
+IMG_00289,inside_out/IMG_00289.jpg,inside_out,sweater,bed,bright,front_45deg,real_photo,seams and inner lining visible,train
+IMG_00290,inside_out/IMG_00290.jpg,inside_out,dress,bed,bright,straight_on,ai_generated,inner care label visible,train
+IMG_00291,inside_out/IMG_00291.jpg,inside_out,sweater,carpet,warm,front_45deg,ai_generated,inner care label visible,train
+IMG_00292,inside_out/IMG_00292.jpg,inside_out,dress,outdoor_grass,mixed,straight_on,public_dataset,sleeves turned inside out,test
+IMG_00293,inside_out/IMG_00293.jpg,inside_out,jacket,white,cool,front_45deg,ai_generated,inner care label visible,test
+IMG_00294,inside_out/IMG_00294.jpg,inside_out,shirt,white,warm,straight_on,real_photo,sleeves turned inside out,test
+IMG_00295,inside_out/IMG_00295.jpg,inside_out,jacket,wood_floor,cool,straight_on,ai_generated,sleeves turned inside out,val
+IMG_00296,inside_out/IMG_00296.jpg,inside_out,dress,table,cool,straight_on,ai_generated,seams and inner lining visible,train
+IMG_00297,inside_out/IMG_00297.jpg,inside_out,shirt,gray_wall,cool,straight_on,ai_generated,sleeves turned inside out,train
+IMG_00298,inside_out/IMG_00298.jpg,inside_out,hoodie,white,dim,low_angle,real_photo,seams and inner lining visible,train
+IMG_00299,inside_out/IMG_00299.jpg,inside_out,pants,outdoor_grass,warm,straight_on,real_photo,sleeves turned inside out,train
+IMG_00300,inside_out/IMG_00300.jpg,inside_out,tshirt,table,dim,low_angle,public_dataset,inner care label visible,train
+IMG_00301,inside_out/IMG_00301.jpg,inside_out,sweater,outdoor_grass,bright,front_45deg,ai_generated,inner care label visible,train
+IMG_00302,inside_out/IMG_00302.jpg,inside_out,dress,gray_wall,warm,front_45deg,public_dataset,seams and inner lining visible,val
+IMG_00303,inside_out/IMG_00303.jpg,inside_out,hoodie,carpet,mixed,low_angle,public_dataset,seams and inner lining visible,train
+IMG_00304,inside_out/IMG_00304.jpg,inside_out,jeans,outdoor_grass,warm,low_angle,real_photo,sleeves turned inside out,train
+IMG_00305,inside_out/IMG_00305.jpg,inside_out,jeans,gray_wall,cool,front_45deg,real_photo,seams and inner lining visible,train
+IMG_00306,inside_out/IMG_00306.jpg,inside_out,sweater,wood_floor,cool,top_down,public_dataset,inner care label visible,train
+IMG_00307,inside_out/IMG_00307.jpg,inside_out,dress,gray_wall,bright,straight_on,public_dataset,seams and inner lining visible,train
+IMG_00308,inside_out/IMG_00308.jpg,inside_out,hoodie,outdoor_grass,warm,front_45deg,real_photo,seams and inner lining visible,train
+IMG_00309,inside_out/IMG_00309.jpg,inside_out,hoodie,wood_floor,cool,top_down,real_photo,sleeves turned inside out,train
+IMG_00310,inside_out/IMG_00310.jpg,inside_out,dress,carpet,mixed,front_45deg,ai_generated,seams and inner lining visible,train
+IMG_00311,inside_out/IMG_00311.jpg,inside_out,shirt,bed,cool,low_angle,ai_generated,inner care label visible,train
+IMG_00312,inside_out/IMG_00312.jpg,inside_out,skirt,white,dim,straight_on,ai_generated,inner care label visible,train
+IMG_00313,inside_out/IMG_00313.jpg,inside_out,sweater,gray_wall,mixed,straight_on,real_photo,sleeves turned inside out,train
+IMG_00314,inside_out/IMG_00314.jpg,inside_out,skirt,wood_floor,dim,low_angle,ai_generated,seams and inner lining visible,train
+IMG_00315,inside_out/IMG_00315.jpg,inside_out,shirt,table,dim,straight_on,real_photo,inner care label visible,test
+IMG_00316,inside_out/IMG_00316.jpg,inside_out,pants,bed,mixed,straight_on,public_dataset,inner care label visible,train
+IMG_00317,inside_out/IMG_00317.jpg,inside_out,pants,gray_wall,mixed,straight_on,real_photo,inner care label visible,train
+IMG_00318,inside_out/IMG_00318.jpg,inside_out,skirt,table,bright,front_45deg,ai_generated,sleeves turned inside out,train
+IMG_00319,inside_out/IMG_00319.jpg,inside_out,hoodie,wood_floor,mixed,straight_on,public_dataset,sleeves turned inside out,train
+IMG_00320,inside_out/IMG_00320.jpg,inside_out,tshirt,outdoor_grass,bright,top_down,real_photo,sleeves turned inside out,train
+IMG_00321,inside_out/IMG_00321.jpg,inside_out,skirt,bed,dim,low_angle,ai_generated,seams and inner lining visible,train
+IMG_00322,inside_out/IMG_00322.jpg,inside_out,sweater,gray_wall,mixed,straight_on,ai_generated,inner care label visible,val
+IMG_00323,inside_out/IMG_00323.jpg,inside_out,sweater,wood_floor,cool,straight_on,ai_generated,sleeves turned inside out,val
+IMG_00324,inside_out/IMG_00324.jpg,inside_out,tshirt,wood_floor,cool,low_angle,ai_generated,seams and inner lining visible,test
+IMG_00325,inside_out/IMG_00325.jpg,inside_out,dress,table,dim,straight_on,public_dataset,inner care label visible,train
+IMG_00326,inside_out/IMG_00326.jpg,inside_out,dress,carpet,dim,straight_on,ai_generated,seams and inner lining visible,train
+IMG_00327,inside_out/IMG_00327.jpg,inside_out,dress,wood_floor,cool,top_down,real_photo,seams and inner lining visible,train
+IMG_00328,inside_out/IMG_00328.jpg,inside_out,hoodie,white,bright,straight_on,public_dataset,sleeves turned inside out,train
+IMG_00329,inside_out/IMG_00329.jpg,inside_out,jacket,wood_floor,dim,straight_on,public_dataset,sleeves turned inside out,train
+IMG_00330,inside_out/IMG_00330.jpg,inside_out,dress,wood_floor,dim,low_angle,public_dataset,inner care label visible,train
+IMG_00331,inside_out/IMG_00331.jpg,inside_out,sweater,bed,cool,top_down,real_photo,inner care label visible,train
+IMG_00332,inside_out/IMG_00332.jpg,inside_out,shorts,carpet,dim,front_45deg,ai_generated,seams and inner lining visible,train
+IMG_00333,inside_out/IMG_00333.jpg,inside_out,tshirt,bed,cool,low_angle,real_photo,seams and inner lining visible,train
+IMG_00334,inside_out/IMG_00334.jpg,inside_out,shirt,carpet,dim,straight_on,public_dataset,inner care label visible,val
+IMG_00335,inside_out/IMG_00335.jpg,inside_out,dress,white,cool,top_down,ai_generated,seams and inner lining visible,train
+IMG_00336,inside_out/IMG_00336.jpg,inside_out,dress,table,warm,top_down,real_photo,inner care label visible,train
+IMG_00337,inside_out/IMG_00337.jpg,inside_out,shorts,bed,mixed,top_down,real_photo,seams and inner lining visible,train
+IMG_00338,inside_out/IMG_00338.jpg,inside_out,jacket,bed,warm,straight_on,public_dataset,seams and inner lining visible,train
+IMG_00339,inside_out/IMG_00339.jpg,inside_out,skirt,table,cool,top_down,real_photo,seams and inner lining visible,train
+IMG_00340,inside_out/IMG_00340.jpg,inside_out,dress,outdoor_grass,cool,low_angle,real_photo,sleeves turned inside out,train
+IMG_00341,inside_out/IMG_00341.jpg,inside_out,hoodie,bed,mixed,straight_on,real_photo,sleeves turned inside out,train
+IMG_00342,inside_out/IMG_00342.jpg,inside_out,jeans,table,warm,low_angle,public_dataset,inner care label visible,train
+IMG_00343,inside_out/IMG_00343.jpg,inside_out,sweater,outdoor_grass,bright,straight_on,real_photo,seams and inner lining visible,train
+IMG_00344,inside_out/IMG_00344.jpg,inside_out,jacket,table,warm,top_down,ai_generated,inner care label visible,train
+IMG_00345,inside_out/IMG_00345.jpg,inside_out,skirt,table,dim,top_down,ai_generated,seams and inner lining visible,train
+IMG_00346,inside_out/IMG_00346.jpg,inside_out,shorts,gray_wall,mixed,low_angle,real_photo,sleeves turned inside out,train
+IMG_00347,inside_out/IMG_00347.jpg,inside_out,pants,white,mixed,top_down,real_photo,inner care label visible,test
+IMG_00348,inside_out/IMG_00348.jpg,inside_out,dress,carpet,dim,low_angle,ai_generated,inner care label visible,val
+IMG_00349,inside_out/IMG_00349.jpg,inside_out,shorts,outdoor_grass,mixed,low_angle,public_dataset,sleeves turned inside out,val
+IMG_00350,inside_out/IMG_00350.jpg,inside_out,tshirt,gray_wall,dim,front_45deg,ai_generated,sleeves turned inside out,train
+IMG_00351,inside_out/IMG_00351.jpg,inside_out,sweater,table,cool,straight_on,public_dataset,inner care label visible,val
+IMG_00352,inside_out/IMG_00352.jpg,inside_out,shorts,bed,mixed,straight_on,ai_generated,sleeves turned inside out,train
+IMG_00353,inside_out/IMG_00353.jpg,inside_out,jeans,table,cool,front_45deg,public_dataset,inner care label visible,test
+IMG_00354,inside_out/IMG_00354.jpg,inside_out,shorts,bed,dim,straight_on,public_dataset,sleeves turned inside out,train
+IMG_00355,inside_out/IMG_00355.jpg,inside_out,pants,gray_wall,cool,straight_on,ai_generated,sleeves turned inside out,train
+IMG_00356,inside_out/IMG_00356.jpg,inside_out,jeans,bed,bright,low_angle,public_dataset,inner care label visible,val
+IMG_00357,inside_out/IMG_00357.jpg,inside_out,dress,outdoor_grass,dim,straight_on,real_photo,sleeves turned inside out,val
+IMG_00358,inside_out/IMG_00358.jpg,inside_out,shirt,bed,cool,straight_on,public_dataset,seams and inner lining visible,train
+IMG_00359,inside_out/IMG_00359.jpg,inside_out,pants,outdoor_grass,mixed,straight_on,public_dataset,sleeves turned inside out,train
+IMG_00360,inside_out/IMG_00360.jpg,inside_out,jeans,wood_floor,bright,front_45deg,real_photo,sleeves turned inside out,train
+IMG_00361,inside_out/IMG_00361.jpg,inside_out,shorts,wood_floor,dim,top_down,real_photo,inner care label visible,train
+IMG_00362,inside_out/IMG_00362.jpg,inside_out,sweater,white,dim,top_down,public_dataset,seams and inner lining visible,test
+IMG_00363,inside_out/IMG_00363.jpg,inside_out,jacket,gray_wall,cool,low_angle,ai_generated,inner care label visible,val
+IMG_00364,inside_out/IMG_00364.jpg,inside_out,dress,bed,bright,top_down,ai_generated,seams and inner lining visible,train
+IMG_00365,inside_out/IMG_00365.jpg,inside_out,shorts,gray_wall,bright,front_45deg,ai_generated,seams and inner lining visible,val
+IMG_00366,inside_out/IMG_00366.jpg,inside_out,tshirt,outdoor_grass,cool,low_angle,real_photo,sleeves turned inside out,train
+IMG_00367,inside_out/IMG_00367.jpg,inside_out,jeans,white,bright,straight_on,ai_generated,seams and inner lining visible,train
+IMG_00368,inside_out/IMG_00368.jpg,inside_out,dress,bed,cool,low_angle,public_dataset,seams and inner lining visible,train
+IMG_00369,inside_out/IMG_00369.jpg,inside_out,shorts,carpet,warm,front_45deg,public_dataset,inner care label visible,test
+IMG_00370,inside_out/IMG_00370.jpg,inside_out,hoodie,gray_wall,cool,straight_on,public_dataset,seams and inner lining visible,train
+IMG_00371,inside_out/IMG_00371.jpg,inside_out,dress,outdoor_grass,warm,front_45deg,real_photo,sleeves turned inside out,test
+IMG_00372,inside_out/IMG_00372.jpg,inside_out,jacket,outdoor_grass,cool,straight_on,real_photo,sleeves turned inside out,train
+IMG_00373,inside_out/IMG_00373.jpg,inside_out,shirt,wood_floor,dim,low_angle,real_photo,seams and inner lining visible,train
+IMG_00374,inside_out/IMG_00374.jpg,inside_out,tshirt,bed,cool,front_45deg,ai_generated,inner care label visible,train
+IMG_00375,inside_out/IMG_00375.jpg,inside_out,dress,bed,mixed,top_down,real_photo,inner care label visible,test
+IMG_00376,inside_out/IMG_00376.jpg,inside_out,pants,white,bright,low_angle,real_photo,inner care label visible,train
+IMG_00377,inside_out/IMG_00377.jpg,inside_out,shorts,gray_wall,warm,top_down,ai_generated,inner care label visible,train
+IMG_00378,inside_out/IMG_00378.jpg,inside_out,dress,table,dim,front_45deg,public_dataset,inner care label visible,train
+IMG_00379,inside_out/IMG_00379.jpg,inside_out,hoodie,carpet,mixed,straight_on,ai_generated,sleeves turned inside out,train
+IMG_00380,inside_out/IMG_00380.jpg,inside_out,sweater,outdoor_grass,mixed,front_45deg,public_dataset,sleeves turned inside out,test
+IMG_00381,inside_out/IMG_00381.jpg,inside_out,skirt,outdoor_grass,bright,low_angle,ai_generated,inner care label visible,val
+IMG_00382,inside_out/IMG_00382.jpg,inside_out,shirt,table,bright,top_down,public_dataset,sleeves turned inside out,train
+IMG_00383,inside_out/IMG_00383.jpg,inside_out,pants,table,mixed,front_45deg,real_photo,sleeves turned inside out,train
+IMG_00384,inside_out/IMG_00384.jpg,inside_out,sweater,white,dim,low_angle,real_photo,sleeves turned inside out,train
+IMG_00385,inside_out/IMG_00385.jpg,inside_out,sweater,outdoor_grass,bright,low_angle,real_photo,inner care label visible,train
+IMG_00386,inside_out/IMG_00386.jpg,inside_out,sweater,table,bright,low_angle,ai_generated,inner care label visible,train
+IMG_00387,inside_out/IMG_00387.jpg,inside_out,tshirt,carpet,warm,top_down,public_dataset,sleeves turned inside out,val
+IMG_00388,inside_out/IMG_00388.jpg,inside_out,shirt,white,cool,straight_on,public_dataset,sleeves turned inside out,train
+IMG_00389,inside_out/IMG_00389.jpg,inside_out,tshirt,white,cool,top_down,real_photo,seams and inner lining visible,val
+IMG_00390,inside_out/IMG_00390.jpg,inside_out,hoodie,outdoor_grass,cool,straight_on,public_dataset,inner care label visible,train
+IMG_00391,inside_out/IMG_00391.jpg,inside_out,sweater,outdoor_grass,cool,low_angle,real_photo,sleeves turned inside out,train
+IMG_00392,inside_out/IMG_00392.jpg,inside_out,shorts,wood_floor,warm,top_down,real_photo,sleeves turned inside out,val
+IMG_00393,inside_out/IMG_00393.jpg,inside_out,jacket,table,dim,front_45deg,public_dataset,seams and inner lining visible,train
+IMG_00394,inside_out/IMG_00394.jpg,inside_out,jeans,carpet,mixed,low_angle,ai_generated,seams and inner lining visible,test
+IMG_00395,inside_out/IMG_00395.jpg,inside_out,pants,carpet,warm,front_45deg,real_photo,sleeves turned inside out,train
+IMG_00396,inside_out/IMG_00396.jpg,inside_out,shirt,white,cool,top_down,real_photo,seams and inner lining visible,train
+IMG_00397,inside_out/IMG_00397.jpg,inside_out,shirt,table,bright,low_angle,ai_generated,sleeves turned inside out,train
+IMG_00398,inside_out/IMG_00398.jpg,inside_out,tshirt,wood_floor,bright,low_angle,ai_generated,sleeves turned inside out,train
+IMG_00399,inside_out/IMG_00399.jpg,inside_out,pants,outdoor_grass,bright,front_45deg,ai_generated,inner care label visible,test
+IMG_00400,inside_out/IMG_00400.jpg,inside_out,pants,outdoor_grass,mixed,straight_on,ai_generated,sleeves turned inside out,train
+IMG_00401,back_side/IMG_00401.jpg,back_side,dress,wood_floor,warm,front_45deg,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00402,back_side/IMG_00402.jpg,back_side,jacket,bed,warm,top_down,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00403,back_side/IMG_00403.jpg,back_side,jacket,table,cool,top_down,public_dataset,"back view on hanger, back label visible",train
+IMG_00404,back_side/IMG_00404.jpg,back_side,shorts,bed,cool,low_angle,real_photo,"back view on hanger, back label visible",val
+IMG_00405,back_side/IMG_00405.jpg,back_side,hoodie,outdoor_grass,mixed,low_angle,real_photo,"back view, neat, no front collar/buttons/zipper",test
+IMG_00406,back_side/IMG_00406.jpg,back_side,jeans,outdoor_grass,dim,low_angle,public_dataset,"back view on hanger, back label visible",train
+IMG_00407,back_side/IMG_00407.jpg,back_side,jacket,table,mixed,front_45deg,real_photo,"back view on hanger, back label visible",test
+IMG_00408,back_side/IMG_00408.jpg,back_side,pants,bed,bright,low_angle,public_dataset,"back view, neat, no front collar/buttons/zipper",test
+IMG_00409,back_side/IMG_00409.jpg,back_side,shorts,gray_wall,dim,top_down,real_photo,"back view, neat, no front collar/buttons/zipper",val
+IMG_00410,back_side/IMG_00410.jpg,back_side,shirt,wood_floor,mixed,front_45deg,ai_generated,"back view on hanger, back label visible",test
+IMG_00411,back_side/IMG_00411.jpg,back_side,jeans,white,dim,front_45deg,public_dataset,"back view, neat, no front collar/buttons/zipper",test
+IMG_00412,back_side/IMG_00412.jpg,back_side,sweater,wood_floor,mixed,front_45deg,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00413,back_side/IMG_00413.jpg,back_side,shorts,bed,warm,low_angle,ai_generated,"back view on hanger, back label visible",train
+IMG_00414,back_side/IMG_00414.jpg,back_side,jeans,bed,warm,low_angle,ai_generated,"back view on hanger, back label visible",val
+IMG_00415,back_side/IMG_00415.jpg,back_side,dress,wood_floor,warm,straight_on,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00416,back_side/IMG_00416.jpg,back_side,hoodie,white,warm,low_angle,real_photo,"back view, neat, no front collar/buttons/zipper",test
+IMG_00417,back_side/IMG_00417.jpg,back_side,dress,wood_floor,cool,front_45deg,ai_generated,"back view on hanger, back label visible",val
+IMG_00418,back_side/IMG_00418.jpg,back_side,jeans,outdoor_grass,cool,low_angle,ai_generated,"back view on hanger, back label visible",train
+IMG_00419,back_side/IMG_00419.jpg,back_side,hoodie,wood_floor,mixed,low_angle,real_photo,"back view, neat, no front collar/buttons/zipper",test
+IMG_00420,back_side/IMG_00420.jpg,back_side,shorts,white,bright,top_down,public_dataset,"back view on hanger, back label visible",train
+IMG_00421,back_side/IMG_00421.jpg,back_side,hoodie,outdoor_grass,dim,top_down,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00422,back_side/IMG_00422.jpg,back_side,pants,table,cool,straight_on,real_photo,"back view on hanger, back label visible",train
+IMG_00423,back_side/IMG_00423.jpg,back_side,sweater,white,bright,low_angle,real_photo,"back view on hanger, back label visible",val
+IMG_00424,back_side/IMG_00424.jpg,back_side,shorts,bed,bright,low_angle,public_dataset,"back view, neat, no front collar/buttons/zipper",test
+IMG_00425,back_side/IMG_00425.jpg,back_side,shirt,white,mixed,front_45deg,real_photo,"back view on hanger, back label visible",train
+IMG_00426,back_side/IMG_00426.jpg,back_side,dress,bed,cool,top_down,real_photo,"back view on hanger, back label visible",train
+IMG_00427,back_side/IMG_00427.jpg,back_side,sweater,table,dim,front_45deg,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00428,back_side/IMG_00428.jpg,back_side,tshirt,white,cool,low_angle,real_photo,"back view on hanger, back label visible",train
+IMG_00429,back_side/IMG_00429.jpg,back_side,tshirt,gray_wall,bright,front_45deg,real_photo,"back view on hanger, back label visible",train
+IMG_00430,back_side/IMG_00430.jpg,back_side,dress,table,bright,top_down,real_photo,"back view on hanger, back label visible",train
+IMG_00431,back_side/IMG_00431.jpg,back_side,jeans,white,bright,straight_on,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00432,back_side/IMG_00432.jpg,back_side,hoodie,outdoor_grass,warm,top_down,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00433,back_side/IMG_00433.jpg,back_side,jacket,white,warm,front_45deg,ai_generated,"back view on hanger, back label visible",train
+IMG_00434,back_side/IMG_00434.jpg,back_side,shorts,bed,cool,front_45deg,public_dataset,"back view, neat, no front collar/buttons/zipper",test
+IMG_00435,back_side/IMG_00435.jpg,back_side,shorts,gray_wall,warm,top_down,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00436,back_side/IMG_00436.jpg,back_side,shirt,bed,mixed,low_angle,public_dataset,"back view on hanger, back label visible",train
+IMG_00437,back_side/IMG_00437.jpg,back_side,tshirt,gray_wall,warm,low_angle,ai_generated,"back view on hanger, back label visible",test
+IMG_00438,back_side/IMG_00438.jpg,back_side,shorts,carpet,cool,front_45deg,ai_generated,"back view on hanger, back label visible",train
+IMG_00439,back_side/IMG_00439.jpg,back_side,shirt,outdoor_grass,mixed,straight_on,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00440,back_side/IMG_00440.jpg,back_side,shirt,bed,dim,low_angle,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00441,back_side/IMG_00441.jpg,back_side,jacket,bed,warm,top_down,real_photo,"back view on hanger, back label visible",train
+IMG_00442,back_side/IMG_00442.jpg,back_side,sweater,bed,warm,top_down,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00443,back_side/IMG_00443.jpg,back_side,jacket,carpet,mixed,low_angle,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00444,back_side/IMG_00444.jpg,back_side,dress,table,bright,straight_on,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00445,back_side/IMG_00445.jpg,back_side,jeans,carpet,cool,top_down,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00446,back_side/IMG_00446.jpg,back_side,skirt,table,dim,low_angle,real_photo,"back view on hanger, back label visible",test
+IMG_00447,back_side/IMG_00447.jpg,back_side,jeans,bed,cool,front_45deg,real_photo,"back view on hanger, back label visible",train
+IMG_00448,back_side/IMG_00448.jpg,back_side,jeans,carpet,warm,low_angle,public_dataset,"back view on hanger, back label visible",train
+IMG_00449,back_side/IMG_00449.jpg,back_side,jeans,wood_floor,cool,front_45deg,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00450,back_side/IMG_00450.jpg,back_side,jeans,white,cool,straight_on,public_dataset,"back view on hanger, back label visible",test
+IMG_00451,back_side/IMG_00451.jpg,back_side,dress,carpet,warm,low_angle,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00452,back_side/IMG_00452.jpg,back_side,jeans,bed,mixed,front_45deg,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00453,back_side/IMG_00453.jpg,back_side,jacket,bed,warm,low_angle,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00454,back_side/IMG_00454.jpg,back_side,dress,carpet,warm,low_angle,real_photo,"back view, neat, no front collar/buttons/zipper",val
+IMG_00455,back_side/IMG_00455.jpg,back_side,skirt,table,dim,top_down,public_dataset,"back view on hanger, back label visible",train
+IMG_00456,back_side/IMG_00456.jpg,back_side,pants,carpet,warm,top_down,public_dataset,"back view on hanger, back label visible",train
+IMG_00457,back_side/IMG_00457.jpg,back_side,sweater,wood_floor,warm,front_45deg,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00458,back_side/IMG_00458.jpg,back_side,jacket,outdoor_grass,cool,top_down,ai_generated,"back view on hanger, back label visible",test
+IMG_00459,back_side/IMG_00459.jpg,back_side,skirt,carpet,mixed,low_angle,ai_generated,"back view on hanger, back label visible",train
+IMG_00460,back_side/IMG_00460.jpg,back_side,shorts,table,bright,top_down,public_dataset,"back view on hanger, back label visible",train
+IMG_00461,back_side/IMG_00461.jpg,back_side,hoodie,gray_wall,mixed,top_down,ai_generated,"back view on hanger, back label visible",train
+IMG_00462,back_side/IMG_00462.jpg,back_side,dress,outdoor_grass,cool,top_down,real_photo,"back view on hanger, back label visible",train
+IMG_00463,back_side/IMG_00463.jpg,back_side,pants,table,mixed,front_45deg,ai_generated,"back view on hanger, back label visible",train
+IMG_00464,back_side/IMG_00464.jpg,back_side,sweater,outdoor_grass,mixed,front_45deg,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00465,back_side/IMG_00465.jpg,back_side,sweater,white,warm,low_angle,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00466,back_side/IMG_00466.jpg,back_side,shirt,outdoor_grass,dim,straight_on,real_photo,"back view on hanger, back label visible",val
+IMG_00467,back_side/IMG_00467.jpg,back_side,pants,table,cool,straight_on,ai_generated,"back view on hanger, back label visible",train
+IMG_00468,back_side/IMG_00468.jpg,back_side,sweater,bed,bright,straight_on,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00469,back_side/IMG_00469.jpg,back_side,tshirt,outdoor_grass,warm,top_down,ai_generated,"back view, neat, no front collar/buttons/zipper",val
+IMG_00470,back_side/IMG_00470.jpg,back_side,pants,table,dim,front_45deg,real_photo,"back view on hanger, back label visible",val
+IMG_00471,back_side/IMG_00471.jpg,back_side,sweater,wood_floor,cool,front_45deg,real_photo,"back view on hanger, back label visible",train
+IMG_00472,back_side/IMG_00472.jpg,back_side,jacket,white,mixed,front_45deg,ai_generated,"back view on hanger, back label visible",val
+IMG_00473,back_side/IMG_00473.jpg,back_side,jacket,white,dim,front_45deg,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00474,back_side/IMG_00474.jpg,back_side,skirt,white,mixed,front_45deg,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00475,back_side/IMG_00475.jpg,back_side,sweater,white,warm,low_angle,ai_generated,"back view on hanger, back label visible",train
+IMG_00476,back_side/IMG_00476.jpg,back_side,skirt,carpet,mixed,low_angle,ai_generated,"back view on hanger, back label visible",train
+IMG_00477,back_side/IMG_00477.jpg,back_side,dress,outdoor_grass,cool,front_45deg,public_dataset,"back view on hanger, back label visible",train
+IMG_00478,back_side/IMG_00478.jpg,back_side,skirt,table,bright,front_45deg,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00479,back_side/IMG_00479.jpg,back_side,jeans,white,dim,straight_on,ai_generated,"back view on hanger, back label visible",train
+IMG_00480,back_side/IMG_00480.jpg,back_side,jacket,table,dim,low_angle,ai_generated,"back view on hanger, back label visible",train
+IMG_00481,back_side/IMG_00481.jpg,back_side,shorts,gray_wall,dim,front_45deg,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00482,back_side/IMG_00482.jpg,back_side,hoodie,bed,cool,top_down,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00483,back_side/IMG_00483.jpg,back_side,sweater,wood_floor,dim,low_angle,public_dataset,"back view on hanger, back label visible",test
+IMG_00484,back_side/IMG_00484.jpg,back_side,jacket,gray_wall,cool,low_angle,public_dataset,"back view on hanger, back label visible",train
+IMG_00485,back_side/IMG_00485.jpg,back_side,sweater,wood_floor,bright,top_down,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00486,back_side/IMG_00486.jpg,back_side,jeans,white,warm,front_45deg,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00487,back_side/IMG_00487.jpg,back_side,sweater,table,cool,top_down,ai_generated,"back view on hanger, back label visible",train
+IMG_00488,back_side/IMG_00488.jpg,back_side,shorts,outdoor_grass,warm,top_down,public_dataset,"back view on hanger, back label visible",val
+IMG_00489,back_side/IMG_00489.jpg,back_side,shorts,wood_floor,cool,top_down,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00490,back_side/IMG_00490.jpg,back_side,jeans,outdoor_grass,bright,low_angle,real_photo,"back view, neat, no front collar/buttons/zipper",val
+IMG_00491,back_side/IMG_00491.jpg,back_side,sweater,outdoor_grass,bright,front_45deg,real_photo,"back view on hanger, back label visible",train
+IMG_00492,back_side/IMG_00492.jpg,back_side,skirt,gray_wall,cool,front_45deg,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00493,back_side/IMG_00493.jpg,back_side,pants,outdoor_grass,bright,straight_on,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00494,back_side/IMG_00494.jpg,back_side,dress,gray_wall,warm,straight_on,ai_generated,"back view, neat, no front collar/buttons/zipper",val
+IMG_00495,back_side/IMG_00495.jpg,back_side,hoodie,outdoor_grass,cool,top_down,public_dataset,"back view, neat, no front collar/buttons/zipper",test
+IMG_00496,back_side/IMG_00496.jpg,back_side,hoodie,wood_floor,dim,straight_on,public_dataset,"back view on hanger, back label visible",test
+IMG_00497,back_side/IMG_00497.jpg,back_side,sweater,wood_floor,mixed,straight_on,ai_generated,"back view on hanger, back label visible",train
+IMG_00498,back_side/IMG_00498.jpg,back_side,sweater,white,bright,low_angle,ai_generated,"back view on hanger, back label visible",train
+IMG_00499,back_side/IMG_00499.jpg,back_side,dress,carpet,cool,straight_on,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00500,back_side/IMG_00500.jpg,back_side,sweater,gray_wall,warm,top_down,public_dataset,"back view on hanger, back label visible",train
+IMG_00501,back_side/IMG_00501.jpg,back_side,pants,carpet,dim,low_angle,real_photo,"back view on hanger, back label visible",train
+IMG_00502,back_side/IMG_00502.jpg,back_side,dress,table,mixed,front_45deg,ai_generated,"back view on hanger, back label visible",train
+IMG_00503,back_side/IMG_00503.jpg,back_side,dress,gray_wall,bright,top_down,real_photo,"back view on hanger, back label visible",val
+IMG_00504,back_side/IMG_00504.jpg,back_side,tshirt,white,dim,low_angle,ai_generated,"back view on hanger, back label visible",train
+IMG_00505,back_side/IMG_00505.jpg,back_side,pants,gray_wall,dim,straight_on,real_photo,"back view on hanger, back label visible",val
+IMG_00506,back_side/IMG_00506.jpg,back_side,shirt,gray_wall,warm,straight_on,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00507,back_side/IMG_00507.jpg,back_side,tshirt,carpet,warm,front_45deg,ai_generated,"back view, neat, no front collar/buttons/zipper",test
+IMG_00508,back_side/IMG_00508.jpg,back_side,shirt,white,dim,low_angle,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00509,back_side/IMG_00509.jpg,back_side,shorts,gray_wall,cool,top_down,real_photo,"back view on hanger, back label visible",train
+IMG_00510,back_side/IMG_00510.jpg,back_side,shirt,outdoor_grass,cool,front_45deg,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00511,back_side/IMG_00511.jpg,back_side,jacket,white,bright,top_down,real_photo,"back view on hanger, back label visible",val
+IMG_00512,back_side/IMG_00512.jpg,back_side,hoodie,carpet,dim,front_45deg,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00513,back_side/IMG_00513.jpg,back_side,skirt,gray_wall,dim,low_angle,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00514,back_side/IMG_00514.jpg,back_side,hoodie,carpet,mixed,low_angle,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00515,back_side/IMG_00515.jpg,back_side,shirt,wood_floor,bright,low_angle,real_photo,"back view on hanger, back label visible",val
+IMG_00516,back_side/IMG_00516.jpg,back_side,dress,outdoor_grass,dim,front_45deg,real_photo,"back view, neat, no front collar/buttons/zipper",val
+IMG_00517,back_side/IMG_00517.jpg,back_side,pants,table,mixed,straight_on,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00518,back_side/IMG_00518.jpg,back_side,jeans,wood_floor,mixed,front_45deg,public_dataset,"back view on hanger, back label visible",train
+IMG_00519,back_side/IMG_00519.jpg,back_side,tshirt,outdoor_grass,dim,low_angle,real_photo,"back view, neat, no front collar/buttons/zipper",val
+IMG_00520,back_side/IMG_00520.jpg,back_side,sweater,gray_wall,mixed,top_down,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00521,back_side/IMG_00521.jpg,back_side,dress,bed,dim,low_angle,public_dataset,"back view on hanger, back label visible",test
+IMG_00522,back_side/IMG_00522.jpg,back_side,dress,table,dim,low_angle,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00523,back_side/IMG_00523.jpg,back_side,tshirt,table,bright,top_down,real_photo,"back view, neat, no front collar/buttons/zipper",test
+IMG_00524,back_side/IMG_00524.jpg,back_side,tshirt,outdoor_grass,cool,straight_on,ai_generated,"back view on hanger, back label visible",val
+IMG_00525,back_side/IMG_00525.jpg,back_side,jacket,gray_wall,cool,top_down,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00526,back_side/IMG_00526.jpg,back_side,jeans,white,warm,top_down,ai_generated,"back view, neat, no front collar/buttons/zipper",val
+IMG_00527,back_side/IMG_00527.jpg,back_side,hoodie,table,warm,low_angle,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00528,back_side/IMG_00528.jpg,back_side,jeans,gray_wall,cool,front_45deg,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00529,back_side/IMG_00529.jpg,back_side,jacket,white,cool,top_down,real_photo,"back view, neat, no front collar/buttons/zipper",test
+IMG_00530,back_side/IMG_00530.jpg,back_side,shirt,white,dim,top_down,real_photo,"back view on hanger, back label visible",train
+IMG_00531,back_side/IMG_00531.jpg,back_side,shorts,table,warm,front_45deg,real_photo,"back view on hanger, back label visible",test
+IMG_00532,back_side/IMG_00532.jpg,back_side,shirt,outdoor_grass,bright,straight_on,public_dataset,"back view on hanger, back label visible",train
+IMG_00533,back_side/IMG_00533.jpg,back_side,shorts,white,warm,top_down,ai_generated,"back view on hanger, back label visible",train
+IMG_00534,back_side/IMG_00534.jpg,back_side,tshirt,carpet,mixed,front_45deg,real_photo,"back view on hanger, back label visible",test
+IMG_00535,back_side/IMG_00535.jpg,back_side,shirt,table,bright,front_45deg,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00536,back_side/IMG_00536.jpg,back_side,tshirt,outdoor_grass,bright,front_45deg,real_photo,"back view on hanger, back label visible",train
+IMG_00537,back_side/IMG_00537.jpg,back_side,jacket,wood_floor,dim,top_down,ai_generated,"back view on hanger, back label visible",train
+IMG_00538,back_side/IMG_00538.jpg,back_side,pants,bed,dim,low_angle,public_dataset,"back view on hanger, back label visible",train
+IMG_00539,back_side/IMG_00539.jpg,back_side,jeans,outdoor_grass,bright,straight_on,real_photo,"back view, neat, no front collar/buttons/zipper",val
+IMG_00540,back_side/IMG_00540.jpg,back_side,hoodie,wood_floor,mixed,top_down,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00541,back_side/IMG_00541.jpg,back_side,sweater,outdoor_grass,warm,straight_on,real_photo,"back view on hanger, back label visible",train
+IMG_00542,back_side/IMG_00542.jpg,back_side,tshirt,bed,dim,straight_on,ai_generated,"back view on hanger, back label visible",train
+IMG_00543,back_side/IMG_00543.jpg,back_side,skirt,wood_floor,cool,straight_on,ai_generated,"back view on hanger, back label visible",train
+IMG_00544,back_side/IMG_00544.jpg,back_side,pants,gray_wall,mixed,front_45deg,real_photo,"back view on hanger, back label visible",train
+IMG_00545,back_side/IMG_00545.jpg,back_side,tshirt,wood_floor,mixed,straight_on,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00546,back_side/IMG_00546.jpg,back_side,dress,white,cool,straight_on,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00547,back_side/IMG_00547.jpg,back_side,jacket,carpet,bright,front_45deg,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00548,back_side/IMG_00548.jpg,back_side,tshirt,wood_floor,mixed,low_angle,public_dataset,"back view on hanger, back label visible",train
+IMG_00549,back_side/IMG_00549.jpg,back_side,sweater,gray_wall,bright,top_down,ai_generated,"back view on hanger, back label visible",test
+IMG_00550,back_side/IMG_00550.jpg,back_side,shirt,table,mixed,top_down,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00551,back_side/IMG_00551.jpg,back_side,pants,bed,warm,straight_on,public_dataset,"back view on hanger, back label visible",val
+IMG_00552,back_side/IMG_00552.jpg,back_side,dress,bed,cool,straight_on,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00553,back_side/IMG_00553.jpg,back_side,hoodie,outdoor_grass,mixed,top_down,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00554,back_side/IMG_00554.jpg,back_side,sweater,carpet,warm,low_angle,real_photo,"back view on hanger, back label visible",val
+IMG_00555,back_side/IMG_00555.jpg,back_side,pants,carpet,warm,low_angle,real_photo,"back view, neat, no front collar/buttons/zipper",val
+IMG_00556,back_side/IMG_00556.jpg,back_side,shirt,wood_floor,warm,top_down,real_photo,"back view on hanger, back label visible",train
+IMG_00557,back_side/IMG_00557.jpg,back_side,hoodie,white,dim,straight_on,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00558,back_side/IMG_00558.jpg,back_side,jeans,bed,dim,top_down,public_dataset,"back view on hanger, back label visible",train
+IMG_00559,back_side/IMG_00559.jpg,back_side,shorts,gray_wall,mixed,front_45deg,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00560,back_side/IMG_00560.jpg,back_side,hoodie,white,bright,top_down,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00561,back_side/IMG_00561.jpg,back_side,hoodie,wood_floor,cool,straight_on,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00562,back_side/IMG_00562.jpg,back_side,skirt,table,warm,top_down,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00563,back_side/IMG_00563.jpg,back_side,pants,gray_wall,cool,front_45deg,real_photo,"back view on hanger, back label visible",test
+IMG_00564,back_side/IMG_00564.jpg,back_side,shirt,white,cool,top_down,real_photo,"back view on hanger, back label visible",test
+IMG_00565,back_side/IMG_00565.jpg,back_side,jacket,carpet,bright,low_angle,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00566,back_side/IMG_00566.jpg,back_side,dress,wood_floor,dim,straight_on,real_photo,"back view, neat, no front collar/buttons/zipper",test
+IMG_00567,back_side/IMG_00567.jpg,back_side,tshirt,table,mixed,front_45deg,ai_generated,"back view on hanger, back label visible",train
+IMG_00568,back_side/IMG_00568.jpg,back_side,jacket,table,cool,top_down,real_photo,"back view on hanger, back label visible",val
+IMG_00569,back_side/IMG_00569.jpg,back_side,hoodie,carpet,dim,front_45deg,ai_generated,"back view, neat, no front collar/buttons/zipper",test
+IMG_00570,back_side/IMG_00570.jpg,back_side,jacket,outdoor_grass,warm,low_angle,ai_generated,"back view on hanger, back label visible",train
+IMG_00571,back_side/IMG_00571.jpg,back_side,dress,table,mixed,straight_on,real_photo,"back view, neat, no front collar/buttons/zipper",test
+IMG_00572,back_side/IMG_00572.jpg,back_side,tshirt,bed,mixed,front_45deg,real_photo,"back view on hanger, back label visible",train
+IMG_00573,back_side/IMG_00573.jpg,back_side,tshirt,outdoor_grass,cool,straight_on,public_dataset,"back view, neat, no front collar/buttons/zipper",test
+IMG_00574,back_side/IMG_00574.jpg,back_side,hoodie,white,dim,front_45deg,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00575,back_side/IMG_00575.jpg,back_side,pants,table,cool,straight_on,public_dataset,"back view, neat, no front collar/buttons/zipper",train
+IMG_00576,back_side/IMG_00576.jpg,back_side,hoodie,wood_floor,mixed,straight_on,public_dataset,"back view on hanger, back label visible",train
+IMG_00577,back_side/IMG_00577.jpg,back_side,skirt,white,warm,front_45deg,ai_generated,"back view, neat, no front collar/buttons/zipper",val
+IMG_00578,back_side/IMG_00578.jpg,back_side,sweater,table,warm,front_45deg,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00579,back_side/IMG_00579.jpg,back_side,tshirt,wood_floor,mixed,front_45deg,real_photo,"back view on hanger, back label visible",test
+IMG_00580,back_side/IMG_00580.jpg,back_side,tshirt,bed,mixed,front_45deg,public_dataset,"back view on hanger, back label visible",train
+IMG_00581,back_side/IMG_00581.jpg,back_side,hoodie,outdoor_grass,warm,top_down,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00582,back_side/IMG_00582.jpg,back_side,shirt,outdoor_grass,mixed,straight_on,public_dataset,"back view on hanger, back label visible",train
+IMG_00583,back_side/IMG_00583.jpg,back_side,jacket,table,bright,straight_on,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00584,back_side/IMG_00584.jpg,back_side,hoodie,gray_wall,cool,low_angle,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00585,back_side/IMG_00585.jpg,back_side,shorts,gray_wall,mixed,straight_on,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00586,back_side/IMG_00586.jpg,back_side,jacket,bed,warm,front_45deg,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00587,back_side/IMG_00587.jpg,back_side,skirt,carpet,mixed,top_down,real_photo,"back view on hanger, back label visible",train
+IMG_00588,back_side/IMG_00588.jpg,back_side,skirt,wood_floor,mixed,top_down,public_dataset,"back view, neat, no front collar/buttons/zipper",val
+IMG_00589,back_side/IMG_00589.jpg,back_side,dress,gray_wall,bright,front_45deg,real_photo,"back view on hanger, back label visible",val
+IMG_00590,back_side/IMG_00590.jpg,back_side,hoodie,gray_wall,bright,straight_on,ai_generated,"back view on hanger, back label visible",train
+IMG_00591,back_side/IMG_00591.jpg,back_side,pants,wood_floor,bright,straight_on,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00592,back_side/IMG_00592.jpg,back_side,tshirt,white,cool,low_angle,public_dataset,"back view, neat, no front collar/buttons/zipper",test
+IMG_00593,back_side/IMG_00593.jpg,back_side,jacket,carpet,cool,straight_on,ai_generated,"back view, neat, no front collar/buttons/zipper",train
+IMG_00594,back_side/IMG_00594.jpg,back_side,sweater,outdoor_grass,mixed,front_45deg,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00595,back_side/IMG_00595.jpg,back_side,tshirt,bed,bright,straight_on,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00596,back_side/IMG_00596.jpg,back_side,shirt,bed,dim,low_angle,real_photo,"back view, neat, no front collar/buttons/zipper",train
+IMG_00597,back_side/IMG_00597.jpg,back_side,shorts,white,warm,low_angle,public_dataset,"back view on hanger, back label visible",val
+IMG_00598,back_side/IMG_00598.jpg,back_side,hoodie,table,cool,front_45deg,real_photo,"back view on hanger, back label visible",train
+IMG_00599,back_side/IMG_00599.jpg,back_side,pants,wood_floor,cool,straight_on,ai_generated,"back view on hanger, back label visible",val
+IMG_00600,back_side/IMG_00600.jpg,back_side,pants,white,bright,low_angle,ai_generated,"back view on hanger, back label visible",test
+IMG_00601,poorly_positioned/IMG_00601.jpg,poorly_positioned,hoodie,white,warm,top_down,ai_generated,skewed / tilted,test
+IMG_00602,poorly_positioned/IMG_00602.jpg,poorly_positioned,skirt,carpet,dim,top_down,real_photo,unevenly folded,train
+IMG_00603,poorly_positioned/IMG_00603.jpg,poorly_positioned,jeans,white,cool,top_down,real_photo,partially out of frame,train
+IMG_00604,poorly_positioned/IMG_00604.jpg,poorly_positioned,sweater,carpet,warm,top_down,ai_generated,partially out of frame,train
+IMG_00605,poorly_positioned/IMG_00605.jpg,poorly_positioned,hoodie,bed,cool,straight_on,real_photo,crumpled,train
+IMG_00606,poorly_positioned/IMG_00606.jpg,poorly_positioned,jeans,carpet,cool,straight_on,real_photo,skewed / tilted,train
+IMG_00607,poorly_positioned/IMG_00607.jpg,poorly_positioned,skirt,white,dim,top_down,real_photo,skewed / tilted,train
+IMG_00608,poorly_positioned/IMG_00608.jpg,poorly_positioned,shorts,carpet,mixed,front_45deg,ai_generated,partially out of frame,train
+IMG_00609,poorly_positioned/IMG_00609.jpg,poorly_positioned,shorts,carpet,mixed,low_angle,ai_generated,unevenly folded,train
+IMG_00610,poorly_positioned/IMG_00610.jpg,poorly_positioned,sweater,bed,bright,low_angle,public_dataset,heap on floor,train
+IMG_00611,poorly_positioned/IMG_00611.jpg,poorly_positioned,tshirt,table,mixed,front_45deg,real_photo,partially out of frame,train
+IMG_00612,poorly_positioned/IMG_00612.jpg,poorly_positioned,hoodie,wood_floor,dim,front_45deg,real_photo,partially out of frame,test
+IMG_00613,poorly_positioned/IMG_00613.jpg,poorly_positioned,shirt,gray_wall,cool,front_45deg,public_dataset,heap on floor,train
+IMG_00614,poorly_positioned/IMG_00614.jpg,poorly_positioned,hoodie,outdoor_grass,mixed,straight_on,real_photo,heap on floor,test
+IMG_00615,poorly_positioned/IMG_00615.jpg,poorly_positioned,shirt,white,cool,low_angle,ai_generated,skewed / tilted,test
+IMG_00616,poorly_positioned/IMG_00616.jpg,poorly_positioned,shorts,carpet,bright,low_angle,real_photo,unevenly folded,train
+IMG_00617,poorly_positioned/IMG_00617.jpg,poorly_positioned,hoodie,table,mixed,top_down,public_dataset,partly covered by objects,train
+IMG_00618,poorly_positioned/IMG_00618.jpg,poorly_positioned,shirt,outdoor_grass,warm,straight_on,public_dataset,skewed / tilted,train
+IMG_00619,poorly_positioned/IMG_00619.jpg,poorly_positioned,jacket,gray_wall,cool,low_angle,real_photo,skewed / tilted,train
+IMG_00620,poorly_positioned/IMG_00620.jpg,poorly_positioned,jacket,wood_floor,mixed,low_angle,real_photo,skewed / tilted,train
+IMG_00621,poorly_positioned/IMG_00621.jpg,poorly_positioned,pants,white,cool,straight_on,public_dataset,crumpled,val
+IMG_00622,poorly_positioned/IMG_00622.jpg,poorly_positioned,dress,outdoor_grass,warm,straight_on,real_photo,partially out of frame,train
+IMG_00623,poorly_positioned/IMG_00623.jpg,poorly_positioned,shirt,outdoor_grass,dim,front_45deg,real_photo,heap on floor,train
+IMG_00624,poorly_positioned/IMG_00624.jpg,poorly_positioned,sweater,outdoor_grass,warm,straight_on,public_dataset,partly covered by objects,test
+IMG_00625,poorly_positioned/IMG_00625.jpg,poorly_positioned,shirt,wood_floor,cool,front_45deg,public_dataset,partially out of frame,train
+IMG_00626,poorly_positioned/IMG_00626.jpg,poorly_positioned,sweater,outdoor_grass,mixed,straight_on,public_dataset,partly covered by objects,train
+IMG_00627,poorly_positioned/IMG_00627.jpg,poorly_positioned,hoodie,white,warm,low_angle,real_photo,partly covered by objects,test
+IMG_00628,poorly_positioned/IMG_00628.jpg,poorly_positioned,skirt,white,dim,front_45deg,public_dataset,unevenly folded,train
+IMG_00629,poorly_positioned/IMG_00629.jpg,poorly_positioned,tshirt,wood_floor,bright,low_angle,real_photo,skewed / tilted,test
+IMG_00630,poorly_positioned/IMG_00630.jpg,poorly_positioned,pants,bed,warm,low_angle,ai_generated,heap on floor,test
+IMG_00631,poorly_positioned/IMG_00631.jpg,poorly_positioned,shirt,gray_wall,bright,front_45deg,real_photo,partly covered by objects,train
+IMG_00632,poorly_positioned/IMG_00632.jpg,poorly_positioned,sweater,wood_floor,cool,straight_on,real_photo,skewed / tilted,train
+IMG_00633,poorly_positioned/IMG_00633.jpg,poorly_positioned,shirt,bed,bright,low_angle,real_photo,partly covered by objects,train
+IMG_00634,poorly_positioned/IMG_00634.jpg,poorly_positioned,pants,outdoor_grass,dim,front_45deg,ai_generated,skewed / tilted,train
+IMG_00635,poorly_positioned/IMG_00635.jpg,poorly_positioned,jacket,table,bright,top_down,ai_generated,unevenly folded,train
+IMG_00636,poorly_positioned/IMG_00636.jpg,poorly_positioned,hoodie,table,bright,front_45deg,real_photo,skewed / tilted,val
+IMG_00637,poorly_positioned/IMG_00637.jpg,poorly_positioned,jeans,carpet,cool,straight_on,ai_generated,unevenly folded,train
+IMG_00638,poorly_positioned/IMG_00638.jpg,poorly_positioned,sweater,bed,mixed,low_angle,ai_generated,crumpled,train
+IMG_00639,poorly_positioned/IMG_00639.jpg,poorly_positioned,shorts,gray_wall,warm,straight_on,real_photo,crumpled,train
+IMG_00640,poorly_positioned/IMG_00640.jpg,poorly_positioned,sweater,white,warm,straight_on,ai_generated,skewed / tilted,train
+IMG_00641,poorly_positioned/IMG_00641.jpg,poorly_positioned,jeans,gray_wall,warm,front_45deg,real_photo,unevenly folded,train
+IMG_00642,poorly_positioned/IMG_00642.jpg,poorly_positioned,tshirt,outdoor_grass,mixed,low_angle,ai_generated,heap on floor,train
+IMG_00643,poorly_positioned/IMG_00643.jpg,poorly_positioned,hoodie,gray_wall,bright,low_angle,public_dataset,skewed / tilted,val
+IMG_00644,poorly_positioned/IMG_00644.jpg,poorly_positioned,jacket,carpet,cool,top_down,ai_generated,partly covered by objects,train
+IMG_00645,poorly_positioned/IMG_00645.jpg,poorly_positioned,pants,bed,dim,low_angle,public_dataset,heap on floor,train
+IMG_00646,poorly_positioned/IMG_00646.jpg,poorly_positioned,dress,table,warm,front_45deg,public_dataset,partly covered by objects,val
+IMG_00647,poorly_positioned/IMG_00647.jpg,poorly_positioned,hoodie,bed,bright,low_angle,real_photo,skewed / tilted,train
+IMG_00648,poorly_positioned/IMG_00648.jpg,poorly_positioned,shorts,outdoor_grass,dim,straight_on,ai_generated,unevenly folded,train
+IMG_00649,poorly_positioned/IMG_00649.jpg,poorly_positioned,dress,wood_floor,warm,low_angle,public_dataset,skewed / tilted,train
+IMG_00650,poorly_positioned/IMG_00650.jpg,poorly_positioned,dress,bed,mixed,straight_on,ai_generated,crumpled,train
+IMG_00651,poorly_positioned/IMG_00651.jpg,poorly_positioned,sweater,white,mixed,top_down,ai_generated,unevenly folded,train
+IMG_00652,poorly_positioned/IMG_00652.jpg,poorly_positioned,shorts,white,cool,straight_on,ai_generated,unevenly folded,test
+IMG_00653,poorly_positioned/IMG_00653.jpg,poorly_positioned,hoodie,wood_floor,warm,low_angle,public_dataset,partially out of frame,train
+IMG_00654,poorly_positioned/IMG_00654.jpg,poorly_positioned,hoodie,bed,dim,top_down,ai_generated,heap on floor,train
+IMG_00655,poorly_positioned/IMG_00655.jpg,poorly_positioned,hoodie,bed,bright,top_down,ai_generated,unevenly folded,val
+IMG_00656,poorly_positioned/IMG_00656.jpg,poorly_positioned,hoodie,table,dim,low_angle,public_dataset,crumpled,test
+IMG_00657,poorly_positioned/IMG_00657.jpg,poorly_positioned,hoodie,table,cool,low_angle,ai_generated,partially out of frame,train
+IMG_00658,poorly_positioned/IMG_00658.jpg,poorly_positioned,jacket,white,bright,front_45deg,public_dataset,crumpled,train
+IMG_00659,poorly_positioned/IMG_00659.jpg,poorly_positioned,dress,outdoor_grass,mixed,front_45deg,real_photo,crumpled,val
+IMG_00660,poorly_positioned/IMG_00660.jpg,poorly_positioned,pants,wood_floor,warm,straight_on,real_photo,partially out of frame,train
+IMG_00661,poorly_positioned/IMG_00661.jpg,poorly_positioned,shorts,table,warm,front_45deg,real_photo,crumpled,train
+IMG_00662,poorly_positioned/IMG_00662.jpg,poorly_positioned,jeans,bed,cool,straight_on,ai_generated,heap on floor,train
+IMG_00663,poorly_positioned/IMG_00663.jpg,poorly_positioned,hoodie,bed,cool,straight_on,public_dataset,unevenly folded,train
+IMG_00664,poorly_positioned/IMG_00664.jpg,poorly_positioned,jacket,white,dim,front_45deg,public_dataset,unevenly folded,train
+IMG_00665,poorly_positioned/IMG_00665.jpg,poorly_positioned,pants,gray_wall,bright,front_45deg,real_photo,heap on floor,val
+IMG_00666,poorly_positioned/IMG_00666.jpg,poorly_positioned,tshirt,carpet,warm,top_down,ai_generated,crumpled,train
+IMG_00667,poorly_positioned/IMG_00667.jpg,poorly_positioned,shirt,gray_wall,bright,top_down,ai_generated,partially out of frame,train
+IMG_00668,poorly_positioned/IMG_00668.jpg,poorly_positioned,sweater,carpet,bright,straight_on,ai_generated,unevenly folded,test
+IMG_00669,poorly_positioned/IMG_00669.jpg,poorly_positioned,pants,gray_wall,bright,straight_on,ai_generated,crumpled,train
+IMG_00670,poorly_positioned/IMG_00670.jpg,poorly_positioned,shorts,bed,mixed,front_45deg,ai_generated,crumpled,train
+IMG_00671,poorly_positioned/IMG_00671.jpg,poorly_positioned,shorts,gray_wall,mixed,top_down,real_photo,crumpled,test
+IMG_00672,poorly_positioned/IMG_00672.jpg,poorly_positioned,sweater,wood_floor,mixed,front_45deg,public_dataset,partly covered by objects,test
+IMG_00673,poorly_positioned/IMG_00673.jpg,poorly_positioned,pants,bed,cool,straight_on,real_photo,partly covered by objects,test
+IMG_00674,poorly_positioned/IMG_00674.jpg,poorly_positioned,sweater,wood_floor,cool,straight_on,real_photo,crumpled,train
+IMG_00675,poorly_positioned/IMG_00675.jpg,poorly_positioned,shirt,white,mixed,low_angle,real_photo,crumpled,train
+IMG_00676,poorly_positioned/IMG_00676.jpg,poorly_positioned,shorts,white,bright,straight_on,ai_generated,partially out of frame,test
+IMG_00677,poorly_positioned/IMG_00677.jpg,poorly_positioned,jeans,bed,cool,top_down,real_photo,unevenly folded,train
+IMG_00678,poorly_positioned/IMG_00678.jpg,poorly_positioned,tshirt,outdoor_grass,warm,straight_on,public_dataset,skewed / tilted,val
+IMG_00679,poorly_positioned/IMG_00679.jpg,poorly_positioned,jacket,gray_wall,bright,top_down,public_dataset,crumpled,train
+IMG_00680,poorly_positioned/IMG_00680.jpg,poorly_positioned,tshirt,outdoor_grass,dim,front_45deg,real_photo,partially out of frame,train
+IMG_00681,poorly_positioned/IMG_00681.jpg,poorly_positioned,skirt,bed,bright,straight_on,public_dataset,unevenly folded,val
+IMG_00682,poorly_positioned/IMG_00682.jpg,poorly_positioned,shirt,carpet,cool,low_angle,real_photo,partially out of frame,train
+IMG_00683,poorly_positioned/IMG_00683.jpg,poorly_positioned,sweater,outdoor_grass,cool,front_45deg,real_photo,heap on floor,train
+IMG_00684,poorly_positioned/IMG_00684.jpg,poorly_positioned,tshirt,outdoor_grass,dim,top_down,ai_generated,partly covered by objects,train
+IMG_00685,poorly_positioned/IMG_00685.jpg,poorly_positioned,sweater,outdoor_grass,mixed,low_angle,real_photo,partially out of frame,train
+IMG_00686,poorly_positioned/IMG_00686.jpg,poorly_positioned,dress,table,bright,front_45deg,ai_generated,partially out of frame,test
+IMG_00687,poorly_positioned/IMG_00687.jpg,poorly_positioned,shirt,carpet,cool,top_down,real_photo,heap on floor,val
+IMG_00688,poorly_positioned/IMG_00688.jpg,poorly_positioned,dress,white,mixed,front_45deg,public_dataset,heap on floor,train
+IMG_00689,poorly_positioned/IMG_00689.jpg,poorly_positioned,dress,table,mixed,top_down,ai_generated,heap on floor,val
+IMG_00690,poorly_positioned/IMG_00690.jpg,poorly_positioned,pants,carpet,warm,low_angle,real_photo,partly covered by objects,train
+IMG_00691,poorly_positioned/IMG_00691.jpg,poorly_positioned,skirt,white,bright,front_45deg,ai_generated,partially out of frame,test
+IMG_00692,poorly_positioned/IMG_00692.jpg,poorly_positioned,sweater,outdoor_grass,dim,top_down,public_dataset,skewed / tilted,train
+IMG_00693,poorly_positioned/IMG_00693.jpg,poorly_positioned,pants,bed,warm,top_down,ai_generated,partly covered by objects,val
+IMG_00694,poorly_positioned/IMG_00694.jpg,poorly_positioned,jacket,carpet,dim,top_down,ai_generated,partly covered by objects,train
+IMG_00695,poorly_positioned/IMG_00695.jpg,poorly_positioned,sweater,white,cool,low_angle,real_photo,partially out of frame,train
+IMG_00696,poorly_positioned/IMG_00696.jpg,poorly_positioned,tshirt,white,cool,low_angle,real_photo,partly covered by objects,train
+IMG_00697,poorly_positioned/IMG_00697.jpg,poorly_positioned,tshirt,outdoor_grass,bright,straight_on,public_dataset,partly covered by objects,test
+IMG_00698,poorly_positioned/IMG_00698.jpg,poorly_positioned,pants,gray_wall,cool,straight_on,real_photo,crumpled,train
+IMG_00699,poorly_positioned/IMG_00699.jpg,poorly_positioned,pants,outdoor_grass,cool,straight_on,ai_generated,partly covered by objects,val
+IMG_00700,poorly_positioned/IMG_00700.jpg,poorly_positioned,skirt,carpet,warm,low_angle,real_photo,heap on floor,train
+IMG_00701,poorly_positioned/IMG_00701.jpg,poorly_positioned,pants,white,warm,straight_on,public_dataset,skewed / tilted,test
+IMG_00702,poorly_positioned/IMG_00702.jpg,poorly_positioned,shorts,table,warm,top_down,real_photo,unevenly folded,train
+IMG_00703,poorly_positioned/IMG_00703.jpg,poorly_positioned,sweater,wood_floor,cool,top_down,real_photo,unevenly folded,train
+IMG_00704,poorly_positioned/IMG_00704.jpg,poorly_positioned,pants,white,cool,front_45deg,ai_generated,unevenly folded,train
+IMG_00705,poorly_positioned/IMG_00705.jpg,poorly_positioned,dress,white,cool,top_down,public_dataset,heap on floor,test
+IMG_00706,poorly_positioned/IMG_00706.jpg,poorly_positioned,skirt,white,cool,low_angle,ai_generated,partly covered by objects,train
+IMG_00707,poorly_positioned/IMG_00707.jpg,poorly_positioned,hoodie,carpet,bright,top_down,ai_generated,partially out of frame,val
+IMG_00708,poorly_positioned/IMG_00708.jpg,poorly_positioned,skirt,carpet,mixed,front_45deg,ai_generated,unevenly folded,train
+IMG_00709,poorly_positioned/IMG_00709.jpg,poorly_positioned,hoodie,white,cool,straight_on,ai_generated,partially out of frame,train
+IMG_00710,poorly_positioned/IMG_00710.jpg,poorly_positioned,jacket,table,dim,straight_on,real_photo,skewed / tilted,train
+IMG_00711,poorly_positioned/IMG_00711.jpg,poorly_positioned,jeans,carpet,dim,front_45deg,ai_generated,heap on floor,val
+IMG_00712,poorly_positioned/IMG_00712.jpg,poorly_positioned,shorts,bed,mixed,straight_on,public_dataset,partly covered by objects,train
+IMG_00713,poorly_positioned/IMG_00713.jpg,poorly_positioned,pants,wood_floor,dim,straight_on,ai_generated,heap on floor,test
+IMG_00714,poorly_positioned/IMG_00714.jpg,poorly_positioned,hoodie,gray_wall,dim,straight_on,public_dataset,skewed / tilted,test
+IMG_00715,poorly_positioned/IMG_00715.jpg,poorly_positioned,shorts,carpet,mixed,low_angle,ai_generated,partly covered by objects,train
+IMG_00716,poorly_positioned/IMG_00716.jpg,poorly_positioned,jeans,outdoor_grass,cool,top_down,ai_generated,crumpled,train
+IMG_00717,poorly_positioned/IMG_00717.jpg,poorly_positioned,jacket,wood_floor,bright,top_down,real_photo,unevenly folded,test
+IMG_00718,poorly_positioned/IMG_00718.jpg,poorly_positioned,jeans,gray_wall,warm,front_45deg,public_dataset,heap on floor,train
+IMG_00719,poorly_positioned/IMG_00719.jpg,poorly_positioned,jeans,wood_floor,mixed,top_down,real_photo,partially out of frame,train
+IMG_00720,poorly_positioned/IMG_00720.jpg,poorly_positioned,shirt,table,mixed,front_45deg,public_dataset,partly covered by objects,val
+IMG_00721,poorly_positioned/IMG_00721.jpg,poorly_positioned,jacket,wood_floor,mixed,straight_on,ai_generated,crumpled,train
+IMG_00722,poorly_positioned/IMG_00722.jpg,poorly_positioned,jacket,carpet,cool,straight_on,public_dataset,crumpled,train
+IMG_00723,poorly_positioned/IMG_00723.jpg,poorly_positioned,tshirt,gray_wall,warm,front_45deg,ai_generated,partially out of frame,test
+IMG_00724,poorly_positioned/IMG_00724.jpg,poorly_positioned,pants,gray_wall,warm,front_45deg,public_dataset,unevenly folded,test
+IMG_00725,poorly_positioned/IMG_00725.jpg,poorly_positioned,jeans,carpet,dim,top_down,real_photo,unevenly folded,train
+IMG_00726,poorly_positioned/IMG_00726.jpg,poorly_positioned,shorts,white,cool,top_down,ai_generated,partly covered by objects,train
+IMG_00727,poorly_positioned/IMG_00727.jpg,poorly_positioned,jeans,wood_floor,dim,straight_on,real_photo,partially out of frame,train
+IMG_00728,poorly_positioned/IMG_00728.jpg,poorly_positioned,hoodie,white,dim,straight_on,ai_generated,heap on floor,train
+IMG_00729,poorly_positioned/IMG_00729.jpg,poorly_positioned,skirt,outdoor_grass,warm,low_angle,public_dataset,partly covered by objects,train
+IMG_00730,poorly_positioned/IMG_00730.jpg,poorly_positioned,dress,white,warm,front_45deg,public_dataset,partly covered by objects,train
+IMG_00731,poorly_positioned/IMG_00731.jpg,poorly_positioned,shirt,outdoor_grass,mixed,front_45deg,ai_generated,partly covered by objects,train
+IMG_00732,poorly_positioned/IMG_00732.jpg,poorly_positioned,jacket,white,warm,front_45deg,public_dataset,heap on floor,train
+IMG_00733,poorly_positioned/IMG_00733.jpg,poorly_positioned,dress,bed,warm,straight_on,real_photo,partly covered by objects,val
+IMG_00734,poorly_positioned/IMG_00734.jpg,poorly_positioned,shorts,carpet,mixed,top_down,real_photo,skewed / tilted,val
+IMG_00735,poorly_positioned/IMG_00735.jpg,poorly_positioned,sweater,wood_floor,mixed,front_45deg,public_dataset,heap on floor,train
+IMG_00736,poorly_positioned/IMG_00736.jpg,poorly_positioned,dress,carpet,bright,low_angle,real_photo,heap on floor,train
+IMG_00737,poorly_positioned/IMG_00737.jpg,poorly_positioned,jeans,white,mixed,straight_on,ai_generated,partly covered by objects,train
+IMG_00738,poorly_positioned/IMG_00738.jpg,poorly_positioned,sweater,carpet,bright,straight_on,public_dataset,unevenly folded,val
+IMG_00739,poorly_positioned/IMG_00739.jpg,poorly_positioned,dress,table,bright,top_down,real_photo,partly covered by objects,train
+IMG_00740,poorly_positioned/IMG_00740.jpg,poorly_positioned,shorts,white,bright,front_45deg,ai_generated,unevenly folded,train
+IMG_00741,poorly_positioned/IMG_00741.jpg,poorly_positioned,jacket,outdoor_grass,bright,front_45deg,ai_generated,heap on floor,train
+IMG_00742,poorly_positioned/IMG_00742.jpg,poorly_positioned,jacket,gray_wall,bright,front_45deg,real_photo,heap on floor,train
+IMG_00743,poorly_positioned/IMG_00743.jpg,poorly_positioned,dress,white,bright,top_down,real_photo,skewed / tilted,train
+IMG_00744,poorly_positioned/IMG_00744.jpg,poorly_positioned,shorts,white,mixed,front_45deg,public_dataset,partially out of frame,train
+IMG_00745,poorly_positioned/IMG_00745.jpg,poorly_positioned,jacket,carpet,cool,low_angle,real_photo,partially out of frame,train
+IMG_00746,poorly_positioned/IMG_00746.jpg,poorly_positioned,shirt,table,bright,top_down,public_dataset,partly covered by objects,train
+IMG_00747,poorly_positioned/IMG_00747.jpg,poorly_positioned,tshirt,gray_wall,bright,straight_on,public_dataset,crumpled,train
+IMG_00748,poorly_positioned/IMG_00748.jpg,poorly_positioned,jeans,outdoor_grass,warm,top_down,real_photo,partially out of frame,train
+IMG_00749,poorly_positioned/IMG_00749.jpg,poorly_positioned,jacket,carpet,bright,low_angle,real_photo,unevenly folded,train
+IMG_00750,poorly_positioned/IMG_00750.jpg,poorly_positioned,hoodie,gray_wall,cool,straight_on,public_dataset,unevenly folded,test
+IMG_00751,poorly_positioned/IMG_00751.jpg,poorly_positioned,jeans,gray_wall,warm,top_down,ai_generated,partly covered by objects,train
+IMG_00752,poorly_positioned/IMG_00752.jpg,poorly_positioned,hoodie,white,bright,top_down,ai_generated,partially out of frame,train
+IMG_00753,poorly_positioned/IMG_00753.jpg,poorly_positioned,shorts,table,bright,straight_on,real_photo,heap on floor,test
+IMG_00754,poorly_positioned/IMG_00754.jpg,poorly_positioned,dress,wood_floor,cool,front_45deg,real_photo,unevenly folded,test
+IMG_00755,poorly_positioned/IMG_00755.jpg,poorly_positioned,skirt,outdoor_grass,warm,front_45deg,real_photo,heap on floor,train
+IMG_00756,poorly_positioned/IMG_00756.jpg,poorly_positioned,skirt,outdoor_grass,bright,low_angle,ai_generated,crumpled,train
+IMG_00757,poorly_positioned/IMG_00757.jpg,poorly_positioned,jeans,gray_wall,bright,straight_on,real_photo,heap on floor,train
+IMG_00758,poorly_positioned/IMG_00758.jpg,poorly_positioned,skirt,carpet,warm,straight_on,real_photo,heap on floor,train
+IMG_00759,poorly_positioned/IMG_00759.jpg,poorly_positioned,pants,white,warm,top_down,public_dataset,skewed / tilted,train
+IMG_00760,poorly_positioned/IMG_00760.jpg,poorly_positioned,sweater,carpet,warm,straight_on,ai_generated,unevenly folded,val
+IMG_00761,poorly_positioned/IMG_00761.jpg,poorly_positioned,skirt,table,warm,straight_on,public_dataset,unevenly folded,train
+IMG_00762,poorly_positioned/IMG_00762.jpg,poorly_positioned,tshirt,bed,dim,front_45deg,public_dataset,heap on floor,train
+IMG_00763,poorly_positioned/IMG_00763.jpg,poorly_positioned,jacket,bed,warm,front_45deg,ai_generated,skewed / tilted,train
+IMG_00764,poorly_positioned/IMG_00764.jpg,poorly_positioned,sweater,carpet,cool,straight_on,public_dataset,partially out of frame,train
+IMG_00765,poorly_positioned/IMG_00765.jpg,poorly_positioned,shorts,white,dim,top_down,public_dataset,unevenly folded,val
+IMG_00766,poorly_positioned/IMG_00766.jpg,poorly_positioned,shorts,wood_floor,warm,top_down,public_dataset,crumpled,train
+IMG_00767,poorly_positioned/IMG_00767.jpg,poorly_positioned,shorts,gray_wall,bright,low_angle,public_dataset,unevenly folded,train
+IMG_00768,poorly_positioned/IMG_00768.jpg,poorly_positioned,tshirt,table,warm,low_angle,ai_generated,unevenly folded,train
+IMG_00769,poorly_positioned/IMG_00769.jpg,poorly_positioned,dress,carpet,dim,straight_on,real_photo,partly covered by objects,train
+IMG_00770,poorly_positioned/IMG_00770.jpg,poorly_positioned,shorts,white,cool,straight_on,ai_generated,heap on floor,train
+IMG_00771,poorly_positioned/IMG_00771.jpg,poorly_positioned,pants,outdoor_grass,mixed,front_45deg,public_dataset,unevenly folded,val
+IMG_00772,poorly_positioned/IMG_00772.jpg,poorly_positioned,sweater,wood_floor,dim,front_45deg,public_dataset,partially out of frame,train
+IMG_00773,poorly_positioned/IMG_00773.jpg,poorly_positioned,dress,white,dim,low_angle,real_photo,skewed / tilted,test
+IMG_00774,poorly_positioned/IMG_00774.jpg,poorly_positioned,dress,wood_floor,bright,front_45deg,ai_generated,skewed / tilted,test
+IMG_00775,poorly_positioned/IMG_00775.jpg,poorly_positioned,jacket,carpet,cool,top_down,real_photo,heap on floor,train
+IMG_00776,poorly_positioned/IMG_00776.jpg,poorly_positioned,dress,white,mixed,straight_on,public_dataset,skewed / tilted,train
+IMG_00777,poorly_positioned/IMG_00777.jpg,poorly_positioned,skirt,table,mixed,front_45deg,real_photo,partially out of frame,train
+IMG_00778,poorly_positioned/IMG_00778.jpg,poorly_positioned,dress,table,bright,straight_on,real_photo,unevenly folded,train
+IMG_00779,poorly_positioned/IMG_00779.jpg,poorly_positioned,shorts,carpet,warm,straight_on,ai_generated,partially out of frame,train
+IMG_00780,poorly_positioned/IMG_00780.jpg,poorly_positioned,skirt,white,mixed,front_45deg,ai_generated,unevenly folded,train
+IMG_00781,poorly_positioned/IMG_00781.jpg,poorly_positioned,shirt,table,warm,front_45deg,real_photo,unevenly folded,test
+IMG_00782,poorly_positioned/IMG_00782.jpg,poorly_positioned,dress,table,bright,front_45deg,ai_generated,skewed / tilted,train
+IMG_00783,poorly_positioned/IMG_00783.jpg,poorly_positioned,shirt,carpet,cool,low_angle,real_photo,unevenly folded,train
+IMG_00784,poorly_positioned/IMG_00784.jpg,poorly_positioned,jacket,white,dim,top_down,real_photo,partly covered by objects,test
+IMG_00785,poorly_positioned/IMG_00785.jpg,poorly_positioned,hoodie,wood_floor,mixed,top_down,public_dataset,unevenly folded,train
+IMG_00786,poorly_positioned/IMG_00786.jpg,poorly_positioned,tshirt,wood_floor,warm,front_45deg,ai_generated,partially out of frame,train
+IMG_00787,poorly_positioned/IMG_00787.jpg,poorly_positioned,skirt,table,bright,straight_on,public_dataset,unevenly folded,train
+IMG_00788,poorly_positioned/IMG_00788.jpg,poorly_positioned,sweater,table,cool,low_angle,real_photo,partially out of frame,val
+IMG_00789,poorly_positioned/IMG_00789.jpg,poorly_positioned,skirt,wood_floor,mixed,front_45deg,ai_generated,partly covered by objects,val
+IMG_00790,poorly_positioned/IMG_00790.jpg,poorly_positioned,jeans,wood_floor,warm,low_angle,ai_generated,crumpled,val
+IMG_00791,poorly_positioned/IMG_00791.jpg,poorly_positioned,pants,carpet,cool,front_45deg,real_photo,unevenly folded,test
+IMG_00792,poorly_positioned/IMG_00792.jpg,poorly_positioned,shorts,outdoor_grass,mixed,low_angle,public_dataset,partly covered by objects,train
+IMG_00793,poorly_positioned/IMG_00793.jpg,poorly_positioned,shirt,wood_floor,cool,top_down,public_dataset,partly covered by objects,train
+IMG_00794,poorly_positioned/IMG_00794.jpg,poorly_positioned,shorts,outdoor_grass,bright,top_down,ai_generated,unevenly folded,train
+IMG_00795,poorly_positioned/IMG_00795.jpg,poorly_positioned,skirt,table,bright,low_angle,ai_generated,skewed / tilted,train
+IMG_00796,poorly_positioned/IMG_00796.jpg,poorly_positioned,tshirt,gray_wall,mixed,low_angle,real_photo,partially out of frame,val
+IMG_00797,poorly_positioned/IMG_00797.jpg,poorly_positioned,jacket,bed,mixed,top_down,ai_generated,skewed / tilted,val
+IMG_00798,poorly_positioned/IMG_00798.jpg,poorly_positioned,sweater,outdoor_grass,dim,top_down,real_photo,partly covered by objects,train
+IMG_00799,poorly_positioned/IMG_00799.jpg,poorly_positioned,jacket,bed,dim,top_down,public_dataset,crumpled,val
+IMG_00800,poorly_positioned/IMG_00800.jpg,poorly_positioned,skirt,table,bright,top_down,real_photo,unevenly folded,train

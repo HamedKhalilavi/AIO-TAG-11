@@ -3,14 +3,18 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# PyTorch checkpoints and large binaries
+# PyTorch checkpoints (keep the trained model used by the evaluation reports)
 *.pth
 *.pt
+!/model/garment_classifier_best.pth
 
-# Datasets and Archives
-data/raw/
-raw/
-data/cleaned/images/
+# Downloaded data and archives (keep the download tools and notebook manifest)
+/data/raw/*
+!/data/raw/download_all_deepfashion.py
+!/data/raw/download_all_metadata.py
+!/data/raw/fashion_dataset.csv
+/raw/
+/data/cleaned/images/
 *.zip
 *.tar.gz
 *.part

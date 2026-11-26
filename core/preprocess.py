@@ -216,6 +216,7 @@ def run_preprocessing(samples_per_class: int = SAMPLES_PER_CLASS) -> dict:
 
     # 1. Extract and clean images
     df = extract_and_prepare_dataset(samples_per_class=samples_per_class)
+    df["filepath"] = df["relative_path"]
     logger.info(f"Total cleaned samples: {len(df)}")
     logger.info(f"Class distribution:\n{df['label'].value_counts().to_string()}")
 
@@ -260,10 +261,10 @@ def run_preprocessing(samples_per_class: int = SAMPLES_PER_CLASS) -> dict:
         "classes": CLASS_NAMES,
         "class_counts": full_manifest["label"].value_counts().to_dict(),
         "paths": {
-            "manifest": str(manifest_path),
-            "train_csv": str(train_path),
-            "val_csv": str(val_path),
-            "test_csv": str(test_path)
+            "manifest": manifest_path.name,
+            "train_csv": train_path.name,
+            "val_csv": val_path.name,
+            "test_csv": test_path.name
         }
     }
 
