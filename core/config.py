@@ -1,4 +1,3 @@
-import os
 from pathlib import Path
 
 # ==========================================
@@ -8,7 +7,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Raw data directory: supports both data/raw and raw junction
 RAW_DIR = BASE_DIR / "data" / "raw"
-if not RAW_DIR.exists():
+if not RAW_DIR.exists() and (BASE_DIR / "raw").is_dir():
     RAW_DIR = BASE_DIR / "raw"
 
 # Cleaned data directory

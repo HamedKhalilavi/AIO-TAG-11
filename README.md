@@ -61,10 +61,11 @@ TAG-11/
 │   ├── train.py                  # لول ۳: چرخه آموزش، محاسبه Loss و ذخیره بهترین Checkpoint
 │   ├── evaluate.py               # لول ۴: ارزیابی مدل، ماتریس درهم‌ریختگی و خروجی گزارش‌ها
 │   ├── legacy_tools.py           # ابزارهای تکمیلی و بازطراحی کدهای قبلی تیم (jj1, jj2)
+│   ├── chatbot/                  # دستیار NEXORA و ابزارهای آن
 │   └── utils.py                  # ابزارهای کمکی، ثبت لاگ، مصورسازی و تنظیم Seed
 │
 ├── data/
-│   ├── raw/                      # اسکریپت‌های دانلود، CSV نوت‌بوک و محل داده‌های دانلودشده
+│   ├── raw/                      # CSV نوت‌بوک و محل داده‌های دانلودشده
 │   └── cleaned/                  # داده‌های پیش‌پردازش‌شده، تصاویر استاندارد و CSVهای تفکیک‌شده
 │       ├── images/               # تصاویر تفکیک‌شده به ۴ کلاس هدف
 │       ├── dataset_manifest.csv
@@ -83,6 +84,7 @@ TAG-11/
 │
 ├── logs/                         # لاگ‌های اجرای پایپ‌لاین
 ├── main.py                       # اسکریپت هماهنگ‌کننده اجرای کل مراحل (End-to-End Runner)
+├── chat.py                       # اجرای دستیار در ترمینال
 ├── requirements.txt              # وابستگی‌های پایتون برای پایپ‌لاین و ابزارهای دانلود
 └── README.md                     # راهنمای جامع پروژه
 ```
@@ -134,11 +136,11 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-وزن بهترین مدل، گزارش‌های ارزیابی، فایل‌های تقسیم داده و ابزارهای دانلود در مخزن ثبت شده‌اند. داده‌های دانلودشده، تصاویر پیش‌پردازش‌شده، آخرین چک‌پوینت، لاگ‌ها و فایل‌های ZIP روی سیستم محلی نگهداری می‌شوند.
+وزن بهترین مدل، گزارش‌های ارزیابی و فایل‌های تقسیم داده در مخزن ثبت شده‌اند. داده‌های دانلودشده، تصاویر پیش‌پردازش‌شده، آخرین چک‌پوینت، لاگ‌ها و فایل‌های ZIP روی سیستم محلی نگهداری می‌شوند.
 
 برای آماده‌سازی یک کلون تازه، فایل `img_iuv.zip` را در `data/raw/In-shop Clothes Retrieval Benchmark/Anno/densepose/` قرار دهید و مرحلهٔ پیش‌پردازش را پیش از آموزش یا ارزیابی اجرا کنید. مسیر عکس‌ها در CSVهای تقسیم داده و گزارش پیش‌بینی نسبت به `data/cleaned/` است.
 
-نوت‌بوک آزمایشی `j1 .ipynb` فایل `data/raw/fashion_dataset.csv` را از ریشهٔ پروژه می‌خواند. اسکریپت‌های دانلود مستقل را می‌توان از داخل پوشهٔ `data/raw/` اجرا کرد.
+نوت‌بوک آزمایشی `j1 .ipynb` فایل `data/raw/fashion_dataset.csv` را از ریشهٔ پروژه می‌خواند.
 
 ### اجرای تمام مراحل پروژه به صورت یکپارچه (End-to-End)
 تنها با اجرای دستور زیر در ترمینال، تمامی مراحل ۱ تا ۴ به صورت خودکار اجرا می‌شوند:
@@ -155,6 +157,9 @@ python main.py --stage download
 # در صورت تمایل به دانلود ادامه‌ی فایل‌های دانلودی از گوگل درایو
 python main.py --stage download --download-missing
 
+# دانلود متادیتا و حاشیه‌نویسی‌ها
+python main.py --stage download --download-missing --metadata-only
+
 # فقط تمیز کردن و پیش‌پردازش داده‌ها
 python main.py --stage preprocess
 
@@ -164,3 +169,21 @@ python main.py --stage train --epochs 10 --batch-size 32
 # فقط ارزیابی مدل آموزش‌دیده
 python main.py --stage evaluate
 ```
+
+---
+
+## NEXORA Assistant (multilingual chatbot)
+
+A terminal assistant for fashion, styling and general questions. It reads project results from `model/evaluation_metrics.json`. The default interface is in British English and `--lang fa` selects Persian.
+
+```powershell
+python chat.py --lang fa
+python main.py --stage chat
+```
+
+- `/skin 3 warm` sets your profile for colour advice. The offline assistant recognises garment and colour keywords in English, Arabic and Persian and saves drawings under `outputs/chat_images/`.
+- `/classify "path to photo.jpg"` runs the local PyTorch model and displays the predicted condition, confidence and class probabilities.
+- `/image "path to photo.jpg" What colours suit me?` attaches a photo for online chat. Set `ANTHROPIC_API_KEY` in the environment to enable online chat. Attached photos are sent to the Claude API.
+- `/help` lists the commands. Use `/lang <code|name>` to switch languages and `/new` to start a new conversation.
+
+Install `cairosvg` and Cairo for PNG drawings. The default output is SVG. For terminals that need Arabic or Persian text reshaping, install `arabic-reshaper` and `python-bidi` and pass `--rtl-fix`. Set `CHATBOT_MODEL` or `CHATBOT_MAX_TOKENS` to override the online defaults.

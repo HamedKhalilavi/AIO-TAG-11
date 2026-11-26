@@ -9,14 +9,9 @@ Stages:
   Stage 4 (Level 4): Comprehensive Model Evaluation, Metrics & Visual Reports
 """
 
-import sys
-import os
 import argparse
+import sys
 import time
-from pathlib import Path
-
-# Add project root to path
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from core.config import (
     RAW_DIR,
@@ -28,30 +23,34 @@ from core.config import (
     SAMPLES_PER_CLASS,
     BEST_MODEL_PATH
 )
-from core.utils import setup_logger, set_seed
-from core.downloader import run_downloader
-from core.preprocess import run_preprocessing
-from core.dataset import get_data_loaders
-from core.train import run_training
-from core.evaluate import run_evaluation
 
-logger = setup_logger("MainPipeline")
-
-def parse_args():
-    parser = argparse.ArgumentParser(
-        description="Fashion Vision AI — Intelligent Garment Condition Inspector Pipeline"
-    )
-    parser.add_argument(
+def main(argv=None):
+    stage_parser = argparse.ArgumentParser(add_help=False)
+    stage_parser.add_argument(
         "--stage",
         type=str,
         default="all",
-        choices=["all", "download", "preprocess", "train", "evaluate"],
-        help="Pipeline stage to run: all (default), download, preprocess, train, evaluate"
+        choices=["all", "download", "preprocess", "train", "evaluate", "chat"],
+        help="Pipeline stage to run: all (default), download, preprocess, train, evaluate, chat"
+    )
+    stage, remaining = stage_parser.parse_known_args(argv)
+    if stage.stage == "chat":
+        from core.chatbot.cli import run_chat
+        return run_chat(remaining)
+
+    parser = argparse.ArgumentParser(
+        description="Fashion Vision AI — Intelligent Garment Condition Inspector Pipeline",
+        parents=[stage_parser],
     )
     parser.add_argument(
         "--download-missing",
         action="store_true",
         help="Resume downloading any missing files from Google Drive (Stage 1)"
+    )
+    parser.add_argument(
+        "--metadata-only",
+        action="store_true",
+        help="Skip image archives during the download stage",
     )
     parser.add_argument(
         "--epochs",
@@ -77,10 +76,16 @@ def parse_args():
         default=SAMPLES_PER_CLASS,
         help=f"Number of balanced image samples per class (default: {SAMPLES_PER_CLASS})"
     )
-    return parser.parse_args()
+    args = parser.parse_args(argv)
 
-def main():
-    args = parse_args()
+    from core.utils import setup_logger, set_seed
+    from core.downloader import run_downloader
+    from core.preprocess import run_preprocessing
+    from core.dataset import get_data_loaders
+    from core.train import run_training
+    from core.evaluate import run_evaluation
+
+    logger = setup_logger("MainPipeline")
     set_seed()
 
     start_total_time = time.time()
@@ -100,7 +105,7 @@ def main():
     # =========================================================================
     if args.stage in ["all", "download"]:
         logger.info("[1/4] Starting Level 1: Dataset Verification & Downloader...")
-        run_downloader(resume_missing=args.download_missing)
+        run_downloader(resume_missing=args.download_missing, metadata_only=args.metadata_only)
 
     # =========================================================================
     # STAGE 2: Data Preprocessing & Splitting
@@ -122,7 +127,7 @@ def main():
 
     # Build DataLoaders if training or evaluation is requested
     train_loader, val_loader, test_loader = None, None, None
-    if train_df is not None and val_df is not None and test_df is not None:
+    if args.stage in ["all", "train", "evaluate"]:
         train_loader, val_loader, test_loader = get_data_loaders(
             train_df, val_df, test_df, batch_size=args.batch_size
         )
@@ -172,4 +177,4 @@ def main():
     print("=" * 70 + "\n")
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

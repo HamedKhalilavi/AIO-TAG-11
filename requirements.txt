@@ -1,5 +1,5 @@
+# Core pipeline
 beautifulsoup4
-gdown
 matplotlib
 numpy
 pandas
@@ -7,3 +7,6 @@ Pillow
 requests
 scikit-learn
 torch
+
+# NEXORA Assistant (chatbot)
+anthropic>=0.40

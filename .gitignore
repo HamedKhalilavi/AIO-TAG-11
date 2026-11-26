@@ -3,15 +3,13 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# PyTorch checkpoints (keep the trained model used by the evaluation reports)
+# PyTorch checkpoints and large binaries
 *.pth
 *.pt
 !/model/garment_classifier_best.pth
 
-# Downloaded data and archives (keep the download tools and notebook manifest)
+# Datasets and Archives
 /data/raw/*
-!/data/raw/download_all_deepfashion.py
-!/data/raw/download_all_metadata.py
 !/data/raw/fashion_dataset.csv
 /raw/
 /data/cleaned/images/
@@ -28,3 +26,6 @@ env/
 venv/
 .idea/
 .vscode/
+
+# Chatbot outputs
+/outputs/

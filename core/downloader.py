@@ -1,17 +1,15 @@
-import os
-import sys
+import argparse
 import json
 import time
 import datetime
 import requests
 import bs4
 from pathlib import Path
+from urllib.parse import urljoin
 from core.config import (
     RAW_DIR,
     DOWNLOAD_STATUS_FILE,
-    DOWNLOAD_LOG_FILE,
     GDRIVE_FOLDER_ID,
-    GDRIVE_RESOURCEKEY
 )
 from core.utils import setup_logger
 
@@ -112,157 +110,334 @@ def save_status(status: dict):
     with open(DOWNLOAD_STATUS_FILE, "w", encoding="utf-8") as f:
         json.dump(status, f, indent=2, ensure_ascii=False)
 
+
+def is_html_error(data):
+    data = data[:5000].lower().lstrip()
+    return (
+        data.startswith(b"<!doctype html")
+        or data.startswith(b"<html")
+        or b"quota exceeded" in data
+        or b"too many users have viewed or downloaded" in data
+    )
+
+
 def download_file_from_gdrive(fid: str, rk: str, target_path: Path, desc: str = "") -> int:
-    """Download single file from Google Drive with part resume and anti-virus form bypass."""
     target_path.parent.mkdir(parents=True, exist_ok=True)
     part_path = Path(str(target_path) + ".part")
 
-    headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/120.0.0.0 Safari/537.36"
-        )
-    }
+    downloaded = part_path.stat().st_size if part_path.exists() else 0
 
-    sess = requests.Session()
+    if downloaded:
+        with open(part_path, "rb") as f:
+            if is_html_error(f.read(5000)):
+                part_path.unlink()
+                downloaded = 0
+
     url = f"https://drive.google.com/uc?id={fid}&export=download"
     if rk:
         url += f"&resourcekey={rk}"
 
-    r = sess.get(url, stream=True, headers=headers, timeout=30)
+    headers = {"User-Agent": "Mozilla/5.0", "Accept-Encoding": "identity"}
+    if downloaded:
+        headers["Range"] = f"bytes={downloaded}-"
 
-    # Check for large file warning page
-    content_type = r.headers.get("Content-Type", "")
-    if "text/html" in content_type:
-        text = r.text
-        if "download-form" in text:
-            soup = bs4.BeautifulSoup(text, "html.parser")
+    session = requests.Session()
+    response = None
+
+    try:
+        response = session.get(
+            url, headers=headers, stream=True,
+            timeout=(30, 120)
+        )
+
+        if "text/html" in response.headers.get("Content-Type", "").lower():
+            body = response.text
+            lower = body.lower()
+
+            if "quota exceeded" in lower or "too many users have viewed or downloaded" in lower:
+                raise RuntimeError("Google Drive quota exceeded")
+
+            soup = bs4.BeautifulSoup(body, "html.parser")
             form = soup.find("form", id="download-form")
+
             if form:
-                action = form.get("action")
-                params = {inp.get("name"): inp.get("value") for inp in form.find_all("input") if inp.get("name")}
-                if rk and "resourcekey" not in params:
-                    params["resourcekey"] = rk
-                r = sess.get(action, params=params, stream=True, headers=headers, timeout=30)
-        elif "uc-download-link" in text:
-            m = bs4.BeautifulSoup(text, "html.parser").find("a", id="uc-download-link")
-            if m and m.get("href"):
-                link = "https://drive.google.com" + m.get("href")
-                if rk and "resourcekey" not in link:
-                    link += f"&resourcekey={rk}"
-                r = sess.get(link, stream=True, headers=headers, timeout=30)
+                params = {
+                    x.get("name"): x.get("value")
+                    for x in form.find_all("input")
+                    if x.get("name")
+                }
+                if rk:
+                    params.setdefault("resourcekey", rk)
 
-    if r.status_code != 200:
-        raise Exception(f"HTTP Status {r.status_code}")
+                action = urljoin(
+                    response.url,
+                    form.get("action") or response.url
+                )
+                method = form.get("method", "get").lower()
+                response.close()
 
-    total_size = int(r.headers.get("Content-Length", 0))
-    downloaded = 0
-    start_time = time.time()
-    last_log_time = start_time
+                if method == "post":
+                    response = session.post(
+                        action, data=params, headers=headers,
+                        stream=True, timeout=(30, 120)
+                    )
+                else:
+                    response = session.get(
+                        action, params=params, headers=headers,
+                        stream=True, timeout=(30, 120)
+                    )
+            else:
+                link = soup.find("a", id="uc-download-link")
+                if not link or not link.get("href"):
+                    raise RuntimeError("Google Drive returned an HTML error page")
 
-    with open(part_path, "wb") as f:
-        for chunk in r.iter_content(chunk_size=2 * 1024 * 1024):
-            if chunk:
+                download_url = urljoin(response.url, link["href"])
+                if rk and "resourcekey=" not in download_url:
+                    download_url += (
+                        ("&" if "?" in download_url else "?")
+                        + f"resourcekey={rk}"
+                    )
+
+                response.close()
+                response = session.get(
+                    download_url, headers=headers,
+                    stream=True, timeout=(30, 120)
+                )
+
+        if response.status_code == 416 and downloaded:
+            content_range = response.headers.get("Content-Range", "")
+            if content_range.startswith("bytes */"):
+                try:
+                    total = int(content_range.split("/")[-1])
+                    if total == downloaded:
+                        part_path.replace(target_path)
+                        return target_path.stat().st_size
+                except ValueError:
+                    pass
+
+        if response.status_code not in (200, 206):
+            raise RuntimeError(f"HTTP {response.status_code}")
+
+        if "text/html" in response.headers.get("Content-Type", "").lower():
+            raise RuntimeError("Google Drive returned HTML instead of a file")
+
+        total_size = 0
+
+        if response.status_code == 206:
+            content_range = response.headers.get("Content-Range", "")
+            if not content_range.startswith("bytes "):
+                raise RuntimeError("Invalid resume response")
+
+            span, total = content_range[6:].split("/", 1)
+            start = int(span.split("-", 1)[0])
+
+            if start != downloaded:
+                raise RuntimeError("Resume position mismatch")
+
+            if total.isdigit():
+                total_size = int(total)
+
+            mode = "ab"
+        else:
+            downloaded = 0
+            mode = "wb"
+            total_size = int(response.headers.get("Content-Length", 0))
+
+        chunks = response.iter_content(chunk_size=1024 * 1024)
+        first = next(chunks, b"")
+
+        if not first or is_html_error(first):
+            raise RuntimeError("Invalid download data")
+
+        started = time.time()
+        last_log = started
+        current = downloaded
+
+        with open(part_path, mode) as f:
+            f.write(first)
+            current += len(first)
+
+            for chunk in chunks:
+                if not chunk:
+                    continue
+
                 f.write(chunk)
-                downloaded += len(chunk)
+                current += len(chunk)
+
                 now = time.time()
-                if now - last_log_time > 15:
-                    speed_mb = (downloaded / (now - start_time)) / (1024 * 1024)
-                    pct = f"{downloaded / total_size * 100:.1f}%" if total_size > 0 else "unknown"
-                    logger.info(f"    --> Progress: {downloaded / (1024*1024):.1f}MB ({pct}) @ {speed_mb:.2f} MB/s")
-                    last_log_time = now
+                if now - last_log >= 15:
+                    speed = (current - downloaded) / max(now - started, 1) / 1048576
+                    percent = (
+                        f"{current / total_size * 100:.1f}%"
+                        if total_size else "Unknown"
+                    )
+                    logger.info(
+                        f"Progress: {current / 1048576:.1f} MB "
+                        f"({percent}) - {speed:.2f} MB/s"
+                    )
+                    last_log = now
 
-    if target_path.exists():
-        target_path.unlink()
-    part_path.rename(target_path)
-    return target_path.stat().st_size
+        final_size = part_path.stat().st_size
 
-def scan_existing_datasets() -> dict:
-    """Scans RAW_DIR and synchronizes status with files on disk."""
+        if total_size and final_size != total_size:
+            raise RuntimeError(
+                f"Incomplete download: {final_size}/{total_size} bytes"
+            )
+
+        if final_size == 0:
+            raise RuntimeError("Downloaded file is empty")
+
+        part_path.replace(target_path)
+        return target_path.stat().st_size
+
+    finally:
+        if response is not None:
+            response.close()
+        session.close()
+
+
+def scan_existing_datasets(metadata_only: bool = False) -> dict:
     status = load_status()
     existing = []
     missing = []
     total_bytes = 0
+    manifest = [
+        entry for entry in FILES_MANIFEST
+        if not metadata_only or not entry[3].startswith("Archive")
+    ]
 
-    for rel_path, fid, rk, desc in FILES_MANIFEST:
+    for rel_path, fid, rk, desc in manifest:
         target = RAW_DIR / rel_path
-        if target.exists() and target.stat().st_size > 1000:
+        size = target.stat().st_size if target.is_file() else 0
+        sample = b""
+        if size:
+            with target.open("rb") as f:
+                sample = f.read(5000)
+        if sample and not is_html_error(sample):
             existing.append(rel_path)
-            total_bytes += target.stat().st_size
+            total_bytes += size
+
             if rel_path not in status["completed"]:
                 status["completed"].append(rel_path)
+
+            if rel_path in status["failed"]:
+                status["failed"].remove(rel_path)
         else:
             missing.append((rel_path, fid, rk, desc))
+            if rel_path in status["completed"]:
+                status["completed"].remove(rel_path)
 
     save_status(status)
+
     return {
         "existing_count": len(existing),
         "missing_count": len(missing),
-        "total_files": len(FILES_MANIFEST),
+        "total_files": len(manifest),
         "total_size_gb": total_bytes / (1024 ** 3),
         "missing_files": missing
     }
 
-def run_downloader(resume_missing: bool = False, max_retries: int = 3) -> dict:
-    """
-    Level 1 entry point:
-    Verifies raw data in `data/raw/` and resumes downloading if requested.
-    """
+
+def run_downloader(resume_missing: bool = False, max_retries: int = 3, *, metadata_only: bool = False) -> dict:
     logger.info("==================================================")
     logger.info("STAGE 1: Dataset Verification & Resume Downloader")
     logger.info("==================================================")
     logger.info(f"Target Raw Directory: {RAW_DIR}")
-    logger.info(f"Google Drive Source: https://drive.google.com/drive/folders/{GDRIVE_FOLDER_ID}")
+    logger.info(
+        f"Google Drive Source: "
+        f"https://drive.google.com/drive/folders/{GDRIVE_FOLDER_ID}"
+    )
 
-    info = scan_existing_datasets()
-    logger.info(f"Existing files verified: {info['existing_count']} / {info['total_files']} files ({info['total_size_gb']:.2f} GB)")
+    info = scan_existing_datasets(metadata_only)
+
+    logger.info(
+        f"Existing files: {info['existing_count']} / "
+        f"{info['total_files']} ({info['total_size_gb']:.2f} GB)"
+    )
+    logger.info(f"Missing files: {info['missing_count']}")
 
     if not resume_missing:
-        if info["existing_count"] > 0:
-            logger.info("Dataset files are already present on disk. Skipping download to save time and bandwidth.")
-            logger.info("Pass --download-missing if you wish to download any remaining remote files.")
-            return info
-
-    if info["missing_count"] == 0:
-        logger.info("All files from manifest are already fully downloaded!")
+        logger.info("Pass --download-missing to download missing files.")
         return info
 
-    logger.info(f"Resuming download for {info['missing_count']} missing files...")
+    if info["missing_count"] == 0:
+        logger.info("All files are already downloaded.")
+        return info
+
     status = load_status()
+    max_retries = max(1, max_retries)
 
     for idx, (rel_path, fid, rk, desc) in enumerate(info["missing_files"], 1):
         target = RAW_DIR / rel_path
-        logger.info(f"[{idx}/{info['missing_count']}] Downloading {rel_path} ({desc})...")
+        logger.info(
+            f"[{idx}/{info['missing_count']}] "
+            f"Downloading {rel_path} ({desc})"
+        )
+
         success = False
+        network_failed = False
 
         for attempt in range(1, max_retries + 1):
             try:
-                sz = download_file_from_gdrive(fid, rk, target, desc)
-                if sz > 0:
-                    success = True
-                    logger.info(f" -> Successfully downloaded ({sz:,} bytes)")
-                    if rel_path not in status["completed"]:
-                        status["completed"].append(rel_path)
-                    if rel_path in status["failed"]:
-                        status["failed"].remove(rel_path)
-                    save_status(status)
-                    break
+                size = download_file_from_gdrive(fid, rk, target, desc)
+
+                logger.info(f"Downloaded successfully: {size:,} bytes")
+
+                if rel_path not in status["completed"]:
+                    status["completed"].append(rel_path)
+
+                if rel_path in status["failed"]:
+                    status["failed"].remove(rel_path)
+
+                save_status(status)
+                success = True
+                break
+
             except Exception as e:
-                logger.warning(f" -> Attempt {attempt} failed for {rel_path}: {e}")
-                time.sleep(3 * attempt)
+                error = str(e)
+                logger.warning(
+                    f"Attempt {attempt}/{max_retries} failed: {error}"
+                )
+
+                if "quota exceeded" in error.lower():
+                    logger.error("Google Drive quota exceeded. Stopping.")
+                    return scan_existing_datasets(metadata_only)
+
+                if isinstance(e, requests.exceptions.RequestException):
+                    network_failed = True
+
+                if attempt < max_retries:
+                    time.sleep(min(3 * (2 ** (attempt - 1)), 30))
 
         if not success:
-            logger.error(f" -> Failed permanently after {max_retries} attempts: {rel_path}")
             if rel_path not in status["failed"]:
                 status["failed"].append(rel_path)
+
             save_status(status)
 
-    return scan_existing_datasets()
+            if network_failed:
+                logger.error(
+                    "Network unavailable. Stopping safely; "
+                    "partial download is preserved."
+                )
+                break
+
+    result = scan_existing_datasets(metadata_only)
+
+    logger.info("==================================================")
+    logger.info("DOWNLOAD SUMMARY")
+    logger.info("==================================================")
+    logger.info(
+        f"Completed: {result['existing_count']}/{result['total_files']}"
+    )
+    logger.info(f"Missing: {result['missing_count']}")
+    logger.info(f"Downloaded size: {result['total_size_gb']:.2f} GB")
+
+    return result
 
 if __name__ == "__main__":
-    import argparse
     parser = argparse.ArgumentParser(description="DeepFashion Downloader & Resume Tool")
     parser.add_argument("--resume", action="store_true", help="Resume downloading missing files from Google Drive")
+    parser.add_argument("--metadata-only", action="store_true", help="Skip image archives")
     args = parser.parse_args()
-    run_downloader(resume_missing=args.resume)
+    run_downloader(resume_missing=args.resume, metadata_only=args.metadata_only)
