@@ -1,8 +1,11 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from typing import Dict, Tuple, Any
-from core.config import NUM_CLASSES, CLASS_NAMES, IDX_TO_CLASS
+from typing import Dict, Any
+from core.config import NUM_CLASSES, CLASS_NAMES
+
+LEGACY_CHANNELS = (32, 64, 128, 256)
+CNN_CHANNELS = (48, 96, 192, 320)
 
 class GarmentConditionCNN(nn.Module):
     """
@@ -13,37 +16,37 @@ class GarmentConditionCNN(nn.Module):
     3. Back Side
     4. Poorly Positioned
     """
-    def __init__(self, num_classes: int = NUM_CLASSES, dropout_rate: float = 0.3):
-        super(GarmentConditionCNN, self).__init__()
+    def __init__(self, num_classes: int = NUM_CLASSES, dropout_rate: float = 0.3,
+                 channels: tuple[int, int, int, int] = CNN_CHANNELS, class_names=None):
+        super().__init__()
+        self.channels = tuple(channels)
+        self.class_names = tuple(class_names if class_names is not None else CLASS_NAMES[:num_classes])
+        c1, c2, c3, c4 = self.channels
 
-        # Conv Block 1: (3, 128, 128) -> (32, 64, 64)
         self.conv1 = nn.Sequential(
-            nn.Conv2d(3, 32, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(32),
+            nn.Conv2d(3, c1, kernel_size=3, padding=1, bias=False),
+            nn.BatchNorm2d(c1),
             nn.ReLU(inplace=True),
             nn.MaxPool2d(kernel_size=2, stride=2)
         )
 
-        # Conv Block 2: (32, 64, 64) -> (64, 32, 32)
         self.conv2 = nn.Sequential(
-            nn.Conv2d(32, 64, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(64),
+            nn.Conv2d(c1, c2, kernel_size=3, padding=1, bias=False),
+            nn.BatchNorm2d(c2),
             nn.ReLU(inplace=True),
             nn.MaxPool2d(kernel_size=2, stride=2)
         )
 
-        # Conv Block 3: (64, 32, 32) -> (128, 16, 16)
         self.conv3 = nn.Sequential(
-            nn.Conv2d(64, 128, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(128),
+            nn.Conv2d(c2, c3, kernel_size=3, padding=1, bias=False),
+            nn.BatchNorm2d(c3),
             nn.ReLU(inplace=True),
             nn.MaxPool2d(kernel_size=2, stride=2)
         )
 
-        # Conv Block 4: (128, 16, 16) -> (256, 8, 8)
         self.conv4 = nn.Sequential(
-            nn.Conv2d(128, 256, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(256),
+            nn.Conv2d(c3, c4, kernel_size=3, padding=1, bias=False),
+            nn.BatchNorm2d(c4),
             nn.ReLU(inplace=True),
             nn.AdaptiveAvgPool2d((4, 4))
         )
@@ -51,11 +54,19 @@ class GarmentConditionCNN(nn.Module):
         # Classification Head
         self.classifier = nn.Sequential(
             nn.Dropout(p=dropout_rate),
-            nn.Linear(256 * 4 * 4, 256),
+            nn.Linear(c4 * 4 * 4, 256),
             nn.ReLU(inplace=True),
             nn.Dropout(p=dropout_rate * 0.8),
             nn.Linear(256, num_classes)
         )
+
+    @classmethod
+    def from_checkpoint(cls, path, device="cpu"):
+        checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+        classes = checkpoint.get("classes", CLASS_NAMES)
+        model = cls(num_classes=len(classes), channels=checkpoint.get("channels", LEGACY_CHANNELS), class_names=classes)
+        model.load_state_dict(checkpoint["model_state_dict"])
+        return model.to(device).eval()
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         x = self.conv1(x)
@@ -85,10 +96,10 @@ class GarmentConditionCNN(nn.Module):
         probs = self.predict_probabilities(tensor)[0].cpu().numpy()
         pred_idx = int(probs.argmax())
         confidence = float(probs[pred_idx])
-        predicted_class = IDX_TO_CLASS[pred_idx]
+        predicted_class = self.class_names[pred_idx]
 
         class_probabilities = {
-            CLASS_NAMES[i]: float(probs[i]) for i in range(len(CLASS_NAMES))
+            name: float(probs[i]) for i, name in enumerate(self.class_names)
         }
 
         return {

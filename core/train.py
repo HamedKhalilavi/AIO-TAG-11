@@ -1,15 +1,12 @@
-import os
 import json
 import time
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
 from core.config import (
-    MODEL_DIR,
-    NUM_CLASSES,
-    BATCH_SIZE,
     NUM_EPOCHS,
     LEARNING_RATE,
     WEIGHT_DECAY,
@@ -21,10 +18,19 @@ from core.config import (
     CLASS_NAMES
 )
 from core.model import GarmentConditionCNN
-from core.dataset import get_data_loaders
 from core.utils import setup_logger, set_seed, get_device, plot_training_curves
 
 logger = setup_logger("Level3-Train")
+
+
+def save_checkpoint(checkpoint, destination):
+    with NamedTemporaryFile(dir=destination.parent, delete=False) as file:
+        staging = Path(file.name)
+    try:
+        torch.save(checkpoint, staging)
+        staging.replace(destination)
+    finally:
+        staging.unlink(missing_ok=True)
 
 def train_one_epoch(
     model: nn.Module,
@@ -96,7 +102,8 @@ def run_training(
     num_epochs: int = NUM_EPOCHS,
     learning_rate: float = LEARNING_RATE,
     weight_decay: float = WEIGHT_DECAY,
-    patience: int = EARLY_STOPPING_PATIENCE
+    patience: int = EARLY_STOPPING_PATIENCE,
+    class_names=CLASS_NAMES,
 ) -> dict:
     """
     Level 3 entry point:
@@ -110,9 +117,10 @@ def run_training(
     set_seed()
     device = get_device()
     logger.info(f"Training Device: {device}")
-    logger.info(f"Target Epochs: {num_epochs} | Batch Size: {BATCH_SIZE} | Learning Rate: {learning_rate}")
+    logger.info(f"Target Epochs: {num_epochs} | Batch Size: {train_loader.batch_size} | Learning Rate: {learning_rate}")
 
-    model = GarmentConditionCNN(num_classes=NUM_CLASSES).to(device)
+    model = GarmentConditionCNN(num_classes=len(class_names), class_names=class_names).to(device)
+    logger.info(f"CNN channels: {model.channels} | Parameters: {sum(p.numel() for p in model.parameters()):,}")
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=weight_decay)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=num_epochs, eta_min=1e-5)
@@ -155,13 +163,14 @@ def run_training(
         )
 
         # Save Latest Checkpoint
-        torch.save({
+        save_checkpoint({
             "epoch": epoch,
             "model_state_dict": model.state_dict(),
+            "channels": model.channels,
             "optimizer_state_dict": optimizer.state_dict(),
             "val_acc": val_acc,
             "val_loss": val_loss,
-            "classes": CLASS_NAMES
+            "classes": list(class_names)
         }, LATEST_MODEL_PATH)
 
         # Check for Best Checkpoint
@@ -170,12 +179,13 @@ def run_training(
             best_epoch = epoch
             epochs_no_improve = 0
 
-            torch.save({
+            save_checkpoint({
                 "epoch": epoch,
                 "model_state_dict": model.state_dict(),
+                "channels": model.channels,
                 "val_acc": val_acc,
                 "val_loss": val_loss,
-                "classes": CLASS_NAMES,
+                "classes": list(class_names),
                 "history": history
             }, BEST_MODEL_PATH)
             logger.info(f"  -> Best model saved! (Val Acc: {val_acc*100:.2f}%) -> {BEST_MODEL_PATH.name}")
@@ -210,17 +220,7 @@ def run_training(
     }
 
 if __name__ == "__main__":
-    import pandas as pd
-    from core.config import CLEANED_DIR
-    train_csv = CLEANED_DIR / "train.csv"
-    val_csv = CLEANED_DIR / "val.csv"
-    test_csv = CLEANED_DIR / "test.csv"
+    import sys
+    from main import main
 
-    if train_csv.exists() and val_csv.exists():
-        train_df = pd.read_csv(train_csv)
-        val_df = pd.read_csv(val_csv)
-        test_df = pd.read_csv(test_csv) if test_csv.exists() else val_df
-        t_loader, v_loader, _ = get_data_loaders(train_df, val_df, test_df)
-        run_training(t_loader, v_loader, num_epochs=3)
-    else:
-        logger.error("Cleaned data not found. Please run core.preprocess first.")
+    sys.exit(main(["--stage", "train", *sys.argv[1:]]))

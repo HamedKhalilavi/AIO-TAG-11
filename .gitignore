@@ -12,6 +12,7 @@ __pycache__/
 /data/raw/
 /raw/
 /data/cleaned/images/
+/data/cleaned/real/images/
 /experiments/keras/images/
 .ipynb_checkpoints/
 *.zip

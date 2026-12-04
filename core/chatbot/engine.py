@@ -19,9 +19,9 @@ MAX_HISTORY_MESSAGES = 80
 
 
 def _project_facts() -> str:
-    facts = ("Fashion Vision AI classifies a garment photo into four presentation conditions: properly_displayed, "
-             "inside_out, back_side, poorly_positioned. It is a custom PyTorch CNN (4 conv blocks, 128x128 input) "
-             "trained on a balanced DeepFashion subset, built by Team NEXORA for IWAi London 2026.")
+    facts = ("Fashion Vision AI uses a PyTorch CNN for presentation condition and a HOG/SVM classifier "
+             "for garment framing when the crop checkpoint is available. The condition model's supported classes "
+             "are the labels returned by its tool. The project was built by Team NEXORA for IWAi London 2026.")
     try:
         m = json.loads(Path(EVALUATION_METRICS_PATH).read_text(encoding="utf-8"))
         pc = {k: round(v["recall"], 2) for k, v in m["per_class"].items() if isinstance(v, dict) and "recall" in v}

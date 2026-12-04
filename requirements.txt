@@ -1,12 +1,20 @@
 # Core pipeline
 beautifulsoup4
+joblib
 matplotlib
 numpy
 pandas
 Pillow
 requests
+scikit-image
 scikit-learn
+scipy
 torch
+
+# Prediction API
+fastapi
+python-multipart
+uvicorn
 
 # NEXORA Assistant (chatbot)
 anthropic>=0.40

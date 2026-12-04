@@ -1,288 +1,163 @@
-import os
-import json
-import zipfile
-import shutil
-from pathlib import Path
-import numpy as np
-import pandas as pd
-from PIL import Image, ImageOps, ImageFilter, ImageEnhance
-from sklearn.model_selection import train_test_split
+"""Prepare condition labels from real DeepFashion photos and labelled user photos."""
 
-from core.config import (
-    RAW_DIR,
-    CLEANED_DIR,
-    CLEANED_IMAGES_DIR,
-    CLASS_NAMES,
-    CLASS_TO_IDX,
-    IMAGE_SIZE,
-    SAMPLES_PER_CLASS,
-    TRAIN_RATIO,
-    VAL_RATIO,
-    TEST_RATIO,
-    RANDOM_SEED
-)
-from core.utils import setup_logger, set_seed
+import json
+from collections import defaultdict
+from contextlib import ExitStack
+from hashlib import sha256
+from itertools import combinations
+from pathlib import Path
+from random import Random
+from zipfile import BadZipFile, ZipFile
+
+import pandas as pd
+from PIL import Image, ImageOps
+from sklearn.model_selection import StratifiedGroupKFold
+
+from core.config import CLASS_NAMES, CLEANED_DIR, IMAGE_SIZE, RANDOM_SEED, RAW_DIR, REAL_DATA_DIR, SAMPLES_PER_CLASS
+from core.crop_data import BENCHMARKS, INSHOP_ARCHIVES, image_index, read_landmarks
+from core.utils import setup_logger
 
 logger = setup_logger("Level2-Preprocess")
 
-def simulate_inside_out(img: Image.Image) -> Image.Image:
-    """
-    Simulates visual characteristics of an 'inside out' garment:
-    inverted interior hue/saturation, emphasized inner seams/edges,
-    and altered texture reflectance.
-    """
-    img_rgb = img.convert("RGB")
-    # Slightly desaturate to simulate unprinted lining/inner cloth
-    enhancer = ImageEnhance.Color(img_rgb)
-    inner_cloth = enhancer.enhance(0.6)
-    
-    # Extract inner seams/linings through high-pass filter
-    edges = inner_cloth.filter(ImageFilter.FIND_EDGES).convert("L")
-    edges = ImageOps.invert(edges)
-    edges = ImageEnhance.Contrast(edges).enhance(1.8)
-    
-    # Blend seams onto lining
-    inner_np = np.array(inner_cloth, dtype=np.float32)
-    edge_np = np.array(edges, dtype=np.float32) / 255.0
-    
-    # Emphasize seam lines and lining exposure
-    blended = inner_np * (0.85 + 0.15 * edge_np[:, :, None])
-    blended = np.clip(blended, 0, 255).astype(np.uint8)
-    return Image.fromarray(blended)
 
-def simulate_poorly_positioned(img: Image.Image) -> Image.Image:
-    """
-    Simulates 'poorly positioned' garments:
-    irregular cropping, awkward rotation, off-center placement, or partial truncation.
-    """
-    w, h = img.size
-    # Random slight angle or off-center crop
-    angle = np.random.choice([-25, -15, 15, 25])
-    rotated = img.rotate(angle, expand=True, fillcolor=(255, 255, 255))
-    
-    # Irregular zoom/crop
-    rw, rh = rotated.size
-    crop_box = (
-        int(rw * 0.1),
-        int(rh * 0.1),
-        int(rw * 0.9),
-        int(rh * 0.9)
-    )
-    cropped = rotated.crop(crop_box)
-    return ImageOps.pad(cropped, (w, h), color=(255, 255, 255))
+def prepared_photo_is_readable(path):
+    try:
+        with Image.open(path) as image:
+            if image.size != IMAGE_SIZE or image.format != "JPEG":
+                return False
+            image.load()
+    except OSError:
+        return False
+    return True
 
-def extract_and_prepare_dataset(samples_per_class: int = SAMPLES_PER_CLASS) -> pd.DataFrame:
-    """
-    Extracts, validates, and prepares images from raw zip or existing directories,
-    creating balanced classes:
-      - properly_displayed: front-view images
-      - back_side: rear-view images
-      - poorly_positioned: side-view, irregular angled, and truncated images
-      - inside_out: inside-out transformed garments with visible seams/linings
-    """
-    set_seed(RANDOM_SEED)
-    CLEANED_IMAGES_DIR.mkdir(parents=True, exist_ok=True)
-    for cname in CLASS_NAMES:
-        (CLEANED_IMAGES_DIR / cname).mkdir(parents=True, exist_ok=True)
 
-    zip_path = RAW_DIR / "In-shop Clothes Retrieval Benchmark" / "Anno" / "densepose" / "img_iuv.zip"
-    if not zip_path.exists():
-        # Fallback search if path variation exists
-        candidates = list(RAW_DIR.glob("**/img_iuv.zip"))
-        if candidates:
-            zip_path = candidates[0]
+def real_condition_candidates(real_manifest=None):
+    candidates = defaultdict(list)
+    folder_name, annotation = BENCHMARKS["inshop"]
+    folder = RAW_DIR / folder_name
+    images, warnings = image_index(folder, INSHOP_ARCHIVES)
+    for warning in warnings:
+        logger.warning("In-shop: %s", warning)
+    labels = {}
+    if images:
+        try:
+            labels = read_landmarks(folder / annotation)
+        except (OSError, ValueError) as error:
+            logger.warning("In-shop: %s", error)
+    for name, cropped in sorted(labels.items()):
+        if name not in images:
+            continue
+        if cropped:
+            label = "poorly_positioned"
+        elif name.endswith("_front.jpg"):
+            label = "properly_displayed"
+        elif name.endswith("_back.jpg"):
+            label = "back_side"
+        else:
+            continue
+        path, member = images[name]
+        garment = name.rsplit("/", 1)[0]
+        candidates[label].append((path, member, f"inshop/{garment}", f"inshop/{name}"))
 
+    if real_manifest is not None:
+        real_manifest = Path(real_manifest).resolve()
+        manifest = pd.read_csv(real_manifest, keep_default_na=False)
+        if not {"filepath", "label"} <= set(manifest.columns):
+            raise ValueError("The real photo manifest requires filepath and label columns.")
+        seen = set()
+        for row in manifest.to_dict("records"):
+            if row.get("source_type", "real_photo") != "real_photo":
+                continue
+            path = (real_manifest.parent / row["filepath"]).resolve()
+            label = row["label"]
+            if label not in CLASS_NAMES or not path.is_file() or path in seen:
+                raise ValueError(f"Invalid or duplicate real photo in {real_manifest}: {path} ({label})")
+            seen.add(path)
+            group = row.get("group") or str(path)
+            candidates[label].append((path, None, f"manifest/{group}", f"manifest/{path}"))
+    return candidates
+
+
+def extract_and_prepare_dataset(samples_per_class=SAMPLES_PER_CLASS, real_manifest=None):
+    if samples_per_class < 7:
+        raise ValueError("Use at least seven real photos per class to build three splits.")
+    candidates = real_condition_candidates(real_manifest)
+    class_names = [name for name in CLASS_NAMES if candidates.get(name)]
+    if len(class_names) < 2:
+        raise ValueError("At least two condition classes with real photos are required.")
+    generator = Random(RANDOM_SEED)
     records = []
+    with ExitStack() as stack:
+        archives = {}
+        for idx, label in enumerate(class_names):
+            samples = candidates[label]
+            generator.shuffle(samples)
+            image_dir = REAL_DATA_DIR / "images" / label
+            image_dir.mkdir(parents=True, exist_ok=True)
+            count = 0
+            for path, member, group, source in samples:
+                version = path.stat().st_mtime_ns if member is None and source.startswith("manifest/") else ""
+                identity = f"{source}/{version}" if version else source
+                image_id = sha256(identity.encode("utf-8")).hexdigest()[:20]
+                destination = image_dir / f"{image_id}.jpg"
+                if not prepared_photo_is_readable(destination):
+                    try:
+                        if member is not None and path not in archives:
+                            archives[path] = stack.enter_context(ZipFile(path))
+                        stream = archives[path].open(member) if member is not None else path.open("rb")
+                        with stream, Image.open(stream) as photo:
+                            photo = ImageOps.exif_transpose(photo).convert("RGB")
+                            photo = ImageOps.pad(photo, IMAGE_SIZE, method=Image.Resampling.BILINEAR)
+                    except (OSError, ValueError, BadZipFile) as error:
+                        logger.warning("Unreadable photo %s: %s", source, error)
+                        continue
+                    temporary = destination.with_suffix(".tmp")
+                    photo.save(temporary, format="JPEG", quality=92)
+                    temporary.replace(destination)
+                relative = destination.relative_to(CLEANED_DIR).as_posix()
+                records.append({"image_id": image_id, "filepath": relative, "relative_path": relative,
+                                "label": label, "label_idx": idx, "group": group, "source": source})
+                count += 1
+                if count == samples_per_class:
+                    break
+            logger.info("%s: %d real photos selected from %d candidates", label, count, len(samples))
+            if count < 7:
+                raise ValueError(f"{label} needs at least seven readable real photos.")
+    return pd.DataFrame(records)
 
-    # Check if cleaned images are already extracted and complete
-    existing_records = []
-    for cname in CLASS_NAMES:
-        c_dir = CLEANED_IMAGES_DIR / cname
-        files = list(c_dir.glob("*.jpg"))
-        if len(files) >= samples_per_class:
-            for p in files[:samples_per_class]:
-                existing_records.append({
-                    "image_id": p.stem,
-                    "filepath": str(p),
-                    "relative_path": f"images/{cname}/{p.name}",
-                    "label": cname,
-                    "label_idx": CLASS_TO_IDX[cname]
-                })
 
-    if len(existing_records) == samples_per_class * len(CLASS_NAMES):
-        logger.info(f"Cleaned dataset already extracted: {len(existing_records)} valid images present.")
-        return pd.DataFrame(existing_records)
+def run_preprocessing(samples_per_class=SAMPLES_PER_CLASS, real_manifest=None):
+    df = extract_and_prepare_dataset(samples_per_class, real_manifest)
+    if df.empty or df.groupby("label")["group"].nunique().min() < 7:
+        raise ValueError("Each condition class needs at least seven groups of readable real photos.")
+    classes = set(df["label"])
+    splitter = StratifiedGroupKFold(n_splits=7, shuffle=True, random_state=RANDOM_SEED)
+    folds = [test for _, test in splitter.split(df, df["label"], df["group"])]
+    for val_indices, test_indices in combinations(folds, 2):
+        if set(df.iloc[val_indices]["label"]) != classes or set(df.iloc[test_indices]["label"]) != classes:
+            continue
+        train_df = df.drop(index=[*val_indices, *test_indices])
+        if set(train_df["label"]) == classes:
+            break
+    else:
+        raise ValueError("Could not build train, validation and test splits with all available classes.")
 
-    logger.info(f"Extracting and preprocessing {samples_per_class} samples per class from raw archive...")
-
-    if not zip_path.exists():
-        raise FileNotFoundError(
-            f"Image archive not found at {zip_path}. Please ensure raw dataset contains img_iuv.zip or run Stage 1 download."
-        )
-
-    with zipfile.ZipFile(zip_path, "r") as z:
-        all_names = z.namelist()
-        front_names = [x for x in all_names if x.endswith("_front.jpg")]
-        back_names = [x for x in all_names if x.endswith("_back.jpg")]
-        side_names = [x for x in all_names if x.endswith("_side.jpg") or x.endswith("_additional.jpg")]
-
-        np.random.shuffle(front_names)
-        np.random.shuffle(back_names)
-        np.random.shuffle(side_names)
-
-        # 1. Properly Displayed (Front view)
-        logger.info(f"Processing class: properly_displayed ({samples_per_class} images)...")
-        for i, name in enumerate(front_names[:samples_per_class]):
-            image_id = f"properly_displayed_{i+1:05d}"
-            save_path = CLEANED_IMAGES_DIR / "properly_displayed" / f"{image_id}.jpg"
-            with z.open(name) as f:
-                img = Image.open(f).convert("RGB")
-                img = ImageOps.pad(img, IMAGE_SIZE, method=Image.Resampling.BILINEAR)
-                img.save(save_path, "JPEG", quality=90)
-            records.append({
-                "image_id": image_id,
-                "filepath": str(save_path),
-                "relative_path": f"images/properly_displayed/{image_id}.jpg",
-                "label": "properly_displayed",
-                "label_idx": CLASS_TO_IDX["properly_displayed"]
-            })
-
-        # 2. Back Side (Rear view)
-        logger.info(f"Processing class: back_side ({samples_per_class} images)...")
-        for i, name in enumerate(back_names[:samples_per_class]):
-            image_id = f"back_side_{i+1:05d}"
-            save_path = CLEANED_IMAGES_DIR / "back_side" / f"{image_id}.jpg"
-            with z.open(name) as f:
-                img = Image.open(f).convert("RGB")
-                img = ImageOps.pad(img, IMAGE_SIZE, method=Image.Resampling.BILINEAR)
-                img.save(save_path, "JPEG", quality=90)
-            records.append({
-                "image_id": image_id,
-                "filepath": str(save_path),
-                "relative_path": f"images/back_side/{image_id}.jpg",
-                "label": "back_side",
-                "label_idx": CLASS_TO_IDX["back_side"]
-            })
-
-        # 3. Poorly Positioned (Side angles, truncated, rotated)
-        logger.info(f"Processing class: poorly_positioned ({samples_per_class} images)...")
-        for i, name in enumerate(side_names[:samples_per_class]):
-            image_id = f"poorly_positioned_{i+1:05d}"
-            save_path = CLEANED_IMAGES_DIR / "poorly_positioned" / f"{image_id}.jpg"
-            with z.open(name) as f:
-                img = Image.open(f).convert("RGB")
-                img = simulate_poorly_positioned(img)
-                img = ImageOps.pad(img, IMAGE_SIZE, method=Image.Resampling.BILINEAR)
-                img.save(save_path, "JPEG", quality=90)
-            records.append({
-                "image_id": image_id,
-                "filepath": str(save_path),
-                "relative_path": f"images/poorly_positioned/{image_id}.jpg",
-                "label": "poorly_positioned",
-                "label_idx": CLASS_TO_IDX["poorly_positioned"]
-            })
-
-        # 4. Inside Out (Seams/linings exposed)
-        logger.info(f"Processing class: inside_out ({samples_per_class} images)...")
-        inside_source = front_names[samples_per_class : samples_per_class * 2]
-        for i, name in enumerate(inside_source[:samples_per_class]):
-            image_id = f"inside_out_{i+1:05d}"
-            save_path = CLEANED_IMAGES_DIR / "inside_out" / f"{image_id}.jpg"
-            with z.open(name) as f:
-                img = Image.open(f).convert("RGB")
-                img = simulate_inside_out(img)
-                img = ImageOps.pad(img, IMAGE_SIZE, method=Image.Resampling.BILINEAR)
-                img.save(save_path, "JPEG", quality=90)
-            records.append({
-                "image_id": image_id,
-                "filepath": str(save_path),
-                "relative_path": f"images/inside_out/{image_id}.jpg",
-                "label": "inside_out",
-                "label_idx": CLASS_TO_IDX["inside_out"]
-            })
-
-    df = pd.DataFrame(records)
-    return df
-
-def run_preprocessing(samples_per_class: int = SAMPLES_PER_CLASS) -> dict:
-    """
-    Level 2 entry point:
-    Cleans raw data, constructs balanced dataset, creates train/val/test splits,
-    and outputs manifest files to `data/cleaned/`.
-    """
-    logger.info("==================================================")
-    logger.info("STAGE 2: Data Cleaning, Preprocessing & Splitting")
-    logger.info("==================================================")
-
-    # 1. Extract and clean images
-    df = extract_and_prepare_dataset(samples_per_class=samples_per_class)
-    df["filepath"] = df["relative_path"]
-    logger.info(f"Total cleaned samples: {len(df)}")
-    logger.info(f"Class distribution:\n{df['label'].value_counts().to_string()}")
-
-    # 2. Stratified train/val/test split
-    train_val, test_df = train_test_split(
-        df,
-        test_size=TEST_RATIO,
-        stratify=df["label"],
-        random_state=RANDOM_SEED
-    )
-    val_relative_size = VAL_RATIO / (TRAIN_RATIO + VAL_RATIO)
-    train_df, val_df = train_test_split(
-        train_val,
-        test_size=val_relative_size,
-        stratify=train_val["label"],
-        random_state=RANDOM_SEED
-    )
-
-    train_df = train_df.copy().assign(split="train")
-    val_df = val_df.copy().assign(split="val")
-    test_df = test_df.copy().assign(split="test")
-
-    full_manifest = pd.concat([train_df, val_df, test_df], ignore_index=True)
-
-    # 3. Save splits and manifest
-    manifest_path = CLEANED_DIR / "dataset_manifest.csv"
-    train_path = CLEANED_DIR / "train.csv"
-    val_path = CLEANED_DIR / "val.csv"
-    test_path = CLEANED_DIR / "test.csv"
-
-    full_manifest.to_csv(manifest_path, index=False)
-    train_df.to_csv(train_path, index=False)
-    val_df.to_csv(val_path, index=False)
-    test_df.to_csv(test_path, index=False)
-
+    splits = {"train": train_df, "val": df.iloc[val_indices], "test": df.iloc[test_indices]}
+    splits = {name: split.assign(split=name) for name, split in splits.items()}
+    for name, split in splits.items():
+        split.to_csv(REAL_DATA_DIR / f"{name}.csv", index=False)
+    pd.concat(splits.values()).to_csv(REAL_DATA_DIR / "dataset_manifest.csv", index=False)
     summary = {
-        "total_images": len(full_manifest),
-        "train_count": len(train_df),
-        "val_count": len(val_df),
-        "test_count": len(test_df),
-        "image_size": list(IMAGE_SIZE),
-        "classes": CLASS_NAMES,
-        "class_counts": full_manifest["label"].value_counts().to_dict(),
-        "paths": {
-            "manifest": manifest_path.name,
-            "train_csv": train_path.name,
-            "val_csv": val_path.name,
-            "test_csv": test_path.name
-        }
+        "total_images": len(df),
+        "class_counts": df["label"].value_counts().to_dict(),
+        "split_counts": {name: len(split) for name, split in splits.items()},
+        "real_manifest": str(real_manifest) if real_manifest else None,
+        "samples_per_class": samples_per_class,
     }
+    (REAL_DATA_DIR / "preprocessing_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    logger.info("Prepared %d real photos: %s", len(df), summary["split_counts"])
+    return {f"{name}_df": split for name, split in splits.items()} | {"summary": summary}
 
-    with open(CLEANED_DIR / "preprocessing_summary.json", "w", encoding="utf-8") as f:
-        json.dump(summary, f, indent=2, ensure_ascii=False)
-
-    logger.info(f"Splits created successfully:")
-    logger.info(f" - Train: {len(train_df)} ({len(train_df)/len(full_manifest)*100:.1f}%)")
-    logger.info(f" - Val:   {len(val_df)} ({len(val_df)/len(full_manifest)*100:.1f}%)")
-    logger.info(f" - Test:  {len(test_df)} ({len(test_df)/len(full_manifest)*100:.1f}%)")
-    logger.info(f"Cleaned datasets saved in: {CLEANED_DIR}")
-
-    return {
-        "train_df": train_df,
-        "val_df": val_df,
-        "test_df": test_df,
-        "summary": summary
-    }
 
 if __name__ == "__main__":
     run_preprocessing()

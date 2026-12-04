@@ -103,6 +103,8 @@ def run_chat(argv=None) -> int:
                         say("classification", label=result["predicted_condition"], confidence=result["confidence"])
                         for label, probability in result["category_probabilities"].items():
                             print(f"  {label}: {probability:.1%}")
+                        if "crop_status" in result:
+                            say("crop_status", label=result["crop_status"])
                     continue
                 pending_images.append(str(photo.resolve()))
                 if not match[4]:

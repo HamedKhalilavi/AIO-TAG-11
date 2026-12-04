@@ -1,0 +1,146 @@
+{
+  "test_count": 1200,
+  "test_accuracy": 0.87,
+  "f1_macro": 0.869970743417269,
+  "per_class": {
+    "complete": {
+      "precision": 0.8592233009708737,
+      "recall": 0.885,
+      "f1-score": 0.8719211822660099,
+      "support": 600.0
+    },
+    "cropped": {
+      "precision": 0.8814432989690721,
+      "recall": 0.855,
+      "f1-score": 0.868020304568528,
+      "support": 600.0
+    },
+    "accuracy": 0.87,
+    "macro avg": {
+      "precision": 0.8703332999699729,
+      "recall": 0.87,
+      "f1-score": 0.869970743417269,
+      "support": 1200.0
+    },
+    "weighted avg": {
+      "precision": 0.8703332999699728,
+      "recall": 0.87,
+      "f1-score": 0.8699707434172691,
+      "support": 1200.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      531,
+      69
+    ],
+    [
+      87,
+      513
+    ]
+  ],
+  "train_count": 4800,
+  "best_params": {
+    "svm__C": 0.01,
+    "svm__class_weight": null
+  },
+  "validation_f1": 0.8699533984740805,
+  "inventory": {
+    "category": {
+      "benchmark": "Category and Attribute Prediction Benchmark",
+      "landmarks": 289212,
+      "warnings": [
+        "img.zip is not a valid ZIP",
+        "img_highres.zip is not a valid ZIP",
+        "No readable images or image archive found",
+        "Need at least five matched images per crop class"
+      ],
+      "complete": 0,
+      "cropped": 0
+    },
+    "consumer": {
+      "benchmark": "Consumer-to-shop Clothes Retrieval Benchmark",
+      "landmarks": 0,
+      "warnings": [
+        "img.zip is not a valid ZIP",
+        "img_highres.zip is not a valid ZIP",
+        "Invalid landmark annotation file: list_landmarks_consumer2shop.txt",
+        "No readable images or image archive found",
+        "Need at least five matched images per crop class"
+      ],
+      "complete": 0,
+      "cropped": 0
+    },
+    "landmark": {
+      "benchmark": "Fashion Landmark Detection Benchmark",
+      "landmarks": 0,
+      "warnings": [
+        "Invalid landmark annotation file: list_landmarks.txt",
+        "No readable images or image archive found",
+        "Need at least five matched images per crop class"
+      ],
+      "complete": 0,
+      "cropped": 0
+    },
+    "inshop": {
+      "benchmark": "In-shop Clothes Retrieval Benchmark",
+      "landmarks": 52712,
+      "warnings": [],
+      "complete": 49425,
+      "cropped": 3287
+    },
+    "synthesis": {
+      "benchmark": "Fashion Synthesis Benchmark",
+      "landmarks": 78978,
+      "warnings": [
+        "Need at least five matched images per crop class"
+      ],
+      "complete": 0,
+      "cropped": 0
+    }
+  },
+  "benchmarks": {
+    "inshop": {
+      "test_count": 1200,
+      "test_accuracy": 0.87,
+      "f1_macro": 0.869970743417269,
+      "per_class": {
+        "complete": {
+          "precision": 0.8592233009708737,
+          "recall": 0.885,
+          "f1-score": 0.8719211822660099,
+          "support": 600.0
+        },
+        "cropped": {
+          "precision": 0.8814432989690721,
+          "recall": 0.855,
+          "f1-score": 0.868020304568528,
+          "support": 600.0
+        },
+        "accuracy": 0.87,
+        "macro avg": {
+          "precision": 0.8703332999699729,
+          "recall": 0.87,
+          "f1-score": 0.869970743417269,
+          "support": 1200.0
+        },
+        "weighted avg": {
+          "precision": 0.8703332999699728,
+          "recall": 0.87,
+          "f1-score": 0.8699707434172691,
+          "support": 1200.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          531,
+          69
+        ],
+        [
+          87,
+          513
+        ]
+      ]
+    }
+  }
+}

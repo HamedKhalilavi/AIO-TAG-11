@@ -88,9 +88,8 @@ class GarmentDataset(Dataset):
             raise FileNotFoundError(
                 f"Image not found: {image_path}. Run python main.py --stage preprocess to prepare the images."
             ) from exc
-        except Exception:
-            # Fallback for damaged image
-            tensor = torch.zeros((3, IMAGE_SIZE[0], IMAGE_SIZE[1]), dtype=torch.float32)
+        except OSError as exc:
+            raise OSError(f"Image cannot be read: {image_path}. Run python main.py --stage preprocess to rebuild it.") from exc
 
         label_idx = int(row.get("label_idx", CLASS_TO_IDX.get(row.get("label", 0), 0)))
         return tensor, label_idx
@@ -100,10 +99,11 @@ def get_data_loaders(
     val_df: pd.DataFrame,
     test_df: pd.DataFrame,
     batch_size: int = BATCH_SIZE,
-    num_workers: int = 0
+    num_workers: int = 0,
+    augment_training: bool = True,
 ) -> Tuple[DataLoader, DataLoader, DataLoader]:
     """Build train, val, and test DataLoaders."""
-    train_dataset = GarmentDataset(train_df, is_training=True)
+    train_dataset = GarmentDataset(train_df, is_training=augment_training)
     val_dataset = GarmentDataset(val_df, is_training=False)
     test_dataset = GarmentDataset(test_df, is_training=False)
 

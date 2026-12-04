@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from typing import Dict, List
 
-from core.config import BASE_DIR, BEST_MODEL_PATH, CLASS_NAMES
+from core.config import BASE_DIR
 
 from . import style
 
@@ -38,31 +38,12 @@ TOOL_SCHEMAS: List[Dict] = [
     {
         "name": "classify_garment_image",
         "description": (
-            "Run the project's trained CNN on a garment photo attached to the current message and return the presentation condition "
-            "(properly_displayed, inside_out, back_side, poorly_positioned) with probabilities."),
+            "Classify the garment photo attached to the current message. Return the presentation condition "
+            "and probabilities, plus the crop status when the crop model is available."),
         "input_schema": {"type": "object", "properties": {
             "image_number": {"type": "integer", "minimum": 1}}, "required": ["image_number"]},
     },
 ]
-
-_model_cache = {}
-
-
-def _load_classifier():
-    if "m" in _model_cache:
-        return _model_cache["m"]
-    import torch  # heavy import kept lazy so chat works without PyTorch
-    from core.model import GarmentConditionCNN
-    if not BEST_MODEL_PATH.exists():
-        raise FileNotFoundError(
-            f"No trained checkpoint at {BEST_MODEL_PATH}. Run `python main.py --stage train` first.")
-    ckpt = torch.load(BEST_MODEL_PATH, map_location="cpu", weights_only=True)
-    model = GarmentConditionCNN(num_classes=len(CLASS_NAMES))
-    model.load_state_dict(ckpt["model_state_dict"])
-    model.eval()
-    _model_cache["m"] = model
-    return model
-
 
 def classify_garment_image(image_path: str, **_) -> Dict:
     from PIL import Image
@@ -70,13 +51,12 @@ def classify_garment_image(image_path: str, **_) -> Dict:
     if not p.is_file():
         return {"error": f"File not found: {image_path}"}
     try:
-        from core.dataset import ImageTransformer
-        model = _load_classifier()
+        from core.inference import get_predictor
+
         with Image.open(p) as im:
-            tensor = ImageTransformer(is_training=False)(im)
-        return model.predict_single(tensor)
+            return get_predictor().predict(im)
     except ImportError as e:
-        return {"error": f"PyTorch is not installed ({e}). Install it with `pip install torch`."}
+        return {"error": f"Prediction dependency is unavailable ({e}). Install from requirements.txt."}
     except Exception as e:  # missing checkpoint, corrupt image, ...
         return {"error": str(e)}
 

@@ -47,7 +47,7 @@ Build an intelligent computer vision system for automated clothing-image quality
 
 ## ساختار مهندسی پروژه (Project Architecture)
 
-پروژه به صورت کاملاً ماژولار و استاندارد بازسازی شده است تا با اجرای فایل اصلی `main.py` تمامی مراحل ۴ گانه به‌صورت متوالی و خودکار اجرا شوند:
+`main.py` آماده‌سازی داده، آموزش و ارزیابی CNN و آموزش مدل تشخیص کراپ را اجرا می‌کند. API و دستیار NEXORA از مسیر مشترک پیش‌بینی استفاده می‌کنند.
 
 ```text
 TAG-11/
@@ -58,6 +58,9 @@ TAG-11/
 │   ├── preprocess.py             # لول ۲: پاک‌سازی داده‌ها، تفکیک کلاس‌ها و تولید Splitها
 │   ├── dataset.py                # پایپ‌لاین بارگذاری داده (PyTorch Dataset & DataLoader)
 │   ├── model.py                  # معماری شبکه عصبی کانولوشنی (GarmentConditionCNN)
+│   ├── crop.py                   # تشخیص کراپ با HOG و LinearSVC
+│   ├── crop_data.py              # تطبیق عکس‌های DeepFashion با برچسب‌های نقاط لباس
+│   ├── inference.py              # پیش‌بینی مشترک API و دستیار
 │   ├── train.py                  # لول ۳: چرخه آموزش، محاسبه Loss و ذخیره بهترین Checkpoint
 │   ├── evaluate.py               # لول ۴: ارزیابی مدل، ماتریس درهم‌ریختگی و خروجی گزارش‌ها
 │   ├── legacy_tools.py           # ابزارهای تکمیلی و بازطراحی کدهای قبلی تیم (jj1, jj2)
@@ -66,8 +69,8 @@ TAG-11/
 │
 ├── data/
 │   ├── raw/                      # محل داده‌های دانلودشده
-│   └── cleaned/                  # داده‌های پیش‌پردازش‌شده، تصاویر استاندارد و CSVهای تفکیک‌شده
-│       ├── images/               # تصاویر تفکیک‌شده به ۴ کلاس هدف
+│   └── cleaned/real/             # تصاویر واقعی استانداردشده و CSVهای تفکیک‌شده
+│       ├── images/
 │       ├── dataset_manifest.csv
 │       ├── train.csv
 │       ├── val.csv
@@ -76,6 +79,8 @@ TAG-11/
 ├── model/                        # پوشه ذخیره مدل نهایی و خروجی‌های ارزیابی
 │   ├── garment_classifier_best.pth      # بهترین وزن‌های آموزش‌دیده مدل
 │   ├── garment_classifier_latest.pth    # آخرین چک‌پوینت ثبت‌شده
+│   ├── clothing_model.pkl              # وزن‌های مدل تشخیص کراپ
+│   ├── crop_evaluation.json            # ارزیابی کراپ به تفکیک بنچمارک
 │   ├── confusion_matrix.png             # تصویر نمودار ماتریس درهم‌ریختگی
 │   ├── training_curves.png              # نمودار روند تغییرات Loss و Accuracy
 │   ├── evaluation_metrics.json          # مقادیر عددی F1, Precision, Recall, Accuracy
@@ -86,6 +91,8 @@ TAG-11/
 ├── experiments/keras/            # نوت‌بوک آزمایشی و CSV همان آزمایش
 ├── logs/                         # لاگ‌های اجرای پایپ‌لاین
 ├── main.py                       # اسکریپت هماهنگ‌کننده اجرای کل مراحل (End-to-End Runner)
+├── model.py                      # ورودی مستقل برای آموزش و اجرای مدل کراپ
+├── api.py                        # API بارگذاری و پیش‌بینی عکس
 ├── chat.py                       # اجرای دستیار در ترمینال
 ├── requirements.txt              # وابستگی‌های پایتون برای پایپ‌لاین و ابزارهای دانلود
 └── README.md                     # راهنمای جامع پروژه
@@ -101,19 +108,12 @@ TAG-11/
 - **قابلیت ادامه دانلود:** کد می‌تواند فایل‌های باقی‌مانده را با مکانیزم قطعه‌بندی (Chunked) و فایل‌های موقت `.part` و دور زدن صفحات هشدار آنتی‌ویروس گوگل درایو در صورت نیاز ادامه دهد.
 
 ### لول ۲: تمیز کردن، پیش‌پردازش و آماده‌سازی داده‌ها (Data Preprocessing & Splitting)
-- استخراج تصاویر باکیفیت و متعادل‌سازی ۴ کلاس چالش:
-  1. `properly_displayed`: پوشاک نمایش‌داده‌شده از جلو و در زاویه صحیح
-  2. `inside_out`: پوشاک پشت‌ورو شده (با آشکارسازی لایه‌ها، درزها و آستر داخلی)
-  3. `back_side`: پوشاک نمایش‌داده‌شده از پشت
-  4. `poorly_positioned`: پوشاک مچاله، بدزاویه، کراپ‌شده یا نامناسب
-- نرمال‌سازی ابعاد (128x128)، اعتبارسنجی سلامت فایل‌ها با Pillow و حذف تصاویر ناقص.
-- تفکیک طبقه‌ای (Stratified Split) داده‌ها به سه مجموعه:
-  - **آموزش (Train):** ۷۰٪
-  - **اعتبارسنجی (Validation):** ۱۵٪
-  - **آزمون (Test):** ۱۵٪
+- از تصاویر واقعی In-shop برای سه کلاس استفاده می‌شود. عکس روبه‌روی کامل برچسب `properly_displayed`، عکس پشت کامل برچسب `back_side` و عکس دارای نقاط لباس خارج از کادر برچسب `poorly_positioned` می‌گیرد.
+- برای کلاس `inside_out` یا اضافه‌کردن عکس‌های برچسب‌خورده به کلاس‌های موجود، یک CSV با ستون‌های `filepath,label` به `--real-manifest` بدهید. مسیرهای نسبی از پوشهٔ خود CSV خوانده می‌شوند. اگر چند عکس از یک لباس دارید، برایشان مقدار یکسانی در ستون اختیاری `group` ثبت کنید. اگر CSV ستون `source_type` دارد، فقط ردیف‌های `real_photo` استفاده می‌شوند.
+- هر تصویر در ابعاد ۱۲۸×۱۲۸ برای ورودی مدل آماده می‌شود. عکس‌های یک لباس در یکی از سه بخش آموزش، اعتبارسنجی یا آزمون قرار می‌گیرند. سهم هر بخش حدود ۷۱٪، ۱۴٪ و ۱۴٪ است.
 
 ### لول ۳: آموزش مدل (Model Training)
-- شبکه عصبی اختصاصی کانولوشنی (`GarmentConditionCNN`) شامل ۴ بلوک Convolutional با Batch Normalization، فعال‌ساز ReLU، لایه‌های Pooling و لایه‌های Dropout برای جلوگیری از Overfitting.
+- شبکهٔ `GarmentConditionCNN` چهار بلوک کانولوشنی با ۴۸، ۹۶، ۱۹۲ و ۳۲۰ کانال دارد. برچسب‌های قابل پیش‌بینی همراه با هر چک‌پوینت ذخیره می‌شوند.
 - بهینه‌ساز AdamW با زمان‌بندی یادگیری Cosine Annealing و مکانیزم Early Stopping.
 - ذخیره بهترین مدل بر اساس بیشترین دقت روی داده‌های اعتبارسنجی در مسیر `model/garment_classifier_best.pth`.
 
@@ -133,23 +133,23 @@ TAG-11/
 از ریشهٔ پروژه، وابستگی‌ها را در یک محیط مجازی نصب کنید:
 
 ```powershell
-python -m venv .venv
+py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ```
 
-وزن بهترین مدل، گزارش‌های ارزیابی و فایل‌های تقسیم داده در مخزن ثبت شده‌اند. داده‌های دانلودشده، تصاویر پیش‌پردازش‌شده، آخرین چک‌پوینت، لاگ‌ها و فایل‌های ZIP روی سیستم محلی نگهداری می‌شوند.
+مخزن شامل وزن‌های قابل استفاده و گزارش ارزیابی هر دو مدل در `model/` و فهرست و تقسیم‌بندی داده‌های واقعی در `data/cleaned/real/` است. پیش‌پردازش، عکس‌ها را از آرشیوهای DeepFashion در همان پوشه آماده می‌کند.
 
-برای آماده‌سازی یک کلون تازه، فایل `img_iuv.zip` را در `data/raw/In-shop Clothes Retrieval Benchmark/Anno/densepose/` قرار دهید و مرحلهٔ پیش‌پردازش را پیش از آموزش یا ارزیابی اجرا کنید. مسیر عکس‌ها در CSVهای تقسیم داده و گزارش پیش‌بینی نسبت به `data/cleaned/` است.
+برای آماده‌سازی یک کلون تازه، فایل `img_iuv.zip` را در `data/raw/In-shop Clothes Retrieval Benchmark/Anno/densepose/` و `list_landmarks_inshop.txt` را در پوشهٔ `Anno/` همان بنچمارک قرار دهید. مسیر عکس‌ها در فایل‌های تقسیم داده نسبت به `data/cleaned/` است.
 
 ### اجرای تمام مراحل پروژه به صورت یکپارچه (End-to-End)
-تنها با اجرای دستور زیر در ترمینال، تمامی مراحل ۱ تا ۴ به صورت خودکار اجرا می‌شوند:
+دستور زیر داده‌ها را بررسی می‌کند، CNN را روی عکس‌های واقعی آموزش و ارزیابی می‌کند و مدل کراپ را با بنچمارک‌های قابل استفاده آموزش می‌دهد.
 ```powershell
 python main.py
 ```
 
-### اجرای مرحله‌ای (اختیاری)
-می‌توانید هر مرحله را به صورت جداگانه نیز اجرا کنید:
+### اجرای مرحله‌ای
+
 ```powershell
 # فقط بررسی و اعتبارسنجی دیتاست
 python main.py --stage download
@@ -163,12 +163,36 @@ python main.py --stage download --download-missing --metadata-only
 # فقط تمیز کردن و پیش‌پردازش داده‌ها
 python main.py --stage preprocess
 
+# اضافه‌کردن عکس‌های واقعی برچسب‌خورده و آموزش
+python main.py --stage train --real-manifest "path/to/real_photos.csv"
+
 # فقط آموزش مدل
 python main.py --stage train --epochs 10 --batch-size 32
 
 # فقط ارزیابی مدل آموزش‌دیده
 python main.py --stage evaluate
 ```
+
+### تشخیص ناقص بودن کادر لباس
+
+مدل HOG/LinearSVC از برچسب نقاط لباس برای تشخیص `complete` یا `cropped` استفاده می‌کند. داده‌های Category and Attribute، Consumer-to-shop، Fashion Landmark و In-shop از عکس و فایل landmarks همان بنچمارک خوانده می‌شوند. Fashion Synthesis از فهرست تصاویر اصلی `subset_index.tar.gz` و برچسب‌های منطبق Category استفاده می‌کند. هر عکس مشترک فقط یک بار وارد آموزش می‌شود.
+
+```powershell
+python main.py --stage crop --action check --require-all-datasets
+python main.py --stage crop
+python model.py --action predict --image "path/to/photo.jpg"
+```
+
+بررسی سخت‌گیرانه فقط وقتی موفق می‌شود که هر پنج بنچمارک برای هر دو برچسب دادهٔ قابل استفاده داشته باشند. گزارش آموزش تعداد تصاویر آزمون و امتیاز هر بنچمارک استفاده‌شده را در `model/crop_evaluation.json` ثبت می‌کند.
+
+### API پیش‌بینی
+
+```powershell
+python -m uvicorn api:app --host 127.0.0.1 --port 8000
+curl.exe -F "file=@path/to/photo.jpg" http://127.0.0.1:8000/predict
+```
+
+`GET /health` وضعیت و کلاس‌های مدل آماده را برمی‌گرداند. `POST /predict` عکس JPG، PNG یا WebP را می‌پذیرد و وضعیت لباس، اطمینان و احتمال کلاس‌ها را برمی‌گرداند. وقتی وزن‌های مدل کراپ موجود باشند، پاسخ شامل `crop_status` هم هست.
 
 ## آزمایش اولیهٔ Keras
 
@@ -186,7 +210,7 @@ python main.py --stage chat
 ```
 
 - `/skin 3 warm` sets your profile for colour advice. The offline assistant recognises garment and colour keywords in English, Arabic and Persian and saves drawings under `outputs/chat_images/`.
-- `/classify "path to photo.jpg"` runs the local PyTorch model and displays the predicted condition, confidence and class probabilities.
+- `/classify "path to photo.jpg"` displays the local prediction, confidence, class probabilities and crop status when the crop model is available.
 - `/image "path to photo.jpg" What colours suit me?` attaches a photo for online chat. Set `ANTHROPIC_API_KEY` in the environment to enable online chat. Attached photos are sent to the Claude API.
 - `/help` lists the commands. Use `/lang <code|name>` to switch languages and `/new` to start a new conversation.
 

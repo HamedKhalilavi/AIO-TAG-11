@@ -1,0 +1,15 @@
+{
+  "total_images": 3600,
+  "class_counts": {
+    "properly_displayed": 1200,
+    "back_side": 1200,
+    "poorly_positioned": 1200
+  },
+  "split_counts": {
+    "train": 2573,
+    "val": 515,
+    "test": 512
+  },
+  "real_manifest": null,
+  "samples_per_class": 1200
+}

@@ -12,15 +12,17 @@ Stages:
 import argparse
 import sys
 import time
+from pathlib import Path
 
 from core.config import (
     RAW_DIR,
-    CLEANED_DIR,
+    REAL_DATA_DIR,
     MODEL_DIR,
     NUM_EPOCHS,
     BATCH_SIZE,
     LEARNING_RATE,
     SAMPLES_PER_CLASS,
+    CROP_SAMPLES_PER_CLASS,
     BEST_MODEL_PATH
 )
 
@@ -30,8 +32,8 @@ def main(argv=None):
         "--stage",
         type=str,
         default="all",
-        choices=["all", "download", "preprocess", "train", "evaluate", "chat"],
-        help="Pipeline stage to run: all (default), download, preprocess, train, evaluate, chat"
+        choices=["all", "download", "preprocess", "train", "evaluate", "crop", "chat"],
+        help="Pipeline stage to run (default: all)"
     )
     stage, remaining = stage_parser.parse_known_args(argv)
     if stage.stage == "chat":
@@ -73,10 +75,28 @@ def main(argv=None):
     parser.add_argument(
         "--samples-per-class",
         type=int,
-        default=SAMPLES_PER_CLASS,
-        help=f"Number of balanced image samples per class (default: {SAMPLES_PER_CLASS})"
+        help=f"Maximum real CNN photos per class (default: {SAMPLES_PER_CLASS})"
     )
+    parser.add_argument("--real-manifest", type=Path, help="CSV of additional real photos with filepath and label columns")
+    parser.add_argument("--action", choices=["check", "train", "predict"], default="train", help="Action for the crop stage")
+    parser.add_argument("--image", type=Path, help="Image for crop prediction")
+    parser.add_argument("--crop-samples-per-class", type=int, default=CROP_SAMPLES_PER_CLASS,
+                        help="Maximum crop photos per class per benchmark")
+    parser.add_argument("--require-all-datasets", action="store_true", help="Require usable crop data for all five DeepFashion benchmarks")
     args = parser.parse_args(argv)
+    if args.epochs < 1 or args.batch_size < 1 or args.lr <= 0:
+        parser.error("--epochs, --batch-size and --lr must be positive")
+
+    if args.stage == "crop":
+        from core.crop import run_crop
+
+        if args.action == "predict" and args.image is None:
+            parser.error("--stage crop --action predict requires --image")
+        try:
+            return run_crop(args.action, image_path=args.image, samples_per_class=args.crop_samples_per_class,
+                            require_all=args.require_all_datasets)
+        except (OSError, ValueError) as error:
+            parser.exit(1, f"{error}\n")
 
     from core.utils import setup_logger, set_seed
     from core.downloader import run_downloader
@@ -96,7 +116,7 @@ def main(argv=None):
     print("=" * 70)
     print(f"Target Stage:         {args.stage.upper()}")
     print(f"Raw Data Directory:   {RAW_DIR}")
-    print(f"Cleaned Directory:    {CLEANED_DIR}")
+    print(f"Real Data Directory:  {REAL_DATA_DIR}")
     print(f"Model Save Directory: {MODEL_DIR}")
     print("=" * 70 + "\n")
 
@@ -112,24 +132,28 @@ def main(argv=None):
     # =========================================================================
     train_df, val_df, test_df = None, None, None
     if args.stage in ["all", "preprocess", "train", "evaluate"]:
-        if args.stage in ["all", "preprocess"] or not (CLEANED_DIR / "train.csv").exists():
+        split_paths = [REAL_DATA_DIR / f"{name}.csv" for name in ("train", "val", "test")]
+        if (args.stage in ["all", "preprocess"] or not all(path.is_file() for path in split_paths)
+                or not (REAL_DATA_DIR / "images").is_dir()
+                or args.real_manifest is not None or args.samples_per_class is not None):
             logger.info("[2/4] Starting Level 2: Data Preprocessing & Cleaning...")
-            prep_out = run_preprocessing(samples_per_class=args.samples_per_class)
+            prep_out = run_preprocessing(
+                samples_per_class=args.samples_per_class if args.samples_per_class is not None else SAMPLES_PER_CLASS,
+                real_manifest=args.real_manifest,
+            )
             train_df = prep_out["train_df"]
             val_df = prep_out["val_df"]
             test_df = prep_out["test_df"]
         else:
-            logger.info("Found existing cleaned splits in data/cleaned/, loading existing CSVs...")
+            logger.info("Loading existing real photo splits from %s", REAL_DATA_DIR)
             import pandas as pd
-            train_df = pd.read_csv(CLEANED_DIR / "train.csv")
-            val_df = pd.read_csv(CLEANED_DIR / "val.csv")
-            test_df = pd.read_csv(CLEANED_DIR / "test.csv")
+            train_df, val_df, test_df = (pd.read_csv(path) for path in split_paths)
 
     # Build DataLoaders if training or evaluation is requested
     train_loader, val_loader, test_loader = None, None, None
     if args.stage in ["all", "train", "evaluate"]:
         train_loader, val_loader, test_loader = get_data_loaders(
-            train_df, val_df, test_df, batch_size=args.batch_size
+            train_df, val_df, test_df, batch_size=args.batch_size, augment_training=False
         )
 
     # =========================================================================
@@ -144,7 +168,8 @@ def main(argv=None):
             train_loader=train_loader,
             val_loader=val_loader,
             num_epochs=args.epochs,
-            learning_rate=args.lr
+            learning_rate=args.lr,
+            class_names=train_df.sort_values("label_idx")["label"].drop_duplicates().tolist(),
         )
 
     # =========================================================================
@@ -162,6 +187,12 @@ def main(argv=None):
             test_df=test_df,
             model_checkpoint_path=BEST_MODEL_PATH
         )
+
+    if args.stage == "all":
+        from core.crop import run_crop
+
+        run_crop("train", samples_per_class=args.crop_samples_per_class,
+                 require_all=args.require_all_datasets, optional=True)
 
     total_pipeline_time = time.time() - start_total_time
     print("\n" + "=" * 70)

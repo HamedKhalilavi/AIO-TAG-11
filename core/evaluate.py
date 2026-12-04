@@ -1,5 +1,5 @@
-import os
 import json
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
@@ -18,8 +18,7 @@ from core.config import (
     CLASSIFICATION_REPORT_PATH,
     CONFUSION_MATRIX_PATH,
     PREDICTIONS_CSV_PATH,
-    CLASS_NAMES,
-    IDX_TO_CLASS,
+    REAL_DATA_DIR,
     CLASS_LABELS_FA
 )
 from core.model import GarmentConditionCNN
@@ -36,6 +35,8 @@ def evaluate_model(
 ) -> dict:
     """Evaluates the model over test data, collects predictions and metrics."""
     model.eval()
+    class_names = model.class_names
+    labels = range(len(class_names))
     all_preds = []
     all_targets = []
     all_probs = []
@@ -65,30 +66,32 @@ def evaluate_model(
     )
 
     # 2. Textual Classification Report
-    target_names = [f"{CLASS_NAMES[i]} ({CLASS_LABELS_FA[CLASS_NAMES[i]]})" for i in range(len(CLASS_NAMES))]
+    target_names = [CLASS_LABELS_FA[name] for name in class_names]
     report_dict = classification_report(
         all_targets,
         all_preds,
-        target_names=CLASS_NAMES,
+        labels=labels,
+        target_names=class_names,
         output_dict=True,
         zero_division=0
     )
     report_text = classification_report(
         all_targets,
         all_preds,
+        labels=labels,
         target_names=target_names,
         digits=4,
         zero_division=0
     )
 
     # 3. Confusion Matrix
-    cm = confusion_matrix(all_targets, all_preds, labels=range(len(CLASS_NAMES)))
+    cm = confusion_matrix(all_targets, all_preds, labels=labels)
 
     # 4. Detailed Predictions DataFrame
     pred_records = []
     for i in range(len(all_targets)):
-        true_name = IDX_TO_CLASS[all_targets[i]]
-        pred_name = IDX_TO_CLASS[all_preds[i]]
+        true_name = class_names[all_targets[i]]
+        pred_name = class_names[all_preds[i]]
         conf = float(all_probs[i][all_preds[i]])
         orig_row = test_df.iloc[i] if i < len(test_df) else {}
         relative_path = orig_row.get("relative_path")
@@ -101,7 +104,7 @@ def evaluate_model(
             "confidence": round(conf, 4),
             "is_correct": bool(true_name == pred_name)
         }
-        for c_idx, c_name in enumerate(CLASS_NAMES):
+        for c_idx, c_name in enumerate(class_names):
             record[f"prob_{c_name}"] = round(float(all_probs[i][c_idx]), 4)
         pred_records.append(record)
 
@@ -142,20 +145,21 @@ def run_evaluation(
     if not model_checkpoint_path.exists():
         raise FileNotFoundError(f"Model checkpoint not found at: {model_checkpoint_path}")
 
-    checkpoint = torch.load(model_checkpoint_path, map_location=device)
-    model = GarmentConditionCNN(num_classes=len(CLASS_NAMES)).to(device)
-    model.load_state_dict(checkpoint["model_state_dict"])
+    model = GarmentConditionCNN.from_checkpoint(model_checkpoint_path, device)
     logger.info(f"Loaded trained model weights from: {model_checkpoint_path.name}")
 
     # Load Test Data if not passed
     if test_loader is None or test_df is None:
-        from core.config import CLEANED_DIR
-        test_csv = CLEANED_DIR / "test.csv"
+        test_csv = REAL_DATA_DIR / "test.csv"
         if not test_csv.exists():
             raise FileNotFoundError(f"Test split CSV not found at: {test_csv}")
         test_df = pd.read_csv(test_csv)
         test_dataset = GarmentDataset(test_df, is_training=False)
         test_loader = DataLoader(test_dataset, batch_size=32, shuffle=False)
+
+    expected_labels = test_df["label"].map({name: i for i, name in enumerate(model.class_names)})
+    if not expected_labels.eq(test_df["label_idx"]).all():
+        raise ValueError("The checkpoint and real test split use different class indices. Train on the current split first.")
 
     logger.info(f"Evaluating model on {len(test_df)} test samples...")
     results = evaluate_model(model, test_loader, test_df, device)
@@ -185,7 +189,7 @@ def run_evaluation(
 
     # 3. Save Confusion Matrix Plot
     try:
-        plot_confusion_matrix(results["confusion_matrix"], CLASS_NAMES, CONFUSION_MATRIX_PATH)
+        plot_confusion_matrix(results["confusion_matrix"], list(model.class_names), CONFUSION_MATRIX_PATH)
         logger.info(f"Saved confusion matrix plot to: {CONFUSION_MATRIX_PATH}")
     except Exception as e:
         logger.warning(f"Could not save confusion matrix plot: {e}")

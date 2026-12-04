@@ -39,6 +39,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "image_offline": "Photo chat requires an API key. Use /classify <path> to run the local garment classifier.",
         "classify_usage": "Usage: /classify <path>",
         "classification": "Garment condition: {label} (confidence: {confidence:.1%})",
+        "crop_status": "Garment framing: {label}",
         "saved": "Image saved: {path}",
         "no_key": "No ANTHROPIC_API_KEY found, so I am running in limited offline mode "
                   "(colour advice, garment drawings and local garment classification). Set the key for full conversation.",
@@ -78,6 +79,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "image_offline": "تتطلب المحادثة بالصور مفتاح API. استخدم /classify <مسار> لتصنيف صورة الملابس محلياً.",
         "classify_usage": "الاستخدام: /classify <مسار>",
         "classification": "حالة الملابس: {label} (الثقة: {confidence:.1%})",
+        "crop_status": "حالة الإطار: {label}",
         "saved": "تم حفظ الصورة: {path}",
         "no_key": "لم يتم العثور على ANTHROPIC_API_KEY، لذلك أعمل بوضع محدود دون اتصال "
                   "(نصائح الألوان ورسم الملابس وتصنيفها محلياً).",
@@ -108,6 +110,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
         "image_offline": "گفتگو دربارهٔ عکس به کلید API نیاز دارد. برای دسته‌بندی محلی عکس لباس، از /classify <مسیر> استفاده کنید.",
         "classify_usage": "استفاده: /classify <مسیر>",
         "classification": "وضعیت لباس: {label} (اطمینان: {confidence:.1%})",
+        "crop_status": "وضعیت کادر لباس: {label}",
         "saved": "تصویر ذخیره شد: {path}",
         "no_key": "کلید ANTHROPIC_API_KEY پیدا نشد. مشاورهٔ رنگ، ترسیم لباس و دسته‌بندی محلی عکس فعال‌اند.",
         "err_auth": "کلید API پذیرفته نشد. ANTHROPIC_API_KEY را بررسی کنید.",

@@ -13,6 +13,7 @@ if not RAW_DIR.exists() and (BASE_DIR / "raw").is_dir():
 # Cleaned data directory
 CLEANED_DIR = BASE_DIR / "data" / "cleaned"
 CLEANED_IMAGES_DIR = CLEANED_DIR / "images"
+REAL_DATA_DIR = CLEANED_DIR / "real"
 
 # Model directory for saving weights and evaluation outputs
 MODEL_DIR = BASE_DIR / "model"
@@ -58,7 +59,8 @@ CLASS_LABELS_FA = {
 # Dataset Splits & Preprocessing Defaults
 # ==========================================
 IMAGE_SIZE = (128, 128)
-SAMPLES_PER_CLASS = 300  # Default number of balanced samples per class to extract for local pipeline
+SAMPLES_PER_CLASS = 1200
+CROP_SAMPLES_PER_CLASS = 3000
 TRAIN_RATIO = 0.70
 VAL_RATIO = 0.15
 TEST_RATIO = 0.15
@@ -79,6 +81,8 @@ EARLY_STOPPING_PATIENCE = 4
 
 # Checkpoint paths
 BEST_MODEL_PATH = MODEL_DIR / "garment_classifier_best.pth"
+CROP_MODEL_PATH = MODEL_DIR / "clothing_model.pkl"
+CROP_METRICS_PATH = MODEL_DIR / "crop_evaluation.json"
 LATEST_MODEL_PATH = MODEL_DIR / "garment_classifier_latest.pth"
 TRAINING_HISTORY_PATH = MODEL_DIR / "training_history.json"
 EVALUATION_METRICS_PATH = MODEL_DIR / "evaluation_metrics.json"
