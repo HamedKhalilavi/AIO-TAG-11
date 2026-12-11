@@ -1,0 +1,482 @@
+{
+  "summary": {
+    "count": 19,
+    "correct": 10,
+    "accuracy": 0.5263157894736842,
+    "inside_out_false_flags": 0,
+    "inside_out_controls": 8,
+    "four_scores_returned": 19,
+    "review_flags": 19,
+    "per_class": {
+      "properly_displayed": {
+        "support": 1,
+        "correct": 0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "inside_out": {
+        "support": 11,
+        "correct": 4,
+        "recall": 0.36363636363636365,
+        "f1": 0.5333333333333333
+      },
+      "back_side": {
+        "support": 1,
+        "correct": 0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "poorly_positioned": {
+        "support": 6,
+        "correct": 6,
+        "recall": 1.0,
+        "f1": 0.5714285714285714
+      }
+    },
+    "confusion": {
+      "properly_displayed": {
+        "properly_displayed": 0,
+        "inside_out": 0,
+        "back_side": 0,
+        "poorly_positioned": 1
+      },
+      "inside_out": {
+        "properly_displayed": 0,
+        "inside_out": 4,
+        "back_side": 0,
+        "poorly_positioned": 7
+      },
+      "back_side": {
+        "properly_displayed": 0,
+        "inside_out": 0,
+        "back_side": 0,
+        "poorly_positioned": 1
+      },
+      "poorly_positioned": {
+        "properly_displayed": 0,
+        "inside_out": 0,
+        "back_side": 0,
+        "poorly_positioned": 6
+      }
+    }
+  },
+  "sample_last_per_class": 0,
+  "photos": [
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/swim-shorts-inside_out.jpg",
+      "group": "swim-shorts",
+      "source": "https://commons.wikimedia.org/wiki/File:Male_swim_shorts_inside_out_showing_modesty_gusset.jpg",
+      "expected": "inside_out",
+      "predicted": "inside_out",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.3277,
+        "inside_out": 0.6723
+      },
+      "orientation": {
+        "inside_out_score": 0.7920981521654336,
+        "uncertain_score": 0.0001618527170856129
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "low_confidence",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/suit-trousers-inside_out.jpg",
+      "group": "suit-trousers",
+      "source": "https://commons.wikimedia.org/wiki/File:Men%27s_trousers_inside_out.jpg",
+      "expected": "inside_out",
+      "predicted": "inside_out",
+      "scores": {
+        "properly_displayed": 0.0001,
+        "back_side": 0.0002,
+        "poorly_positioned": 0.0001,
+        "inside_out": 0.9997
+      },
+      "orientation": {
+        "inside_out_score": 0.9999147975250254,
+        "uncertain_score": 9.168395556710364e-07
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/denim-jeans-inside_out.jpg",
+      "group": "denim-jeans",
+      "source": "https://commons.wikimedia.org/wiki/File:Women%27s_Levi%27s_jeans_inside_out.jpg",
+      "expected": "inside_out",
+      "predicted": "inside_out",
+      "scores": {
+        "properly_displayed": 0.0001,
+        "back_side": 0.001,
+        "poorly_positioned": 0.0005,
+        "inside_out": 0.9984
+      },
+      "orientation": {
+        "inside_out_score": 0.9994456977131867,
+        "uncertain_score": 1.0456940660768757e-06
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/striped-boxer-shorts-inside_out.jpg",
+      "group": "striped-boxer-shorts",
+      "source": "https://commons.wikimedia.org/wiki/File:Striped_boxer_shorts_inside_out.jpg",
+      "expected": "inside_out",
+      "predicted": "inside_out",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.0263,
+        "inside_out": 0.9737
+      },
+      "orientation": {
+        "inside_out_score": 0.9856869563749487,
+        "uncertain_score": 6.0951542155605545e-05
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/met-1983-564-inside_out.jpg",
+      "group": "met-1983-564",
+      "source": "https://www.metmuseum.org/art/collection/search/45403",
+      "expected": "inside_out",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0638,
+        "back_side": 0.0298,
+        "poorly_positioned": 0.904,
+        "inside_out": 0.0024
+      },
+      "orientation": {
+        "inside_out_score": 0.004981825459951097,
+        "uncertain_score": 0.0009504934079032615
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/met-1983-564-properly_displayed.jpg",
+      "group": "met-1983-564",
+      "source": "https://www.metmuseum.org/art/collection/search/45403",
+      "expected": "properly_displayed",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0381,
+        "back_side": 0.0522,
+        "poorly_positioned": 0.8894,
+        "inside_out": 0.0204
+      },
+      "orientation": {
+        "inside_out_score": 0.040913942615745026,
+        "uncertain_score": 0.00037987633377489137
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/met-1983-564-back_side.jpg",
+      "group": "met-1983-564",
+      "source": "https://www.metmuseum.org/art/collection/search/45403",
+      "expected": "back_side",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0269,
+        "back_side": 0.0532,
+        "poorly_positioned": 0.9168,
+        "inside_out": 0.0032
+      },
+      "orientation": {
+        "inside_out_score": 0.006412094860185549,
+        "uncertain_score": 0.00028050635133148433
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/artf-09.jpg",
+      "group": "artf-orange-tshirt",
+      "source": "https://zenodo.org/records/10875542",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0006,
+        "back_side": 0.006,
+        "poorly_positioned": 0.9814,
+        "inside_out": 0.012
+      },
+      "orientation": {
+        "inside_out_score": 0.02220500360329292,
+        "uncertain_score": 0.0011720775836456196
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/artf-12.jpg",
+      "group": "artf-colorblock-tshirt",
+      "source": "https://zenodo.org/records/10875542",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.9848,
+        "inside_out": 0.0152
+      },
+      "orientation": {
+        "inside_out_score": 0.027874917367133274,
+        "uncertain_score": 0.0029134301033089966
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/artf-15.jpg",
+      "group": "artf-navy-shorts",
+      "source": "https://zenodo.org/records/10875542",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.9961,
+        "inside_out": 0.0039
+      },
+      "orientation": {
+        "inside_out_score": 0.0072594752017805225,
+        "uncertain_score": 0.014318720312313215
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/artf-16.jpg",
+      "group": "artf-colorblock-tshirt",
+      "source": "https://zenodo.org/records/10875542",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.7701,
+        "inside_out": 0.2299
+      },
+      "orientation": {
+        "inside_out_score": 0.35672154648334214,
+        "uncertain_score": 0.013060072560236915
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "low_confidence",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/artf-17.jpg",
+      "group": "artf-orange-tshirt",
+      "source": "https://zenodo.org/records/10875542",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0015,
+        "back_side": 0.0015,
+        "poorly_positioned": 0.9969,
+        "inside_out": 0.0001
+      },
+      "orientation": {
+        "inside_out_score": 0.00011853503459404417,
+        "uncertain_score": 0.000273674522027699
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/artf-19.jpg",
+      "group": "artf-navy-shorts",
+      "source": "https://zenodo.org/records/10875542",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0001,
+        "poorly_positioned": 0.9146,
+        "inside_out": 0.0853
+      },
+      "orientation": {
+        "inside_out_score": 0.1476439399089406,
+        "uncertain_score": 0.003964317293038184
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/abc-068-red.jpg",
+      "group": "abc-red",
+      "source": "https://huggingface.co/datasets/xdof/ABC-130k",
+      "expected": "inside_out",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.9961,
+        "inside_out": 0.0038
+      },
+      "orientation": {
+        "inside_out_score": 0.007096854399210398,
+        "uncertain_score": 0.01331670779306109
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/abc-094-navy.jpg",
+      "group": "abc-navy",
+      "source": "https://huggingface.co/datasets/xdof/ABC-130k",
+      "expected": "inside_out",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.9676,
+        "inside_out": 0.0324
+      },
+      "orientation": {
+        "inside_out_score": 0.05853521215862093,
+        "uncertain_score": 0.11560751932250389
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/abc-173-light-pink.jpg",
+      "group": "abc-light-pink",
+      "source": "https://huggingface.co/datasets/xdof/ABC-130k",
+      "expected": "inside_out",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.6602,
+        "inside_out": 0.3398
+      },
+      "orientation": {
+        "inside_out_score": 0.4886791612393626,
+        "uncertain_score": 0.04353585900593358
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "low_confidence",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/abc-203-lavender.jpg",
+      "group": "abc-lavender",
+      "source": "https://huggingface.co/datasets/xdof/ABC-130k",
+      "expected": "inside_out",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0001,
+        "poorly_positioned": 0.96,
+        "inside_out": 0.0399
+      },
+      "orientation": {
+        "inside_out_score": 0.0715885497363395,
+        "uncertain_score": 0.30133122474015595
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame",
+        "orientation_uncertain"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/abc-364-grey.jpg",
+      "group": "abc-grey",
+      "source": "https://huggingface.co/datasets/xdof/ABC-130k",
+      "expected": "inside_out",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0004,
+        "back_side": 0.001,
+        "poorly_positioned": 0.9385,
+        "inside_out": 0.0601
+      },
+      "orientation": {
+        "inside_out_score": 0.10635463505477463,
+        "uncertain_score": 0.2433311984315057
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/photo-pilot/manifest.csv",
+      "file": "photos/abc-408-orange.jpg",
+      "group": "abc-orange",
+      "source": "https://huggingface.co/datasets/xdof/ABC-130k",
+      "expected": "inside_out",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0001,
+        "back_side": 0.0002,
+        "poorly_positioned": 0.8473,
+        "inside_out": 0.1524
+      },
+      "orientation": {
+        "inside_out_score": 0.25041338490790777,
+        "uncertain_score": 0.10060615171481475
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    }
+  ]
+}

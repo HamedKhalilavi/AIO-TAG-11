@@ -1,0 +1,202 @@
+{
+  "dataset": "deepfashion_inshop_held_out",
+  "checkpoint_sha256": "74598e4f82b4a5580b172093940e88fda33b97ac40f3ce6706b81f775af1a11b",
+  "samples": 512,
+  "labels": [
+    "properly_displayed",
+    "back_side",
+    "poorly_positioned"
+  ],
+  "variants": {
+    "original": {
+      "accuracy": 0.896484375,
+      "macro_f1": 0.8966293116147058,
+      "confusion_matrix": [
+        [
+          154,
+          10,
+          7
+        ],
+        [
+          13,
+          153,
+          5
+        ],
+        [
+          8,
+          10,
+          152
+        ]
+      ],
+      "per_class": {
+        "properly_displayed": {
+          "recall": 0.9005847953216374,
+          "f1": 0.8901734104046243,
+          "support": 171
+        },
+        "back_side": {
+          "recall": 0.8947368421052632,
+          "f1": 0.8895348837209303,
+          "support": 171
+        },
+        "poorly_positioned": {
+          "recall": 0.8941176470588236,
+          "f1": 0.9101796407185628,
+          "support": 170
+        }
+      }
+    },
+    "dim": {
+      "accuracy": 0.712890625,
+      "macro_f1": 0.6889250524728734,
+      "confusion_matrix": [
+        [
+          56,
+          100,
+          15
+        ],
+        [
+          1,
+          164,
+          6
+        ],
+        [
+          1,
+          24,
+          145
+        ]
+      ],
+      "per_class": {
+        "properly_displayed": {
+          "recall": 0.32748538011695905,
+          "f1": 0.4890829694323144,
+          "support": 171
+        },
+        "back_side": {
+          "recall": 0.9590643274853801,
+          "f1": 0.7145969498910676,
+          "support": 171
+        },
+        "poorly_positioned": {
+          "recall": 0.8529411764705882,
+          "f1": 0.8630952380952381,
+          "support": 170
+        }
+      }
+    },
+    "bright": {
+      "accuracy": 0.845703125,
+      "macro_f1": 0.8463046337532297,
+      "confusion_matrix": [
+        [
+          131,
+          34,
+          6
+        ],
+        [
+          7,
+          158,
+          6
+        ],
+        [
+          9,
+          17,
+          144
+        ]
+      ],
+      "per_class": {
+        "properly_displayed": {
+          "recall": 0.7660818713450293,
+          "f1": 0.8238993710691824,
+          "support": 171
+        },
+        "back_side": {
+          "recall": 0.9239766081871345,
+          "f1": 0.8315789473684211,
+          "support": 171
+        },
+        "poorly_positioned": {
+          "recall": 0.8470588235294118,
+          "f1": 0.8834355828220859,
+          "support": 170
+        }
+      }
+    },
+    "tilted": {
+      "accuracy": 0.33203125,
+      "macro_f1": 0.16617790811339198,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          171
+        ],
+        [
+          0,
+          0,
+          171
+        ],
+        [
+          0,
+          0,
+          170
+        ]
+      ],
+      "per_class": {
+        "properly_displayed": {
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 171
+        },
+        "back_side": {
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 171
+        },
+        "poorly_positioned": {
+          "recall": 1.0,
+          "f1": 0.49853372434017595,
+          "support": 170
+        }
+      }
+    },
+    "lower_resolution": {
+      "accuracy": 0.80078125,
+      "macro_f1": 0.7947010757858708,
+      "confusion_matrix": [
+        [
+          100,
+          47,
+          24
+        ],
+        [
+          5,
+          157,
+          9
+        ],
+        [
+          2,
+          15,
+          153
+        ]
+      ],
+      "per_class": {
+        "properly_displayed": {
+          "recall": 0.5847953216374269,
+          "f1": 0.7194244604316546,
+          "support": 171
+        },
+        "back_side": {
+          "recall": 0.9181286549707602,
+          "f1": 0.8051282051282052,
+          "support": 171
+        },
+        "poorly_positioned": {
+          "recall": 0.9,
+          "f1": 0.8595505617977528,
+          "support": 170
+        }
+      }
+    }
+  }
+}

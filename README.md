@@ -1,8 +1,12 @@
 # Fashion Vision AI — Intelligent Garment Condition Inspector
 
-![Fashion Vision AI Dashboard](docs/images/dashboard.png)
+![Fashion Vision AI inspection demo](docs/images/inspection-demo.png)
 
 **Category:** Deep Learning | Computer Vision | Image Classification
+
+**iWISE AI Challenge 23.** The local judging demo predicts all four official conditions using a DeepFashion-trained CNN and an Inside Out check with Qwen3-VL. It also checks framing and explains when a reviewer should inspect the photo. The four-condition run classified 56 of 69 evaluation photos correctly, including 5 of 7 Inside Out photos. Start the Windows demo with `Start-Demo.cmd` from the extracted full archive. See the [judging and reproducibility guide](docs/judging.md) for the test design, results, and limits.
+
+برای تحویل به تیم، `TAG-11-iWISE.zip` را همراه این مخزن در اختیار اعضا بگذارید. ZIP کامل وزن‌های Qwen و برنامهٔ اجرای محلی را دارد. اگر از مخزن Git اجرا می‌کنید، پوشهٔ `offline-runtime` را از ZIP کامل کنار `Start-Demo.cmd` بگذارید. [پاورپوینت](docs/Fashion-Vision-AI-iWISE.pptx) · [متن ارائه](docs/presentation-script.md) · [فرم سهم اعضای تیم](docs/submission-declaration.md)
 
 Challenge Description
 
@@ -88,7 +92,6 @@ TAG-11/
 │   └── predictions_summary.csv          # پیش‌بینی‌ها، ضریب اطمینان و احتمال هر کلاس
 │
 ├── docs/images/                  # تصویر داشبورد برای README
-├── experiments/keras/            # نوت‌بوک آزمایشی و CSV همان آزمایش
 ├── logs/                         # لاگ‌های اجرای پایپ‌لاین
 ├── main.py                       # اسکریپت هماهنگ‌کننده اجرای کل مراحل (End-to-End Runner)
 ├── model.py                      # ورودی مستقل برای آموزش و اجرای مدل کراپ
@@ -192,13 +195,7 @@ python -m uvicorn api:app --host 127.0.0.1 --port 8000
 curl.exe -F "file=@path/to/photo.jpg" http://127.0.0.1:8000/predict
 ```
 
-`GET /health` وضعیت و کلاس‌های مدل آماده را برمی‌گرداند. `POST /predict` عکس JPG، PNG یا WebP را می‌پذیرد و وضعیت لباس، اطمینان و احتمال کلاس‌ها را برمی‌گرداند. وقتی وزن‌های مدل کراپ موجود باشند، پاسخ شامل `crop_status` هم هست.
-
-## آزمایش اولیهٔ Keras
-
-نوت‌بوک برای مرور تحلیل اولیهٔ داده‌ها و نمونهٔ مدل Keras در پوشهٔ `experiments/keras/` نگهداری می‌شود. تحلیل CSV از ریشهٔ مخزن یا از پوشهٔ نوت‌بوک قابل اجراست. بخش Keras به TensorFlow و تصاویر اصلی با مسیرهای درج‌شده در CSV زیر `experiments/keras/images/` نیاز دارد. آموزش و ارزیابی فعلی از `main.py` اجرا می‌شوند. [نوت‌بوک آزمایشی](experiments/keras/garment-classification.ipynb)
-
----
+دموی مرورگر در [127.0.0.1:8000/demo/](http://127.0.0.1:8000/demo/) اجرا می‌شود. `GET /health` کلاس‌های فعال و کلاس‌های پوشش‌داده‌نشده را برمی‌گرداند. `POST /predict` عکس JPG، PNG یا WebP را می‌پذیرد و وضعیت لباس، اطمینان، احتمال کلاس‌ها و تصمیم بازبینی انسانی را برمی‌گرداند. وقتی وزن‌های مدل کراپ موجود باشند، پاسخ شامل `crop_status` هم هست. دموی محلی به کلید API نیاز ندارد.
 
 ## NEXORA Assistant (multilingual chatbot)
 

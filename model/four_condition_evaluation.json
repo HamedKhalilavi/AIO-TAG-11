@@ -1,0 +1,1530 @@
+{
+  "summary": {
+    "count": 69,
+    "correct": 56,
+    "accuracy": 0.8115942028985508,
+    "inside_out_false_flags": 0,
+    "inside_out_controls": 62,
+    "four_scores_returned": 69,
+    "review_flags": 58,
+    "per_class": {
+      "properly_displayed": {
+        "support": 20,
+        "correct": 15,
+        "recall": 0.75,
+        "f1": 0.7894736842105263
+      },
+      "inside_out": {
+        "support": 7,
+        "correct": 5,
+        "recall": 0.7142857142857143,
+        "f1": 0.8333333333333334
+      },
+      "back_side": {
+        "support": 20,
+        "correct": 18,
+        "recall": 0.9,
+        "f1": 0.8181818181818182
+      },
+      "poorly_positioned": {
+        "support": 22,
+        "correct": 18,
+        "recall": 0.8181818181818182,
+        "f1": 0.8181818181818182
+      }
+    },
+    "confusion": {
+      "properly_displayed": {
+        "properly_displayed": 15,
+        "inside_out": 0,
+        "back_side": 4,
+        "poorly_positioned": 1
+      },
+      "inside_out": {
+        "properly_displayed": 0,
+        "inside_out": 5,
+        "back_side": 0,
+        "poorly_positioned": 2
+      },
+      "back_side": {
+        "properly_displayed": 1,
+        "inside_out": 0,
+        "back_side": 18,
+        "poorly_positioned": 1
+      },
+      "poorly_positioned": {
+        "properly_displayed": 2,
+        "inside_out": 0,
+        "back_side": 2,
+        "poorly_positioned": 18
+      }
+    }
+  },
+  "sample_last_per_class": 20,
+  "photos": [
+    {
+      "manifest": "outputs/four-class/orientation-holdout/manifest.csv",
+      "file": "102549-1-1.jpg",
+      "group": "ifixit-102549",
+      "source": "https://www.ifixit.com/Guide/Simple+Jean+Hole+Repair/102549",
+      "expected": "inside_out",
+      "predicted": "inside_out",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.0,
+        "inside_out": 1.0
+      },
+      "orientation": {
+        "inside_out_score": 0.99999122876171,
+        "uncertain_score": 2.0818347119392414e-08
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "outputs/four-class/orientation-holdout/manifest.csv",
+      "file": "50379-1-2.jpg",
+      "group": "ifixit-50379",
+      "source": "https://www.ifixit.com/Guide/How+to+Fix+a+Ripped+Shirt+Hem/50379",
+      "expected": "inside_out",
+      "predicted": "inside_out",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.0209,
+        "inside_out": 0.9791
+      },
+      "orientation": {
+        "inside_out_score": 0.9886216288953281,
+        "uncertain_score": 6.304746345526873e-05
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "outputs/four-class/orientation-holdout/manifest.csv",
+      "file": "185944-1-3.jpg",
+      "group": "ifixit-185944",
+      "source": "https://www.ifixit.com/Guide/How+to+Fix+a+Hole+in+a+Pant+Pocket/185944",
+      "expected": "inside_out",
+      "predicted": "inside_out",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.0003,
+        "inside_out": 0.9997
+      },
+      "orientation": {
+        "inside_out_score": 0.9998309230651908,
+        "uncertain_score": 1.3832741249539494e-06
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "outputs/four-class/orientation-holdout/manifest.csv",
+      "file": "221392-2-1.jpg",
+      "group": "ifixit-221392",
+      "source": "https://www.ifixit.com/Guide/How+to+Fix+a+Vertical+Rip+in+a+Pair+of+Jeans/221392",
+      "expected": "inside_out",
+      "predicted": "inside_out",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.0006,
+        "inside_out": 0.9994
+      },
+      "orientation": {
+        "inside_out_score": 0.9996709285829295,
+        "uncertain_score": 1.4688436560147678e-06
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "outputs/four-class/orientation-holdout/manifest.csv",
+      "file": "169514-2-1.jpg",
+      "group": "ifixit-169514",
+      "source": "https://www.ifixit.com/Guide/How+to+repair+a+hole+in+woven+textile+(using+an+iron-on+patch)/169514",
+      "expected": "inside_out",
+      "predicted": "inside_out",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.0021,
+        "inside_out": 0.9979
+      },
+      "orientation": {
+        "inside_out_score": 0.9988878800993299,
+        "uncertain_score": 8.3784344245824e-07
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "outputs/four-class/orientation-holdout/manifest.csv",
+      "file": "221392-1-1.jpg",
+      "group": "ifixit-221392",
+      "source": "https://www.ifixit.com/Guide/How+to+Fix+a+Vertical+Rip+in+a+Pair+of+Jeans/221392",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0003,
+        "poorly_positioned": 0.7682,
+        "inside_out": 0.2314
+      },
+      "orientation": {
+        "inside_out_score": 0.35875762528631633,
+        "uncertain_score": 0.0015853397297253115
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "low_confidence",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "outputs/four-class/orientation-holdout/manifest.csv",
+      "file": "169514-1-1.jpg",
+      "group": "ifixit-169514",
+      "source": "https://www.ifixit.com/Guide/How+to+repair+a+hole+in+woven+textile+(using+an+iron-on+patch)/169514",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0003,
+        "poorly_positioned": 0.9996,
+        "inside_out": 0.0002
+      },
+      "orientation": {
+        "inside_out_score": 0.0003486161828916505,
+        "uncertain_score": 9.26104884743632e-05
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "outputs/four-class/orientation-holdout/manifest.csv",
+      "file": "revolution-jacket.jpg",
+      "group": "commons-fashion-revolution-2016",
+      "source": "https://commons.wikimedia.org/wiki/File:Women_wear_clothing_with_tags_inside_out.jpg",
+      "expected": "inside_out",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0003,
+        "back_side": 0.0035,
+        "poorly_positioned": 0.8768,
+        "inside_out": 0.1193
+      },
+      "orientation": {
+        "inside_out_score": 0.20174732820650318,
+        "uncertain_score": 5.256443035913635e-05
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "outputs/four-class/orientation-holdout/manifest.csv",
+      "file": "revolution-blouse.jpg",
+      "group": "commons-fashion-revolution-2016",
+      "source": "https://commons.wikimedia.org/wiki/File:Women_wear_clothing_with_tags_inside_out.jpg",
+      "expected": "inside_out",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0056,
+        "back_side": 0.0097,
+        "poorly_positioned": 0.9675,
+        "inside_out": 0.0172
+      },
+      "orientation": {
+        "inside_out_score": 0.031902442067685215,
+        "uncertain_score": 8.052369209137558e-05
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/61adc205d067565da781.jpg",
+      "group": "inshop/women/skirts/id_00007549",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.0044,
+        "back_side": 0.9501,
+        "poorly_positioned": 0.0024,
+        "inside_out": 0.043
+      },
+      "orientation": {
+        "inside_out_score": 0.07757549300866845,
+        "uncertain_score": 0.001729866379260835
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/749e3dbc9abfbd3077a6.jpg",
+      "group": "inshop/women/blouses_shirts/id_00004893",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.0015,
+        "back_side": 0.9897,
+        "poorly_positioned": 0.0025,
+        "inside_out": 0.0063
+      },
+      "orientation": {
+        "inside_out_score": 0.01176603726229488,
+        "uncertain_score": 6.795484456252459e-05
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/17b9b3384532c0b3b5a5.jpg",
+      "group": "inshop/women/shorts/id_00003324",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.0195,
+        "back_side": 0.9358,
+        "poorly_positioned": 0.0063,
+        "inside_out": 0.0383
+      },
+      "orientation": {
+        "inside_out_score": 0.07071548052568566,
+        "uncertain_score": 0.0006786897200690623
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/65c334e04c2da55bb7fd.jpg",
+      "group": "inshop/men/pants/id_00006908",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.5943,
+        "back_side": 0.3606,
+        "poorly_positioned": 0.0427,
+        "inside_out": 0.0023
+      },
+      "orientation": {
+        "inside_out_score": 0.007254679136941191,
+        "uncertain_score": 0.00032622386663190507
+      },
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/6d801f1999343365aff9.jpg",
+      "group": "inshop/women/skirts/id_00004139",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.0311,
+        "back_side": 0.9366,
+        "poorly_positioned": 0.0184,
+        "inside_out": 0.0139
+      },
+      "orientation": {
+        "inside_out_score": 0.026878331435759153,
+        "uncertain_score": 0.0006430721177645837
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/814dd4be2510cb4b4e0c.jpg",
+      "group": "inshop/women/rompers_jumpsuits/id_00006475",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.105,
+        "back_side": 0.8809,
+        "poorly_positioned": 0.0083,
+        "inside_out": 0.0058
+      },
+      "orientation": {
+        "inside_out_score": 0.012157732975374255,
+        "uncertain_score": 0.00024230497890859694
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/8b3b3fadf9445370c127.jpg",
+      "group": "inshop/women/dresses/id_00005277",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.001,
+        "back_side": 0.9888,
+        "poorly_positioned": 0.0091,
+        "inside_out": 0.0012
+      },
+      "orientation": {
+        "inside_out_score": 0.002184887323736229,
+        "uncertain_score": 0.00030783975641948355
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/79d4391e6daa1e91c682.jpg",
+      "group": "inshop/women/tees_tanks/id_00003590",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.0103,
+        "back_side": 0.9752,
+        "poorly_positioned": 0.0138,
+        "inside_out": 0.0006
+      },
+      "orientation": {
+        "inside_out_score": 0.0011383759477550546,
+        "uncertain_score": 8.54218893318621e-05
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/1b75f5c635c2ee13b2ba.jpg",
+      "group": "inshop/women/blouses_shirts/id_00007936",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.4187,
+        "back_side": 0.4617,
+        "poorly_positioned": 0.1147,
+        "inside_out": 0.0048
+      },
+      "orientation": {
+        "inside_out_score": 0.018893189460387334,
+        "uncertain_score": 0.002378493303754488
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "low_confidence"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/a47e0b40b9f293803460.jpg",
+      "group": "inshop/women/tees_tanks/id_00001212",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.0009,
+        "back_side": 0.9891,
+        "poorly_positioned": 0.0008,
+        "inside_out": 0.0092
+      },
+      "orientation": {
+        "inside_out_score": 0.017014170232499286,
+        "uncertain_score": 0.00023159535023133495
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/ec2574210d24e9a40699.jpg",
+      "group": "inshop/men/sweatshirts_hoodies/id_00006478",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.0114,
+        "back_side": 0.9733,
+        "poorly_positioned": 0.0049,
+        "inside_out": 0.0104
+      },
+      "orientation": {
+        "inside_out_score": 0.019472543669255108,
+        "uncertain_score": 0.00015599616203036218
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/610e110502015b796866.jpg",
+      "group": "inshop/women/cardigans/id_00000587",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.0212,
+        "back_side": 0.9696,
+        "poorly_positioned": 0.0035,
+        "inside_out": 0.0056
+      },
+      "orientation": {
+        "inside_out_score": 0.010636743145252276,
+        "uncertain_score": 0.0013557915420416577
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/8a8bd77e75f84016e5ef.jpg",
+      "group": "inshop/women/dresses/id_00001551",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.0593,
+        "back_side": 0.9025,
+        "poorly_positioned": 0.0106,
+        "inside_out": 0.0276
+      },
+      "orientation": {
+        "inside_out_score": 0.05378053905004875,
+        "uncertain_score": 0.0002288220603597597
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/963801023e0d58e3c24f.jpg",
+      "group": "inshop/men/pants/id_00004359",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.2789,
+        "back_side": 0.1373,
+        "poorly_positioned": 0.5824,
+        "inside_out": 0.0014
+      },
+      "orientation": {
+        "inside_out_score": 0.004398153415241546,
+        "uncertain_score": 0.0014172676899430192
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "low_confidence"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/a584d0c18f97803bc599.jpg",
+      "group": "inshop/men/shorts/id_00002767",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.0011,
+        "back_side": 0.9067,
+        "poorly_positioned": 0.0918,
+        "inside_out": 0.0004
+      },
+      "orientation": {
+        "inside_out_score": 0.0007621125912245768,
+        "uncertain_score": 0.00032396054626378663
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/68a848c1aadccf7061c5.jpg",
+      "group": "inshop/women/dresses/id_00007030",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.0509,
+        "back_side": 0.909,
+        "poorly_positioned": 0.0333,
+        "inside_out": 0.0068
+      },
+      "orientation": {
+        "inside_out_score": 0.01364244072136093,
+        "uncertain_score": 0.0010447375589175553
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/4c9d249df495e2ed5bce.jpg",
+      "group": "inshop/men/pants/id_00001510",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.288,
+        "back_side": 0.6467,
+        "poorly_positioned": 0.0599,
+        "inside_out": 0.0054
+      },
+      "orientation": {
+        "inside_out_score": 0.015290154194436347,
+        "uncertain_score": 0.0014184944134692065
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "low_confidence"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/b6fd1a38732e1e966fc9.jpg",
+      "group": "inshop/women/tees_tanks/id_00002415",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.006,
+        "back_side": 0.9885,
+        "poorly_positioned": 0.0041,
+        "inside_out": 0.0014
+      },
+      "orientation": {
+        "inside_out_score": 0.0026593841161976772,
+        "uncertain_score": 7.555731098853008e-05
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/29028ea0d62277cfe827.jpg",
+      "group": "inshop/women/tees_tanks/id_00005632",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.0029,
+        "back_side": 0.9892,
+        "poorly_positioned": 0.0041,
+        "inside_out": 0.0039
+      },
+      "orientation": {
+        "inside_out_score": 0.007179190514262552,
+        "uncertain_score": 0.0002806629491888164
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/back_side/a9c817023bc413403e34.jpg",
+      "group": "inshop/women/jackets_coats/id_00003858",
+      "source": "",
+      "expected": "back_side",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.0014,
+        "back_side": 0.9802,
+        "poorly_positioned": 0.017,
+        "inside_out": 0.0015
+      },
+      "orientation": {
+        "inside_out_score": 0.0027628388915637812,
+        "uncertain_score": 9.568716696491038e-05
+      },
+      "review_reasons": [
+        "unsuitable_condition"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/55f1355fa51d578ff685.jpg",
+      "group": "inshop/women/graphic_tees/id_00001545",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0002,
+        "poorly_positioned": 0.999,
+        "inside_out": 0.0008
+      },
+      "orientation": {
+        "inside_out_score": 0.0014854068713253009,
+        "uncertain_score": 0.00031812476064850916
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/3042c01be53c7c08e6e5.jpg",
+      "group": "inshop/women/shorts/id_00006281",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0016,
+        "poorly_positioned": 0.9896,
+        "inside_out": 0.0088
+      },
+      "orientation": {
+        "inside_out_score": 0.01623509128829506,
+        "uncertain_score": 0.0005082800638086173
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/56441ae1cdd64076182c.jpg",
+      "group": "inshop/men/shirts_polos/id_00005557",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0274,
+        "back_side": 0.0661,
+        "poorly_positioned": 0.9063,
+        "inside_out": 0.0003
+      },
+      "orientation": {
+        "inside_out_score": 0.0005427500072843265,
+        "uncertain_score": 1.9703939521589258e-05
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/135f426230b5713e6161.jpg",
+      "group": "inshop/women/dresses/id_00004133",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.0088,
+        "back_side": 0.6778,
+        "poorly_positioned": 0.2609,
+        "inside_out": 0.0525
+      },
+      "orientation": {
+        "inside_out_score": 0.12574743178248413,
+        "uncertain_score": 0.004055350783148439
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "low_confidence",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/77bcce9e8a0bf8e6016a.jpg",
+      "group": "inshop/women/tees_tanks/id_00003504",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0002,
+        "back_side": 0.0238,
+        "poorly_positioned": 0.9738,
+        "inside_out": 0.0022
+      },
+      "orientation": {
+        "inside_out_score": 0.004230747122580703,
+        "uncertain_score": 6.186273439896263e-05
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/ff1847b881727f145000.jpg",
+      "group": "inshop/women/blouses_shirts/id_00003804",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0326,
+        "back_side": 0.0939,
+        "poorly_positioned": 0.8676,
+        "inside_out": 0.0059
+      },
+      "orientation": {
+        "inside_out_score": 0.01246055898079042,
+        "uncertain_score": 0.0005365947139574913
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/d6cbc97c93d9944aa07c.jpg",
+      "group": "inshop/women/dresses/id_00002869",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0012,
+        "back_side": 0.4087,
+        "poorly_positioned": 0.5847,
+        "inside_out": 0.0055
+      },
+      "orientation": {
+        "inside_out_score": 0.01715437942273466,
+        "uncertain_score": 0.0005284641161208543
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "low_confidence",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/09cb6f80628cb3941dc5.jpg",
+      "group": "inshop/women/sweatshirts_hoodies/id_00004790",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.005,
+        "back_side": 0.0192,
+        "poorly_positioned": 0.9669,
+        "inside_out": 0.009
+      },
+      "orientation": {
+        "inside_out_score": 0.01690675975483508,
+        "uncertain_score": 0.00034729841036060255
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/924664e2e3cbb26949f2.jpg",
+      "group": "inshop/men/sweaters/id_00002902",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.9907,
+        "inside_out": 0.0092
+      },
+      "orientation": {
+        "inside_out_score": 0.017017679603280236,
+        "uncertain_score": 0.0010523987334174732
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/aa08a4b287c9cf3a94d5.jpg",
+      "group": "inshop/men/tees_tanks/id_00002638",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.0332,
+        "back_side": 0.5304,
+        "poorly_positioned": 0.4362,
+        "inside_out": 0.0002
+      },
+      "orientation": {
+        "inside_out_score": 0.0007683076536345547,
+        "uncertain_score": 6.126510708588794e-05
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "low_confidence",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/d1155baa57cc0dfc93b3.jpg",
+      "group": "inshop/women/tees_tanks/id_00005827",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.8095,
+        "back_side": 0.0108,
+        "poorly_positioned": 0.1345,
+        "inside_out": 0.0452
+      },
+      "orientation": {
+        "inside_out_score": 0.0939010237500275,
+        "uncertain_score": 0.000256227485521238
+      },
+      "review_reasons": [
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/c5f70e8f51e49aa07e6b.jpg",
+      "group": "inshop/men/tees_tanks/id_00007643",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.9984,
+        "inside_out": 0.0015
+      },
+      "orientation": {
+        "inside_out_score": 0.002834284396385016,
+        "uncertain_score": 0.0012533524584285188
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/6b5384c5764b683e8e9e.jpg",
+      "group": "inshop/women/sweaters/id_00003699",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0002,
+        "back_side": 0.0003,
+        "poorly_positioned": 0.9926,
+        "inside_out": 0.0069
+      },
+      "orientation": {
+        "inside_out_score": 0.012739919206770601,
+        "uncertain_score": 0.00012071941453072444
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/3fc79cd703c2640a5c14.jpg",
+      "group": "inshop/men/tees_tanks/id_00004550",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.7181,
+        "back_side": 0.1304,
+        "poorly_positioned": 0.1512,
+        "inside_out": 0.0003
+      },
+      "orientation": {
+        "inside_out_score": 0.0006521801749091687,
+        "uncertain_score": 4.1490986053281017e-05
+      },
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/45c72983023e89f72ab2.jpg",
+      "group": "inshop/women/tees_tanks/id_00003745",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0,
+        "poorly_positioned": 0.8904,
+        "inside_out": 0.1096
+      },
+      "orientation": {
+        "inside_out_score": 0.18609968770021668,
+        "uncertain_score": 0.001023947196596007
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/df742977767ef1d13442.jpg",
+      "group": "inshop/women/shorts/id_00006949",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0012,
+        "poorly_positioned": 0.9394,
+        "inside_out": 0.0593
+      },
+      "orientation": {
+        "inside_out_score": 0.10491418715932771,
+        "uncertain_score": 0.0026363124834889906
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/b032906510b9be9589b9.jpg",
+      "group": "inshop/women/dresses/id_00007520",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0001,
+        "back_side": 0.0,
+        "poorly_positioned": 0.9831,
+        "inside_out": 0.0167
+      },
+      "orientation": {
+        "inside_out_score": 0.030636973715735243,
+        "uncertain_score": 9.810552801192636e-05
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/7cfefe542c8406e85d22.jpg",
+      "group": "inshop/men/tees_tanks/id_00004550",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0004,
+        "poorly_positioned": 0.9973,
+        "inside_out": 0.0023
+      },
+      "orientation": {
+        "inside_out_score": 0.004208852067274521,
+        "uncertain_score": 0.00023642223899511246
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/1f4bb7dda0e05254fdec.jpg",
+      "group": "inshop/women/tees_tanks/id_00001307",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0001,
+        "back_side": 0.0006,
+        "poorly_positioned": 0.9929,
+        "inside_out": 0.0064
+      },
+      "orientation": {
+        "inside_out_score": 0.011853962227786499,
+        "uncertain_score": 0.00039587812162805155
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/poorly_positioned/27425f35a9369b544ef9.jpg",
+      "group": "inshop/men/tees_tanks/id_00004550",
+      "source": "",
+      "expected": "poorly_positioned",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.0,
+        "back_side": 0.0001,
+        "poorly_positioned": 0.9975,
+        "inside_out": 0.0024
+      },
+      "orientation": {
+        "inside_out_score": 0.004477695858688436,
+        "uncertain_score": 0.00013586364843177787
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/34192db923d719bd397b.jpg",
+      "group": "inshop/women/cardigans/id_00000587",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.9432,
+        "back_side": 0.0132,
+        "poorly_positioned": 0.0014,
+        "inside_out": 0.0422
+      },
+      "orientation": {
+        "inside_out_score": 0.07665985063035961,
+        "uncertain_score": 0.0020992111770703407
+      },
+      "review_reasons": []
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/a60bfc24d9a0040f72e7.jpg",
+      "group": "inshop/women/tees_tanks/id_00003753",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.9722,
+        "back_side": 0.0029,
+        "poorly_positioned": 0.0037,
+        "inside_out": 0.0212
+      },
+      "orientation": {
+        "inside_out_score": 0.0388390783875858,
+        "uncertain_score": 0.0020780883301860357
+      },
+      "review_reasons": []
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/5fe592cd706aa6c0eddf.jpg",
+      "group": "inshop/women/tees_tanks/id_00001634",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.9957,
+        "back_side": 0.0015,
+        "poorly_positioned": 0.0024,
+        "inside_out": 0.0004
+      },
+      "orientation": {
+        "inside_out_score": 0.0006977517981588139,
+        "uncertain_score": 1.2100652732683245e-05
+      },
+      "review_reasons": []
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/f79ff73ce1f81e8365db.jpg",
+      "group": "inshop/women/blouses_shirts/id_00004243",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.9211,
+        "back_side": 0.0289,
+        "poorly_positioned": 0.0023,
+        "inside_out": 0.0477
+      },
+      "orientation": {
+        "inside_out_score": 0.08773882699530872,
+        "uncertain_score": 3.9613295148200546e-05
+      },
+      "review_reasons": []
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/03a6a8dfd75c895b8c92.jpg",
+      "group": "inshop/women/jackets_coats/id_00003858",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.9676,
+        "back_side": 0.0148,
+        "poorly_positioned": 0.0045,
+        "inside_out": 0.0131
+      },
+      "orientation": {
+        "inside_out_score": 0.024531296619573532,
+        "uncertain_score": 4.8767790153122324e-05
+      },
+      "review_reasons": []
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/e582a23f863398d76806.jpg",
+      "group": "inshop/women/graphic_tees/id_00001132",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.8034,
+        "back_side": 0.0055,
+        "poorly_positioned": 0.0394,
+        "inside_out": 0.1517
+      },
+      "orientation": {
+        "inside_out_score": 0.2596159461077523,
+        "uncertain_score": 0.00017199181980482824
+      },
+      "review_reasons": []
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/00ff38114dba950a21c4.jpg",
+      "group": "inshop/women/dresses/id_00005075",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.9716,
+        "back_side": 0.0227,
+        "poorly_positioned": 0.0047,
+        "inside_out": 0.001
+      },
+      "orientation": {
+        "inside_out_score": 0.0018881775747220475,
+        "uncertain_score": 7.696416553522578e-05
+      },
+      "review_reasons": []
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/4787715bad5bc5c258ba.jpg",
+      "group": "inshop/women/rompers_jumpsuits/id_00002916",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.9219,
+        "back_side": 0.0446,
+        "poorly_positioned": 0.0289,
+        "inside_out": 0.0046
+      },
+      "orientation": {
+        "inside_out_score": 0.009277016629688854,
+        "uncertain_score": 9.852933703354654e-05
+      },
+      "review_reasons": []
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/4fb6ad0f4c0f4a429f13.jpg",
+      "group": "inshop/women/sweaters/id_00002045",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.1277,
+        "back_side": 0.6624,
+        "poorly_positioned": 0.0678,
+        "inside_out": 0.1421
+      },
+      "orientation": {
+        "inside_out_score": 0.28493537976272626,
+        "uncertain_score": 0.0010425032081938024
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "low_confidence"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/3639a84ce5d43ab4513a.jpg",
+      "group": "inshop/women/blouses_shirts/id_00000513",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "poorly_positioned",
+      "scores": {
+        "properly_displayed": 0.1035,
+        "back_side": 0.0683,
+        "poorly_positioned": 0.8083,
+        "inside_out": 0.0199
+      },
+      "orientation": {
+        "inside_out_score": 0.0437417177432663,
+        "uncertain_score": 0.0002640043658900546
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/fbc3f6a2fe0886ba6e97.jpg",
+      "group": "inshop/women/graphic_tees/id_00000659",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.7653,
+        "back_side": 0.1954,
+        "poorly_positioned": 0.0119,
+        "inside_out": 0.0275
+      },
+      "orientation": {
+        "inside_out_score": 0.062511223812739,
+        "uncertain_score": 0.0001998402591576254
+      },
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/f4ac1e7d836c496016e0.jpg",
+      "group": "inshop/women/blouses_shirts/id_00006209",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.9558,
+        "back_side": 0.002,
+        "poorly_positioned": 0.0374,
+        "inside_out": 0.0048
+      },
+      "orientation": {
+        "inside_out_score": 0.009195042777381387,
+        "uncertain_score": 0.00016042702122654113
+      },
+      "review_reasons": []
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/c6baa90dede721208e40.jpg",
+      "group": "inshop/women/tees_tanks/id_00000848",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.613,
+        "back_side": 0.2195,
+        "poorly_positioned": 0.1523,
+        "inside_out": 0.0151
+      },
+      "orientation": {
+        "inside_out_score": 0.04380785813333724,
+        "uncertain_score": 0.00019016170713317203
+      },
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/f06e863dba53f4080854.jpg",
+      "group": "inshop/women/cardigans/id_00003589",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.5468,
+        "back_side": 0.0157,
+        "poorly_positioned": 0.0099,
+        "inside_out": 0.4276
+      },
+      "orientation": {
+        "inside_out_score": 0.5922351428922686,
+        "uncertain_score": 0.001452468736208949
+      },
+      "review_reasons": [
+        "low_confidence"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/bf2a081458ca07e1fff7.jpg",
+      "group": "inshop/women/tees_tanks/id_00006175",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.4725,
+        "back_side": 0.5165,
+        "poorly_positioned": 0.01,
+        "inside_out": 0.001
+      },
+      "orientation": {
+        "inside_out_score": 0.00345046559808358,
+        "uncertain_score": 1.0680835088529355e-05
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "low_confidence"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/a88d0eb5edbca9d2341a.jpg",
+      "group": "inshop/women/sweaters/id_00004783",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.9169,
+        "back_side": 0.0356,
+        "poorly_positioned": 0.0433,
+        "inside_out": 0.0042
+      },
+      "orientation": {
+        "inside_out_score": 0.0084529519859633,
+        "uncertain_score": 0.0008724367615351618
+      },
+      "review_reasons": []
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/67c43c5e577af00bbc07.jpg",
+      "group": "inshop/women/sweatshirts_hoodies/id_00004637",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.9686,
+        "back_side": 0.0043,
+        "poorly_positioned": 0.0166,
+        "inside_out": 0.0104
+      },
+      "orientation": {
+        "inside_out_score": 0.019624368746495542,
+        "uncertain_score": 0.00011622122416466177
+      },
+      "review_reasons": [
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/fd93e14e2b6f16de7afc.jpg",
+      "group": "inshop/men/pants/id_00006789",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.2968,
+        "back_side": 0.6379,
+        "poorly_positioned": 0.0544,
+        "inside_out": 0.011
+      },
+      "orientation": {
+        "inside_out_score": 0.030957651081734646,
+        "uncertain_score": 0.0012197451029478871
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "low_confidence"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/681c224dcdeb0fcf6344.jpg",
+      "group": "inshop/men/tees_tanks/id_00001121",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "back_side",
+      "scores": {
+        "properly_displayed": 0.3229,
+        "back_side": 0.3473,
+        "poorly_positioned": 0.329,
+        "inside_out": 0.0007
+      },
+      "orientation": {
+        "inside_out_score": 0.00360541004189724,
+        "uncertain_score": 3.7798624537069636e-05
+      },
+      "review_reasons": [
+        "unsuitable_condition",
+        "low_confidence",
+        "incomplete_frame"
+      ]
+    },
+    {
+      "manifest": "data/cleaned/real/test.csv",
+      "file": "real/images/properly_displayed/a90c5f90496ffbe94ffe.jpg",
+      "group": "inshop/women/tees_tanks/id_00004909",
+      "source": "",
+      "expected": "properly_displayed",
+      "predicted": "properly_displayed",
+      "scores": {
+        "properly_displayed": 0.9133,
+        "back_side": 0.0047,
+        "poorly_positioned": 0.0026,
+        "inside_out": 0.0793
+      },
+      "orientation": {
+        "inside_out_score": 0.13887926673338225,
+        "uncertain_score": 8.122865634157107e-05
+      },
+      "review_reasons": []
+    }
+  ]
+}

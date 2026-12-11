@@ -16,6 +16,7 @@ from pathlib import Path
 
 from core.config import (
     RAW_DIR,
+    CLASS_NAMES,
     REAL_DATA_DIR,
     MODEL_DIR,
     NUM_EPOCHS,
@@ -78,6 +79,11 @@ def main(argv=None):
         help=f"Maximum real CNN photos per class (default: {SAMPLES_PER_CLASS})"
     )
     parser.add_argument("--real-manifest", type=Path, help="CSV of additional real photos with filepath and label columns")
+    parser.add_argument("--require-all-classes", action="store_true",
+                        help="Require all four official classes for preparation, training and evaluation")
+    parser.add_argument("--augment", action="store_true", help="Apply photometric and geometric training augmentation")
+    parser.add_argument("--warm-start", type=Path, metavar="CHECKPOINT",
+                        help="Initialize shared weights and matching class rows from a trained condition checkpoint")
     parser.add_argument("--action", choices=["check", "train", "predict"], default="train", help="Action for the crop stage")
     parser.add_argument("--image", type=Path, help="Image for crop prediction")
     parser.add_argument("--crop-samples-per-class", type=int, default=CROP_SAMPLES_PER_CLASS,
@@ -140,6 +146,7 @@ def main(argv=None):
             prep_out = run_preprocessing(
                 samples_per_class=args.samples_per_class if args.samples_per_class is not None else SAMPLES_PER_CLASS,
                 real_manifest=args.real_manifest,
+                require_all_classes=args.require_all_classes,
             )
             train_df = prep_out["train_df"]
             val_df = prep_out["val_df"]
@@ -149,11 +156,19 @@ def main(argv=None):
             import pandas as pd
             train_df, val_df, test_df = (pd.read_csv(path) for path in split_paths)
 
+    if args.require_all_classes and train_df is not None:
+        for split_name, split in zip(("train", "val", "test"), (train_df, val_df, test_df)):
+            missing = [label for label in CLASS_NAMES if label not in set(split["label"])]
+            if missing:
+                parser.exit(1, f"The {split_name} split is missing {', '.join(missing)}. Supply real photos with --real-manifest.\n")
+
     # Build DataLoaders if training or evaluation is requested
     train_loader, val_loader, test_loader = None, None, None
     if args.stage in ["all", "train", "evaluate"]:
         train_loader, val_loader, test_loader = get_data_loaders(
-            train_df, val_df, test_df, batch_size=args.batch_size, augment_training=False
+            train_df, val_df, test_df, batch_size=args.batch_size,
+            augment_training=args.augment or args.require_all_classes,
+            balance_training=args.require_all_classes
         )
 
     # =========================================================================
@@ -170,6 +185,8 @@ def main(argv=None):
             num_epochs=args.epochs,
             learning_rate=args.lr,
             class_names=train_df.sort_values("label_idx")["label"].drop_duplicates().tolist(),
+            warm_start=args.warm_start,
+            select_by_macro_f1=args.require_all_classes,
         )
 
     # =========================================================================

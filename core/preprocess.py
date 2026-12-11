@@ -31,7 +31,7 @@ def prepared_photo_is_readable(path):
     return True
 
 
-def real_condition_candidates(real_manifest=None):
+def real_condition_candidates(real_manifest=None, require_all_classes=False):
     candidates = defaultdict(list)
     folder_name, annotation = BENCHMARKS["inshop"]
     folder = RAW_DIR / folder_name
@@ -73,30 +73,45 @@ def real_condition_candidates(real_manifest=None):
             if label not in CLASS_NAMES or not path.is_file() or path in seen:
                 raise ValueError(f"Invalid or duplicate real photo in {real_manifest}: {path} ({label})")
             seen.add(path)
-            group = row.get("group") or str(path)
-            candidates[label].append((path, None, f"manifest/{group}", f"manifest/{path}"))
+            group = str(row.get("group", "")).strip()
+            if require_all_classes and not group:
+                raise ValueError(f"Give every real photo a garment group in {real_manifest}: {path.name}")
+            group = group or row["filepath"]
+            candidates[label].append((path, None, f"manifest/{group}", f"manifest/{row['filepath']}"))
     return candidates
 
 
-def extract_and_prepare_dataset(samples_per_class=SAMPLES_PER_CLASS, real_manifest=None):
+def extract_and_prepare_dataset(samples_per_class=SAMPLES_PER_CLASS, real_manifest=None, require_all_classes=False):
     if samples_per_class < 7:
         raise ValueError("Use at least seven real photos per class to build three splits.")
-    candidates = real_condition_candidates(real_manifest)
+    candidates = real_condition_candidates(real_manifest, require_all_classes)
     class_names = [name for name in CLASS_NAMES if candidates.get(name)]
+    missing = [name for name in CLASS_NAMES if name not in class_names]
+    if require_all_classes and missing:
+        raise ValueError(f"Missing real photographs for {', '.join(missing)}. Supply them with --real-manifest.")
     if len(class_names) < 2:
         raise ValueError("At least two condition classes with real photos are required.")
     generator = Random(RANDOM_SEED)
     records = []
+    seen_sources = {}
     with ExitStack() as stack:
         archives = {}
         for idx, label in enumerate(class_names):
             samples = candidates[label]
             generator.shuffle(samples)
+            samples.sort(key=lambda sample: not sample[3].startswith("manifest/"))
             image_dir = REAL_DATA_DIR / "images" / label
             image_dir.mkdir(parents=True, exist_ok=True)
             count = 0
             for path, member, group, source in samples:
-                version = path.stat().st_mtime_ns if member is None and source.startswith("manifest/") else ""
+                version = ""
+                if source.startswith("manifest/"):
+                    version = sha256(path.read_bytes()).hexdigest()
+                    if version in seen_sources:
+                        if seen_sources[version] != (label, group):
+                            raise ValueError(f"Same photo has conflicting labels or groups: {path.name}")
+                        continue
+                    seen_sources[version] = (label, group)
                 identity = f"{source}/{version}" if version else source
                 image_id = sha256(identity.encode("utf-8")).hexdigest()[:20]
                 destination = image_dir / f"{image_id}.jpg"
@@ -116,7 +131,8 @@ def extract_and_prepare_dataset(samples_per_class=SAMPLES_PER_CLASS, real_manife
                     temporary.replace(destination)
                 relative = destination.relative_to(CLEANED_DIR).as_posix()
                 records.append({"image_id": image_id, "filepath": relative, "relative_path": relative,
-                                "label": label, "label_idx": idx, "group": group, "source": source})
+                                "label": label, "label_idx": idx, "group": group, "source": source,
+                                "source_sha256": version})
                 count += 1
                 if count == samples_per_class:
                     break
@@ -126,8 +142,8 @@ def extract_and_prepare_dataset(samples_per_class=SAMPLES_PER_CLASS, real_manife
     return pd.DataFrame(records)
 
 
-def run_preprocessing(samples_per_class=SAMPLES_PER_CLASS, real_manifest=None):
-    df = extract_and_prepare_dataset(samples_per_class, real_manifest)
+def run_preprocessing(samples_per_class=SAMPLES_PER_CLASS, real_manifest=None, require_all_classes=False):
+    df = extract_and_prepare_dataset(samples_per_class, real_manifest, require_all_classes)
     if df.empty or df.groupby("label")["group"].nunique().min() < 7:
         raise ValueError("Each condition class needs at least seven groups of readable real photos.")
     classes = set(df["label"])
@@ -151,7 +167,7 @@ def run_preprocessing(samples_per_class=SAMPLES_PER_CLASS, real_manifest=None):
         "total_images": len(df),
         "class_counts": df["label"].value_counts().to_dict(),
         "split_counts": {name: len(split) for name, split in splits.items()},
-        "real_manifest": str(real_manifest) if real_manifest else None,
+        "real_manifest": Path(real_manifest).name if real_manifest else None,
         "samples_per_class": samples_per_class,
     }
     (REAL_DATA_DIR / "preprocessing_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

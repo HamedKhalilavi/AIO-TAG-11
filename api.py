@@ -1,16 +1,22 @@
 """Serve the trained garment models with `python -m uvicorn api:app`."""
 
 from io import BytesIO
+from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 
-from core.inference import get_predictor
+from core.config import CLASS_NAMES
+from core.inference import REVIEW_CONFIDENCE, get_predictor
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MAX_IMAGE_PIXELS = 25_000_000
 SUPPORTED_TYPES = {"image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WEBP"}
+DEMO_DIR = Path(__file__).with_name("demo")
+INSIDE_SAMPLE = Path(__file__).with_name("data") / "photo-pilot" / "photos" / "denim-jeans-inside_out.jpg"
 
 app = FastAPI(title="Garment Condition Classifier")
 app.add_middleware(
@@ -37,8 +43,28 @@ def home():
 @app.get("/health")
 def health():
     predictor = ready_predictor()
-    return {"status": "ready", "device": str(predictor.device), "classes": predictor.condition.class_names,
-            "crop_model_ready": predictor.crop is not None}
+    classes = predictor.active_classes()
+    return {"status": "ready", "device": str(predictor.device), "classes": classes,
+            "crop_model_ready": predictor.crop is not None, "missing_classes": [label for label in CLASS_NAMES if label not in classes],
+            "review_confidence_threshold": REVIEW_CONFIDENCE}
+
+
+@app.get("/demo", include_in_schema=False)
+def demo_entry():
+    return RedirectResponse("/demo/")
+
+
+@app.get("/demo/", include_in_schema=False)
+def demo():
+    return FileResponse(DEMO_DIR / "index.html")
+
+
+@app.get("/demo/sample-inside-out.jpg", include_in_schema=False)
+def demo_inside_sample():
+    return FileResponse(INSIDE_SAMPLE, media_type="image/jpeg")
+
+
+app.mount("/demo", StaticFiles(directory=DEMO_DIR, check_dir=False), name="demo-assets")
 
 
 @app.post("/predict")

@@ -1,5 +1,5 @@
 import torch
-from torch.utils.data import Dataset, DataLoader
+from torch.utils.data import Dataset, DataLoader, WeightedRandomSampler
 from PIL import Image, ImageEnhance, ImageOps
 from pathlib import Path
 import numpy as np
@@ -35,18 +35,24 @@ class ImageTransformer:
 
             # Random slight rotation
             if np.random.rand() > 0.5:
-                angle = float(np.random.uniform(-10, 10))
-                img = img.rotate(angle, resample=Image.Resampling.BILINEAR, fillcolor=(255, 255, 255))
+                angle = float(np.random.uniform(-11, 11))
+                fill = img.getpixel((0, 0)) if np.random.rand() < 0.5 else (0, 0, 0)
+                img = img.rotate(angle, resample=Image.Resampling.BILINEAR, fillcolor=fill)
 
             # Random slight brightness jitter
             if np.random.rand() > 0.5:
-                factor = float(np.random.uniform(0.85, 1.15))
+                factor = float(np.random.uniform(0.65, 1.35))
                 img = ImageEnhance.Brightness(img).enhance(factor)
 
             # Random slight contrast jitter
             if np.random.rand() > 0.5:
                 factor = float(np.random.uniform(0.85, 1.15))
                 img = ImageEnhance.Contrast(img).enhance(factor)
+
+            if np.random.rand() < 0.25:
+                scale = float(np.random.uniform(0.5, 0.85))
+                size = tuple(max(1, round(side * scale)) for side in img.size)
+                img = img.resize(size, resample=Image.Resampling.BILINEAR)
 
         # Ensure target size
         if img.size != self.image_size:
@@ -101,16 +107,25 @@ def get_data_loaders(
     batch_size: int = BATCH_SIZE,
     num_workers: int = 0,
     augment_training: bool = True,
+    balance_training: bool = False,
 ) -> Tuple[DataLoader, DataLoader, DataLoader]:
     """Build train, val, and test DataLoaders."""
     train_dataset = GarmentDataset(train_df, is_training=augment_training)
     val_dataset = GarmentDataset(val_df, is_training=False)
     test_dataset = GarmentDataset(test_df, is_training=False)
 
+    sampler = None
+    if balance_training:
+        # Give each class equal sampling weight and each garment equal weight within its class.
+        group_size = train_df.groupby(["label", "group"])["group"].transform("size")
+        class_groups = train_df.groupby("label")["group"].transform("nunique")
+        sampler = WeightedRandomSampler((1 / (class_groups * group_size)).tolist(), len(train_dataset))
+
     train_loader = DataLoader(
         train_dataset,
         batch_size=batch_size,
-        shuffle=True,
+        shuffle=sampler is None,
+        sampler=sampler,
         num_workers=num_workers,
         pin_memory=False
     )

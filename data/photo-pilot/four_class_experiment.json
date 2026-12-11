@@ -1,0 +1,83 @@
+{
+  "method": "Frozen current CNN penultimate features, L2 normalized, balanced multinomial logistic classifier",
+  "base_checkpoint_sha256": "057db54317ae36494af84e45dee8f0ac19dce887060d9043d59b58cd1cbd976d",
+  "train_class_counts": {
+    "back_side": 160,
+    "poorly_positioned": 160,
+    "properly_displayed": 160,
+    "inside_out": 6
+  },
+  "deepfashion_held_out": {
+    "samples": 512,
+    "accuracy": 0.853515625,
+    "inside_out_false_positives": 18
+  },
+  "outside_robot_pilot": [
+    {
+      "filepath": "photos/swim-shorts-inside_out.jpg",
+      "expected": "inside_out",
+      "predicted": "inside_out"
+    },
+    {
+      "filepath": "photos/suit-trousers-inside_out.jpg",
+      "expected": "inside_out",
+      "predicted": "back_side"
+    },
+    {
+      "filepath": "photos/denim-jeans-inside_out.jpg",
+      "expected": "inside_out",
+      "predicted": "back_side"
+    },
+    {
+      "filepath": "photos/striped-boxer-shorts-inside_out.jpg",
+      "expected": "inside_out",
+      "predicted": "inside_out"
+    },
+    {
+      "filepath": "photos/met-1983-564-inside_out.jpg",
+      "expected": "inside_out",
+      "predicted": "poorly_positioned"
+    },
+    {
+      "filepath": "photos/met-1983-564-properly_displayed.jpg",
+      "expected": "properly_displayed",
+      "predicted": "inside_out"
+    },
+    {
+      "filepath": "photos/met-1983-564-back_side.jpg",
+      "expected": "back_side",
+      "predicted": "poorly_positioned"
+    },
+    {
+      "filepath": "photos/artf-09.jpg",
+      "expected": "poorly_positioned",
+      "predicted": "inside_out"
+    },
+    {
+      "filepath": "photos/artf-12.jpg",
+      "expected": "poorly_positioned",
+      "predicted": "inside_out"
+    },
+    {
+      "filepath": "photos/artf-15.jpg",
+      "expected": "poorly_positioned",
+      "predicted": "inside_out"
+    },
+    {
+      "filepath": "photos/artf-16.jpg",
+      "expected": "poorly_positioned",
+      "predicted": "inside_out"
+    },
+    {
+      "filepath": "photos/artf-17.jpg",
+      "expected": "poorly_positioned",
+      "predicted": "inside_out"
+    },
+    {
+      "filepath": "photos/artf-19.jpg",
+      "expected": "poorly_positioned",
+      "predicted": "inside_out"
+    }
+  ],
+  "status": "exploratory_only"
+}

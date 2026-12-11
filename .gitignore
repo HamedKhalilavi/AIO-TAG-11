@@ -7,13 +7,14 @@ __pycache__/
 *.pth
 *.pt
 !/model/garment_classifier_best.pth
+*.gguf
+/offline-runtime/
 
 # Datasets and Archives
 /data/raw/
 /raw/
 /data/cleaned/images/
 /data/cleaned/real/images/
-/experiments/keras/images/
 .ipynb_checkpoints/
 *.zip
 *.tar.gz

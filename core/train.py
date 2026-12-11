@@ -5,6 +5,7 @@ from tempfile import NamedTemporaryFile
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
+from sklearn.metrics import f1_score
 
 from core.config import (
     NUM_EPOCHS,
@@ -71,13 +72,16 @@ def validate_one_epoch(
     model: nn.Module,
     loader: DataLoader,
     criterion: nn.Module,
-    device: torch.device
-) -> tuple[float, float]:
+    device: torch.device,
+    class_count: int,
+) -> tuple[float, float, float]:
     """Runs a single validation epoch."""
     model.eval()
     running_loss = 0.0
     correct = 0
     total = 0
+    predicted_labels = []
+    true_labels = []
 
     with torch.no_grad():
         for images, targets in loader:
@@ -91,10 +95,13 @@ def validate_one_epoch(
             _, preds = outputs.max(1)
             correct += preds.eq(targets).sum().item()
             total += targets.size(0)
+            predicted_labels.extend(preds.tolist())
+            true_labels.extend(targets.tolist())
 
     epoch_loss = running_loss / max(total, 1)
     epoch_acc = correct / max(total, 1)
-    return epoch_loss, epoch_acc
+    macro_f1 = f1_score(true_labels, predicted_labels, labels=range(class_count), average="macro", zero_division=0)
+    return epoch_loss, epoch_acc, float(macro_f1)
 
 def run_training(
     train_loader: DataLoader,
@@ -104,6 +111,8 @@ def run_training(
     weight_decay: float = WEIGHT_DECAY,
     patience: int = EARLY_STOPPING_PATIENCE,
     class_names=CLASS_NAMES,
+    warm_start: Path | None = None,
+    select_by_macro_f1: bool = False,
 ) -> dict:
     """
     Level 3 entry point:
@@ -119,7 +128,22 @@ def run_training(
     logger.info(f"Training Device: {device}")
     logger.info(f"Target Epochs: {num_epochs} | Batch Size: {train_loader.batch_size} | Learning Rate: {learning_rate}")
 
-    model = GarmentConditionCNN(num_classes=len(class_names), class_names=class_names).to(device)
+    if warm_start is None:
+        model = GarmentConditionCNN(num_classes=len(class_names), class_names=class_names)
+    else:
+        model = GarmentConditionCNN.from_checkpoint(warm_start)
+        previous = model.classifier[-1]
+        head = nn.Linear(previous.in_features, len(class_names))
+        with torch.no_grad():
+            for index, name in enumerate(class_names):
+                if name in model.class_names:
+                    old_index = model.class_names.index(name)
+                    head.weight[index].copy_(previous.weight[old_index])
+                    head.bias[index].copy_(previous.bias[old_index])
+        model.classifier[-1] = head
+        model.class_names = tuple(class_names)
+        logger.info("Initialized shared weights from %s", warm_start.name)
+    model.to(device)
     logger.info(f"CNN channels: {model.channels} | Parameters: {sum(p.numel() for p in model.parameters()):,}")
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=weight_decay)
@@ -130,10 +154,13 @@ def run_training(
         "train_acc": [],
         "val_loss": [],
         "val_acc": [],
+        "val_f1_macro": [],
         "learning_rates": []
     }
 
     best_val_acc = -1.0
+    best_score = -1.0
+    selection_metric = "macro F1" if select_by_macro_f1 else "accuracy"
     best_epoch = 0
     epochs_no_improve = 0
 
@@ -144,7 +171,7 @@ def run_training(
         current_lr = optimizer.param_groups[0]["lr"]
 
         train_loss, train_acc = train_one_epoch(model, train_loader, criterion, optimizer, device)
-        val_loss, val_acc = validate_one_epoch(model, val_loader, criterion, device)
+        val_loss, val_acc, val_f1 = validate_one_epoch(model, val_loader, criterion, device, len(class_names))
         scheduler.step()
 
         elapsed = time.time() - t0
@@ -153,12 +180,13 @@ def run_training(
         history["train_acc"].append(round(train_acc, 4))
         history["val_loss"].append(round(val_loss, 4))
         history["val_acc"].append(round(val_acc, 4))
+        history["val_f1_macro"].append(round(val_f1, 4))
         history["learning_rates"].append(round(current_lr, 6))
 
         logger.info(
             f"Epoch [{epoch:02d}/{num_epochs:02d}] "
             f"Train Loss: {train_loss:.4f} | Train Acc: {train_acc*100:5.2f}% | "
-            f"Val Loss: {val_loss:.4f} | Val Acc: {val_acc*100:5.2f}% | "
+            f"Val Loss: {val_loss:.4f} | Val Acc: {val_acc*100:5.2f}% | Val Macro F1: {val_f1:.4f} | "
             f"Time: {elapsed:.1f}s"
         )
 
@@ -169,12 +197,15 @@ def run_training(
             "channels": model.channels,
             "optimizer_state_dict": optimizer.state_dict(),
             "val_acc": val_acc,
+            "val_f1_macro": val_f1,
             "val_loss": val_loss,
             "classes": list(class_names)
         }, LATEST_MODEL_PATH)
 
         # Check for Best Checkpoint
-        if val_acc > best_val_acc:
+        score = val_f1 if select_by_macro_f1 else val_acc
+        if score > best_score:
+            best_score = score
             best_val_acc = val_acc
             best_epoch = epoch
             epochs_no_improve = 0
@@ -184,11 +215,12 @@ def run_training(
                 "model_state_dict": model.state_dict(),
                 "channels": model.channels,
                 "val_acc": val_acc,
+                "val_f1_macro": val_f1,
                 "val_loss": val_loss,
                 "classes": list(class_names),
                 "history": history
             }, BEST_MODEL_PATH)
-            logger.info(f"  -> Best model saved! (Val Acc: {val_acc*100:.2f}%) -> {BEST_MODEL_PATH.name}")
+            logger.info("Saved %s at validation %s %.4f", BEST_MODEL_PATH.name, selection_metric, score)
         else:
             epochs_no_improve += 1
             if epochs_no_improve >= patience:
@@ -197,7 +229,7 @@ def run_training(
 
     total_time = time.time() - start_time
     logger.info(f"Training completed in {total_time/60:.2f} minutes.")
-    logger.info(f"Best Validation Accuracy: {best_val_acc*100:.2f}% at epoch {best_epoch}")
+    logger.info("Best validation %s %.4f at epoch %d", selection_metric, best_score, best_epoch)
 
     # Save training history JSON
     with open(TRAINING_HISTORY_PATH, "w", encoding="utf-8") as f:

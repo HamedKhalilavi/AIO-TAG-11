@@ -206,7 +206,13 @@ def run_evaluation(
     print(f"Macro F1-Score:        {results['f1_macro'] * 100:.2f}%")
     print(f"Weighted F1-Score:     {results['f1_weighted'] * 100:.2f}%")
     print("-" * 65)
-    print(results["classification_report_text"])
+    report_text = results["classification_report_text"]
+    try:
+        print(report_text)
+    except UnicodeEncodeError:
+        for label in model.class_names:
+            report_text = report_text.replace(CLASS_LABELS_FA[label], label)
+        print(report_text)
     print("=" * 65 + "\n")
 
     return results

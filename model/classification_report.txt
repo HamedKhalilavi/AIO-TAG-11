@@ -3,11 +3,11 @@ Fashion Vision AI — Evaluation Report
 
                                       precision    recall  f1-score   support
 
-     نمایش صحیح (Properly Displayed)     0.8800    0.9006    0.8902       171
-                نمای پشت (Back Side)     0.8844    0.8947    0.8895       171
-قرارگیری نامناسب (Poorly Positioned)     0.9268    0.8941    0.9102       170
+     نمایش صحیح (Properly Displayed)     0.8862    0.8655    0.8757       171
+                نمای پشت (Back Side)     0.8453    0.8947    0.8693       171
+قرارگیری نامناسب (Poorly Positioned)     0.9146    0.8824    0.8982       170
 
-                            accuracy                         0.8965       512
-                           macro avg     0.8971    0.8965    0.8966       512
-                        weighted avg     0.8970    0.8965    0.8966       512
+                            accuracy                         0.8809       512
+                           macro avg     0.8821    0.8809    0.8811       512
+                        weighted avg     0.8820    0.8809    0.8811       512
 

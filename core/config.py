@@ -12,7 +12,6 @@ if not RAW_DIR.exists() and (BASE_DIR / "raw").is_dir():
 
 # Cleaned data directory
 CLEANED_DIR = BASE_DIR / "data" / "cleaned"
-CLEANED_IMAGES_DIR = CLEANED_DIR / "images"
 REAL_DATA_DIR = CLEANED_DIR / "real"
 
 # Model directory for saving weights and evaluation outputs
@@ -22,7 +21,7 @@ MODEL_DIR = BASE_DIR / "model"
 LOGS_DIR = BASE_DIR / "logs"
 
 # Ensure essential directories exist
-for directory in [RAW_DIR, CLEANED_DIR, CLEANED_IMAGES_DIR, MODEL_DIR, LOGS_DIR]:
+for directory in [RAW_DIR, CLEANED_DIR, MODEL_DIR, LOGS_DIR]:
     directory.mkdir(parents=True, exist_ok=True)
 
 # ==========================================
