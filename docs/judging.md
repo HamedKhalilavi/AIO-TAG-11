@@ -1,14 +1,18 @@
-# Fashion Vision AI
+# Fashion Vision AI technical report
 
-## Run the judging demo
+## Run the demo
 
-The target is iWISE AI Challenge 23, a tool for e-commerce catalogue reviewers. Extract `TAG-11-iWISE.zip` completely and run `Start-Demo.cmd` on 64-bit Windows. The launcher checks the local services, opens the demo, and keeps both services running until you press Ctrl+C in its window.
+Extract `Fashion-Vision-AI-Windows.zip` and run `Start-Demo.cmd` on 64-bit Windows. The launcher checks the local services, opens the demo and keeps them running until you press Ctrl+C in its window.
 
 - Install 64-bit Python 3.13 with the `py.exe` launcher. The first run needs internet to install Python dependencies. The archive already contains the vision weights and binaries. Subsequent runs with the same dependencies work locally.
 - The four-condition route was tested on a Windows machine with an NVIDIA RTX 4050 (6 GB). For CPU inference use `Start-Demo.cmd -Cpu`. Allow more time per photo. The local URL is [Garment photo inspection](http://127.0.0.1:8000/demo/).
 - If local ports 8000 or 8186 are occupied, pass options such as `Start-Demo.cmd -Port 8010 -OrientationPort 8196`. Setup errors point to files under `logs/`.
 
-Choose your own photo or select **Sample shirt** or **Sample inside-out jeans**, then select **Inspect photo**. Uploaded photos are transmitted only to the loopback services and are not retained by the demo. Using the three-condition CNN alone with `python -m uvicorn api:app` is supported when the Qwen runtime is unavailable.
+Choose your own photo or select **Sample shirt** or **Sample inside-out jeans**, then select **Inspect photo**. The browser sends the photo to the API on the same computer. The demo does not retain uploaded photos. The separate source archive contains code, checkpoints for the CNN and framing model, split metadata and evaluation reports.
+
+## How predictions are made
+
+The FastAPI application accepts JPG, PNG and WebP files up to 10 MiB and 25 megapixels. The PyTorch CNN takes a 128 × 128 view and estimates front, back and poor positioning. Qwen3-VL evaluates visible garment construction in a larger view. A separate scikit-learn HOG/LinearSVC model estimates whether the frame captures the complete garment.
 
 The API puts Inside Out first when the orientation evidence score exceeds 0.65. The four displayed values are normalized model scores. They have not been independently calibrated. Human review is triggered by an unsuitable prediction, a top score below 0.80, a framing flag, an uncertain orientation or an unavailable class score. When a photo cannot be scored by the orientation service, the API reports three scores and requires review. The separate framing estimate can also produce false alarms, including on the sample shirt.
 
@@ -40,7 +44,7 @@ Both checkpoints cover three classes. The four stress tests modify the same 512 
 
 The current model starts from the original CNN and adds four epochs of augmentation with rotation, brightness, contrast and resolution changes. The final epoch mixes border colours because black corners triggered systematic errors. The current model trades 1.56 percentage points on the original photos for materially better stress results. The known rotation failure informed the augmentation, so a separate real-photo test remains necessary. The separate crop model achieved 87% on 1,200 In-shop photos. See [the current stress report](../model/robustness_report.json), [the baseline](../model/robustness_baseline.json), [training history](../model/training_history.json) and [the crop report](../model/crop_evaluation.json).
 
-## Labelling and further training
+## Labelling protocol
 
 Use the following labelling order for photos that show more than one condition. Omit uncertain examples from the scored set and keep them for qualitative error analysis.
 
@@ -49,19 +53,7 @@ Use the following labelling order for photos that show more than one condition. 
 3. **Back Side.** The garment is complete and clear, with the back facing the camera.
 4. **Properly Displayed.** The garment is complete and clear, with the front facing the camera.
 
-Photograph several examples per garment across the four conditions and vary the backgrounds, light, angles and garment types across every class. Keep all views of each physical garment under one group ID. Use a separate capture session with different garments for the independent test. Record each source and permitted use. A manifest has columns `filepath,label,group`; relative paths resolve from the manifest directory. The accepted label IDs appear in `core/config.py`.
-
-```powershell
-python main.py --stage train --require-all-classes --real-manifest photos/train.csv --warm-start model/garment_classifier_best.pth
-python main.py --stage evaluate --require-all-classes
-python -m core.robustness --manifest photos/independent.csv --stress --output independent-evaluation.json
-```
-
-The strict training command requires all official labels. It groups train, validation and test by garment and enables class-preserving augmentation. Training samples balance conditions, then garments within each condition. Checkpoint selection uses validation macro F1, which gives each condition equal importance. Retain the original checkpoint and score its successor on real independent photos before using it for judging. The independent evaluator checks for repeated group IDs and exact image duplicates. Use stable IDs across manifests so all photos of a garment are detected.
-
-For fresh team photographs, put the images under `photos/development/<garment ID>/<label>/` or `photos/holdout/<garment ID>/<label>/`. Run `python scripts/prepare_capture.py photos` to generate `photos/development.csv` and `photos/holdout.csv`. Use the first for `--real-manifest` and the second for independent evaluation. The utility checks that each collection includes all four labels, that garment IDs do not cross collections, and that no exact file is reused.
-
-The orientation evaluation script takes one `--manifest` and `--images` directory per collection, and an `--output` JSON path. For the 69-photo run, use the source manifest and matching external photos, then `data/cleaned/real/test.csv` with `data/cleaned` as the base directory and `--sample-last-per-class 20`. The two Commons images are garment-only crops from the 1280 × 847 rendition. The jacket box is `(83, 190, 326, 435)` and the blouse box is `(802, 210, 1003, 573)`, in left, top, right, bottom order. To reproduce the CNN results after preparing the DeepFashion images, run `python -m core.robustness --stress`. To regenerate the full archive from the corresponding local assets, run `python scripts/package_submission.py --out TAG-11-iWISE.zip --runtime offline-runtime`.
+The DeepFashion labels for Poorly Positioned are derived from landmarks outside the frame. The aRTF fold examples were annotated separately. Photos of the same garment stay in the same split. [Training and evaluation commands](reproduce.md)
 
 ## Sources and disclosure
 
@@ -69,5 +61,4 @@ The orientation evaluation script takes one `--manifest` and `--images` director
 - [DeepFashion](https://mmlab.ie.cuhk.edu.hk/projects/DeepFashion.html), CUHK Multimedia Laboratory. The package includes split metadata and model results. Obtain the training photos from the official source under its terms.
 - Demo sample photographs are [T-shirt2.jpg](https://commons.wikimedia.org/wiki/File:T-shirt2.jpg) by Elkagye (public domain) and [Women's Levi's jeans inside out](https://commons.wikimedia.org/wiki/File:Women%27s_Levi%27s_jeans_inside_out.jpg) by 1Veertje (CC BY-SA 4.0).
 - [Qwen3-VL-4B-Instruct GGUF](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/tree/1cd86afb9a95c410a6038ab3b40d8b578c892266), Q4_K_M weights and Q8_0 projector (Apache-2.0), provides orientation evidence through [llama.cpp b13145](https://github.com/ggml-org/llama.cpp/releases/tag/b13145) (MIT). No garment photos were used to fine-tune Qwen. The orientation threshold and prompt are in `core/orientation.py`.
-- The other components are a PyTorch CNN trained on DeepFashion, a scikit-learn HOG/LinearSVC framing classifier and a FastAPI web demo. The optional NEXORA terminal assistant can use the Claude API when configured and sends attachments to that service. It is separate from the judging workflow.
-- OpenAI Codex assisted with implementation updates, data sourcing, evaluation tooling, this documentation and the judging slides. The registered team must complete the [originality and AI disclosure](submission-declaration.md) with its actual contributions and ownership details.
+- The [AI use disclosure](ai-disclosure.md) lists the tools used in the project and the scope of the reported results.

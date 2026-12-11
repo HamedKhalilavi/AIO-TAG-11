@@ -10,7 +10,9 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_ROOTS = (
     "api.py", "chat.py", "main.py", "model.py", "README.md", "requirements.txt",
-    "requirements-demo.txt", "Start-Demo.cmd", ".gitignore", "core", "demo", "docs", "scripts",
+    "requirements-demo.txt", "Start-Demo.cmd", ".gitignore", "core", "demo", "scripts",
+    "docs/judging.md", "docs/reproduce.md", "docs/ai-disclosure.md", "docs/data-sources.md",
+    "docs/images/inspection-demo.png", "docs/orientation-evaluation-sources.csv",
     "data/cleaned/real", "data/photo-pilot", "model",
 )
 WEIGHTS = {"model/garment_classifier_best.pth", "model/clothing_model.pkl"}
@@ -74,7 +76,7 @@ def package(output, runtime=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / "TAG-11-judging.zip")
+    parser.add_argument("--out", type=Path, default=ROOT / "Fashion-Vision-AI-Source.zip")
     parser.add_argument("--runtime", type=Path, help="Include the matching GGUF weights, runtime and licenses.")
     args = parser.parse_args()
     package(args.out, args.runtime)

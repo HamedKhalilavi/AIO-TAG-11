@@ -19,7 +19,7 @@ $weights = Join-Path $runtime 'Qwen3VL-4B-Instruct-Q4_K_M.gguf'
 $projector = Join-Path $runtime 'mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf'
 foreach ($file in @($server, $weights, $projector)) {
     if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
-        throw 'Four-condition assets are missing. Extract the full TAG-11-iWISE.zip archive and run Start-Demo.cmd again.'
+        throw 'Four-condition assets are missing. Extract Fashion-Vision-AI-Windows.zip and run Start-Demo.cmd in the extracted folder.'
     }
 }
 if ($Port -eq $OrientationPort -or (Get-NetTCPConnection -LocalPort $Port,$OrientationPort -State Listen -ErrorAction SilentlyContinue)) {
